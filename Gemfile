@@ -60,7 +60,6 @@ group :test do
 end
 
 gem "devise"
-gem "sassc-rails"
 
 gem "dotenv-rails", groups: [ :development, :test ]
 
