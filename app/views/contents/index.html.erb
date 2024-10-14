@@ -1,16 +1,18 @@
-<h1>Movies</h1>
-<div class="row">
+<h1 class="text-center text-4xl font-bold my-8">Movies</h1>
+
+<div class="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-3 lg:grid-cols-4 gap-6 px-4">
   <% @contents.each do |content| %>
-    <div class="col-md-3 mb-3">
-      <div class="card">
-        <% if content.poster_path.present? %>
-          <% poster_size = "original" %>
-          <% poster_url = "#{Tmdb::Configuration.get.images.secure_base_url}#{poster_size}#{content.poster_path}" %>
-          <%= image_tag poster_url, alt: content.title, style: "margin-right: 20px; width: 200px; height: auto;" %>
-        <% end %>
-        <div>
-          <h2><%= link_to content.title, content_path(content) %> (<%= content.release_year %>)</h2>
-        </div>
+    <div class="bg-white shadow-lg rounded-lg overflow-hidden transform transition hover:scale-105 duration-300">
+      <% if content.poster_path.present? %>
+        <% poster_size = "w500" %>
+        <% poster_url = "#{Tmdb::Configuration.get.images.secure_base_url}#{poster_size}#{content.poster_path}" %>
+        <%= image_tag poster_url, alt: content.title, class: "w-full h-auto object-cover" %>
+      <% else %>
+        <%= image_tag "default_poster.jpg", alt: "Default Poster", class: "w-full h-auto object-cover" %>
+      <% end %>
+      <div class="p-4">
+        <h2 class="text-xl font-semibold mb-2"><%= link_to content.title, content_path(content), class: "hover:text-blue-500" %></h2>
+        <p class="text-gray-600">Released: <%= content.release_year %></p>
       </div>
     </div>
   <% end %>
