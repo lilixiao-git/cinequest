@@ -61,7 +61,6 @@ end
 
 gem "devise"
 gem "sassc-rails"
-gem "bootstrap", "~> 5.1"
 
 gem "dotenv-rails", groups: [ :development, :test ]
 

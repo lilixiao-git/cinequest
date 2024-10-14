@@ -4,59 +4,52 @@
   <title>YourAppName</title>
   <%= csrf_meta_tags %>
   <%= csp_meta_tag %>
-  <%= stylesheet_link_tag "home", media: "all" %>
-  <%= javascript_include_tag 'application', 'data-turbo-track': 'reload', defer: true %>
+  <%= stylesheet_link_tag 'application', media: 'all' %>
+  <%= javascript_importmap_tags %>
 </head>
 
-<body>
+<body class="bg-gray-100">
   <header>
-    <nav class="navbar navbar-expand-lg navbar-light bg-light">
-      <div class="container-fluid">
-        <a class="navbar-brand" href="#">YourAppName</a>
-        <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarNav" aria-controls="navbarNav" aria-expanded="false" aria-label="Toggle navigation">
-          <span class="navbar-toggler-icon"></span>
-        </button>
-        <div class="collapse navbar-collapse" id="navbarNav">
-          <ul class="navbar-nav ms-auto">
-            <li class="nav-item">
-              <a class="nav-link active" aria-current="page" href="#">Home</a>
-            </li>
-            <li class="nav-item">
-              <a class="nav-link" href="#">Genres</a>
-            </li>
-            <li class="nav-item">
-              <a class="nav-link" href="#">My Watchlist</a>
-            </li>
-            <li class="nav-item">
-              <a class="nav-link" href="/users/sign_in">Sign In</a>
-            </li>
-          </ul>
+    <nav class="bg-white shadow">
+      <div class="max-w-7xl mx-auto px-2 sm:px-6 lg:px-8">
+        <div class="relative flex items-center justify-between h-16">
+          <div class="absolute inset-y-0 left-0 flex items-center sm:hidden">
+          </div>
+          <div class="flex-1 flex items-center justify-center sm:items-stretch sm:justify-start">
+            <a href="#" class="text-lg font-semibold text-gray-800">Cinequest</a>
+          </div>
+          <div class="hidden sm:block sm:ml-6">
+            <div class="flex space-x-4">
+              <a href="#" class="text-gray-900 hover:bg-gray-200 hover:text-gray-900 px-3 py-2 rounded-md text-sm font-medium">Home</a>
+              <a href="#" class="text-gray-900 hover:bg-gray-200 hover:text-gray-900 px-3 py-2 rounded-md text-sm font-medium">Genres</a>
+              <a href="#" class="text-gray-900 hover:bg-gray-200 hover:text-gray-900 px-3 py-2 rounded-md text-sm font-medium">My Watchlist</a>
+              <a href="/users/sign_in" class="text-gray-900 hover:bg-gray-200 hover:text-gray-900 px-3 py-2 rounded-md text-sm font-medium">Sign In</a>
+            </div>
+          </div>
         </div>
       </div>
     </nav>
   </header>
 
-  <main class="container my-5">
-    <div class="row">
-      <div class="col-md-8 mx-auto text-center">
-        <h1 class="display-4">Binge Your Favorite Shows</h1>
-        <p class="lead">Discover the latest trending shows and movies!</p>
-        <p>
-          <%= link_to 'View All Movies', contents_path, class: "btn btn-primary" %>
-        </p>
-        <form action="/search" method="get" class="d-flex justify-content-center">
-          <input class="form-control me-2" type="search" placeholder="Search for a show or movie" aria-label="Search">
-          <button class="btn btn-primary" type="submit">Search</button>
-        </form>
-      </div>
+  <main class="container mx-auto my-8">
+    <div class="text-center">
+      <h1 class="text-4xl font-bold">Binge Your Favorite Shows</h1>
+      <p class="mt-4 text-lg">Discover the latest trending shows and movies!</p>
+      <p>
+        <%= link_to 'View All Movies', contents_path, class: "mt-5 inline-block bg-blue-500 text-white px-4 py-2 rounded" %>
+      </p>
+      <form action="/search" method="get" class="mt-5">
+        <input class="border border-gray-300 rounded py-2 px-4" type="search" placeholder="Search for a show or movie" aria-label="Search">
+        <button class="bg-blue-500 text-white px-4 py-2 rounded" type="submit">Search</button>
+      </form>
     </div>
   </main>
 
-  <footer class="footer bg-dark text-light text-center py-3">
+  <footer class="bg-gray-800 text-white text-center py-4">
     <p>&copy; 2024 YourAppName - All Rights Reserved</p>
     <ul class="list-inline">
-      <li class="list-inline-item"><a href="#" class="text-light">Privacy Policy</a></li>
-      <li class="list-inline-item"><a href="#" class="text-light">Terms of Service</a></li>
+      <li class="inline-block"><a href="#" class="text-white">Privacy Policy</a></li>
+      <li class="inline-block ml-2"><a href="#" class="text-white">Terms of Service</a></li>
     </ul>
   </footer>
 </body>
