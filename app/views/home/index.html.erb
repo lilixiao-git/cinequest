@@ -10,7 +10,6 @@
 
 <body>
   <header>
-    <!-- Navbar -->
     <nav class="navbar navbar-expand-lg navbar-light bg-light">
       <div class="container-fluid">
         <a class="navbar-brand" href="#">YourAppName</a>
@@ -23,9 +22,6 @@
               <a class="nav-link active" aria-current="page" href="#">Home</a>
             </li>
             <li class="nav-item">
-              <a class="nav-link" href="#">Trending</a>
-            </li>
-            <li class="nav-item">
               <a class="nav-link" href="#">Genres</a>
             </li>
             <li class="nav-item">
@@ -33,7 +29,7 @@
             </li>
             <li class="nav-item">
               <a class="nav-link" href="/users/sign_in">Sign In</a>
-              </li>
+            </li>
           </ul>
         </div>
       </div>
@@ -43,33 +39,17 @@
   <main class="container my-5">
     <div class="row">
       <div class="col-md-8 mx-auto text-center">
-        <!-- Main Title -->
         <h1 class="display-4">Binge Your Favorite Shows</h1>
         <p class="lead">Discover the latest trending shows and movies!</p>
-        <!-- Search Form -->
+        <p>
+          <%= link_to 'View All Movies', contents_path, class: "btn btn-primary" %>
+        </p>
         <form action="/search" method="get" class="d-flex justify-content-center">
           <input class="form-control me-2" type="search" placeholder="Search for a show or movie" aria-label="Search">
           <button class="btn btn-primary" type="submit">Search</button>
         </form>
       </div>
     </div>
-
-    <!-- Trending Section -->
-    <section class="trending-section my-5">
-      <h2 class="text-center mb-4">Trending Shows</h2>
-      <div class="row">
-        <div class="col-md-3 mb-3">
-          <div class="card">
-            <img src="https://via.placeholder.com/150" class="card-img-top" alt="Show 1">
-            <div class="card-body">
-              <h5 class="card-title">Show 1</h5>
-              <p class="card-text">Description of Show 1.</p>
-            </div>
-          </div>
-        </div>
-        <!-- Repeat card layout for other trending shows -->
-      </div>
-    </section>
   </main>
 
   <footer class="footer bg-dark text-light text-center py-3">
@@ -79,6 +59,5 @@
       <li class="list-inline-item"><a href="#" class="text-light">Terms of Service</a></li>
     </ul>
   </footer>
-
 </body>
 </html>
