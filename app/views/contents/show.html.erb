@@ -6,7 +6,7 @@
     <% poster_url = "#{Tmdb::Configuration.get.images.secure_base_url}#{poster_size}#{@content.poster_path}" %>
     <%= image_tag poster_url, alt: @content.title, style: "margin-right: 20px; width: 300px; height: auto;" %>
   <% else %>
-    <%= image_tag "default_poster.jpg", alt: "Default Poster", size: "300x450", style: "margin-right: 20px;" %>
+    <%= image_tag "default-movie.png", alt: "Default Poster", size: "300x450", style: "margin-right: 20px;" %>
   <% end %>
 
   <div>
