@@ -1,38 +1,33 @@
 <body class="bg-gray-100">
   <header>
-    <nav class="bg-white shadow">
-      <div class="max-w-7xl mx-auto px-2 sm:px-6 lg:px-8">
+    <nav class="bg-white shadow-lg w-full">
+      <div class="px-2 sm:px-6 lg:px-8">
         <div class="relative flex items-center justify-between h-16">
           <div class="flex-1 flex items-center justify-center sm:items-stretch sm:justify-start">
             <a href="#" class="text-lg font-semibold text-gray-800">Cinequest</a>
           </div>
           <div class="hidden sm:block sm:ml-6">
             <div class="flex space-x-4">
-              <a href="#" class="text-gray-900 hover:bg-gray-200 hover:text-gray-900 px-3 py-2 rounded-md text-sm font-medium">Home</a>
-              <a href="#" class="text-gray-900 hover:bg-gray-200 hover:text-gray-900 px-3 py-2 rounded-md text-sm font-medium">Genres</a>
-              <a href="#" class="text-gray-900 hover:bg-gray-200 hover:text-gray-900 px-3 py-2 rounded-md text-sm font-medium">My Watchlist</a>
-              <a href="/users/sign_in" class="text-gray-900 hover:bg-gray-200 hover:text-gray-900 px-3 py-2 rounded-md text-sm font-medium">Sign In</a>
+              <a href="#" class="text-gray-900 hover:bg-gray-200 hover:text-gray-900 transition-colors duration-300 px-3 py-2 rounded-md text-sm font-medium">Home</a>
+              <a href="#" class="text-gray-900 hover:bg-gray-200 hover:text-gray-900 transition-colors duration-300 px-3 py-2 rounded-md text-sm font-medium">Genres</a>
+              <a href="#" class="text-gray-900 hover:bg-gray-200 hover:text-gray-900 transition-colors duration-300 px-3 py-2 rounded-md text-sm font-medium">My Watchlist</a>
+              <a href="/users/sign_in" class="text-gray-900 hover:bg-gray-200 hover:text-gray-900 transition-colors duration-300 px-3 py-2 rounded-md text-sm font-medium">Sign In</a>
             </div>
           </div>
         </div>
       </div>
     </nav>
   </header>
-<button class="bg-blue-500 hover:bg-blue-700 text-white font-bold py-2 px-4 rounded">
-  Hover me
-</button>
 
-  <main class="container mx-auto my-8 text-center">
-    <h1 class="text-4xl font-bold">Binge Your Favorite Shows</h1>
-    <p class="mt-4 text-lg">Discover the latest trending shows and movies!</p>
+  <main class="my-8 text-center p-4 bg-white rounded-lg shadow-md w-full mx-auto">
+    <h1 class="text-4xl font-bold text-blue-600">Binge Your Favorite Shows</h1>
+    <p class="mt-4 text-lg text-gray-600">Discover the latest trending shows and movies!</p>
     <p>
-      <%= link_to 'View All Movies', contents_path, class: "mt-5 inline-block bg-blue-500 text-white px-4 py-2 rounded hover:bg-blue-600" %>
+      <%= link_to 'View All Movies', contents_path, class: "mt-5 inline-block bg-blue-500 text-white px-4 py-2 rounded hover:bg-blue-600 transition-transform transform hover:scale-105" %>
     </p>
     <form action="/search" method="get" class="mt-5">
-      <input class="border border-gray-300 rounded py-2 px-4" type="search" placeholder="Search for a show or movie" aria-label="Search">
-      <button class="bg-blue-500 text-white px-4 py-2 rounded hover:bg-blue-600" type="submit">Search</button>
+      <input class="border border-gray-300 rounded py-2 px-4 focus:outline-none focus:ring-2 focus:ring-blue-500" type="search" placeholder="Search for a show or movie" aria-label="Search">
+      <button class="bg-blue-500 text-white px-4 py-2 rounded hover:bg-blue-600 transition-transform transform hover:scale-105" type="submit">Search</button>
     </form>
   </main>
-
- 
 </body>
