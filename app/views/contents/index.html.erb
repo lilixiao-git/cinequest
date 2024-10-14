@@ -1,11 +1,11 @@
 <h1>Movies</h1>
-    <div class="row">
+<div class="row">
   <% @contents.each do |content| %>
     <div class="col-md-3 mb-3">
       <div class="card">
         <% if content.poster_path.present? %>
+          <% poster_size = "original" %> <!-- Move this before using it -->
           <% poster_url = "#{Tmdb::Configuration.get.images.secure_base_url}#{poster_size}#{content.poster_path}" %>
-          <% poster_size = "original" %>
           <%= image_tag poster_url, alt: content.title, style: "margin-right: 20px; width: 200px; height: auto;" %>
         <% end %>
         <div>
