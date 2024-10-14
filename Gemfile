@@ -50,7 +50,7 @@ group :development do
   gem "web-console"
 
   # Highlight the fine-grained location where an error occurred [https://github.com/ruby/error_highlight]
-  gem "error_highlight", ">= 0.4.0", platforms: [:ruby]
+  gem "error_highlight", ">= 0.4.0", platforms: [ :ruby ]
 end
 
 group :test do
@@ -60,8 +60,11 @@ group :test do
 end
 
 gem "devise"
-gem 'sassc-rails'
-gem 'bootstrap', '~> 5.1'
+gem "sassc-rails"
+gem "bootstrap", "~> 5.1"
 
+gem "dotenv-rails", groups: [ :development, :test ]
 
-gem 'themoviedb-api'
+gem "image_processing", "~> 1.2"
+
+gem "themoviedb-api"

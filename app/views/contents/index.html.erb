@@ -1,0 +1,37 @@
+<h1>Movies</h1>
+
+<%= form_with url: contents_path, method: :get, local: true do |form| %>
+  <div>
+    <%= form.label :query, "Search Movies:" %>
+    <%= form.text_field :query, value: params[:query] %>
+    <%= form.submit "Search" %>
+  </div>
+<% end %>
+
+
+
+<% @contents.each do |content| %>
+  <div class="movie-card" style="border: 1px solid #ccc; padding: 10px; margin-bottom: 20px; display: flex;">
+    <% if content.poster_path %>
+      <% poster_size = "w500" %>
+      <% poster_url = "#{Tmdb::Configuration.get.images.secure_base_url}#{poster_size}#{content.poster_path}" %>
+      <%= image_tag poster_url, alt: content.title, style: "margin-right: 20px;" %>
+    <% else %>
+      <%= image_tag "default_poster.jpg", alt: "Default Poster", size: "200x300", style: "margin-right: 20px;" %>
+    <% end %>
+    <div>
+      <h2><%= link_to content.title, content_path(content) %> (<%= content.release_year %>)</h2>
+      <p><strong>Genres:</strong> <%= content.genres.map(&:name).join(', ') %></p>
+      <p><%= truncate(content.description, length: 300) %></p>
+      <% if user_signed_in? %>
+        <% if current_user.contents.include?(content) %>
+          <% watchlist_item = current_user.watchlist_items.find_by(content: content) %>
+          <%= button_to 'Remove from Watchlist', content_watchlist_item_path(content, watchlist_item), method: :delete, class: "btn btn-danger" %>
+        <% else %>
+          <%= button_to 'Add to Watchlist', content_watchlist_items_path(content), method: :post, class: "btn btn-primary" %>
+        <% end %>
+      <% end %>
+    </div>
+  </div>
+<% end %>
+
