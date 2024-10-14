@@ -1,0 +1,37 @@
+<h1 class="text-4xl font-bold text-center my-8">
+  Search Results for "<%= params[:query] %>"
+</h1>
+
+<div class="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-3 lg:grid-cols-4 gap-6 px-4">
+  <% if @contents.any? %>
+    <% @contents.each do |content| %>
+      <div class="relative max-w-sm rounded overflow-hidden shadow-lg bg-white transition-transform duration-300 hover:scale-105">
+        <% if content.poster_path.present? %>
+          <% poster_size = "original" %>
+          <% poster_url = "#{Tmdb::Configuration.get.images.secure_base_url}#{poster_size}#{content.poster_path}" %>
+          <%= image_tag poster_url, alt: content.title, class: "w-full h-auto object-cover transition-transform duration-300" %>
+        <% else %>
+          <%= image_tag "default-movie.png", alt: "Default Poster", class: "w-full h-auto object-cover" %>
+        <% end %>
+
+        <div class="absolute inset-0 bg-black bg-opacity-70 flex items-center justify-center text-white opacity-0 transition-opacity duration-300 hover:opacity-100 z-10">
+          <p class="p-4 text-center"><%= content.description.truncate(400) %></p>
+        </div>
+
+        <div class="p-4 relative z-20">
+          <h2 class="text-lg font-semibold">
+            <%= link_to content.title, content_path(content), class: "hover:text-blue-500 transition-colors duration-300" %>
+          </h2>
+          <p class="text-gray-600"><%= content.release_year %></p>
+          <p class="text-gray-500 text-sm"><strong>Genres:</strong> <%= content.genres.map(&:name).join(", ") %></p>
+        </div>
+      </div>
+    <% end %>
+  <% else %>
+    <p class="text-gray-700 text-center">No results found.</p>
+  <% end %>
+</div>
+
+<div class="mb-6 mt-6 text-center">
+  <%= link_to 'Back to Movies', contents_path, class: "inline-block bg-blue-500 text-white px-4 py-2 rounded hover:bg-blue-600 transition-transform transform hover:scale-105" %>
+</div>

@@ -15,6 +15,7 @@ Rails.application.routes.draw do
   # root "posts#index"
 
   root "home#index"
+  get "search", to: "contents#search", as: "search_contents"
 
   resources :contents, only: [ :index, :show ]
 end

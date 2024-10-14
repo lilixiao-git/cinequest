@@ -4,6 +4,11 @@ class ContentsController < ApplicationController
   end
 
   def show
-    @content = Content.find(params[:id])
+    @content = Content.includes(:genres).find(params[:id])
+  end
+
+  def search
+    query = params[:query]
+    @contents = Content.includes(:genres).where("title ILIKE ?", "%#{query}%")
   end
 end
