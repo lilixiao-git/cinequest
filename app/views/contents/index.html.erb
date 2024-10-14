@@ -4,8 +4,8 @@
     <div class="col-md-3 mb-3">
       <div class="card">
         <% if content.poster_path.present? %>
-          <% poster_size = "original" %>
           <% poster_url = "#{Tmdb::Configuration.get.images.secure_base_url}#{poster_size}#{content.poster_path}" %>
+          <% poster_size = "original" %>
           <%= image_tag poster_url, alt: content.title, style: "margin-right: 20px; width: 200px; height: auto;" %>
         <% end %>
         <div>
