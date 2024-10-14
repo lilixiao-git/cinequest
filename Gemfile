@@ -62,3 +62,6 @@ end
 gem "devise"
 gem 'sassc-rails'
 gem 'bootstrap', '~> 5.1'
+
+
+gem 'themoviedb-api'
