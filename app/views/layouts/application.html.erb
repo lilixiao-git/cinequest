@@ -3,16 +3,23 @@
 <head>
   <title><%= content_for(:title) || "Cinequest" %></title>
   <meta name="viewport" content="width=device-width,initial-scale=1">
-  <meta name="apple-mobile-web-app-capable" content="yes">
+  <meta name="mobile-web-app-capable" content="yes">
   <%= csrf_meta_tags %>
   <%= csp_meta_tag %>
-    <%= stylesheet_link_tag "tailwind", "inter-font", "data-turbo-track": "reload" %>
-  <%= stylesheet_link_tag 'application', media: 'all', 'data-turbo-track': 'reload' %>
+  <%= stylesheet_link_tag "tailwind", "inter-font", "data-turbo-track": "reload" %>
+
   <%= javascript_importmap_tags %>
 </head>
 
 <body class="bg-gray-100">
   <%= yield %>
+
+  <footer class="bg-gray-800 text-white text-center py-4">
+    <p>&copy; 2024 Cinequest - All Rights Reserved</p>
+    <ul class="flex justify-center space-x-4">
+      <li><a href="#" class="hover:underline">Privacy Policy</a></li>
+      <li><a href="#" class="hover:underline">Terms of Service</a></li>
+    </ul>
+  </footer>
 </body>
 </html>
-
