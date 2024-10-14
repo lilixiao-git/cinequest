@@ -1,4 +1,5 @@
 require 'open-uri'
+require 'timeout'
 
 tmdb_service = TmdbService.new
 
@@ -28,6 +29,17 @@ movie_ids.each do |id|
 
   if content.poster_path
     poster_url = "#{base_url}w500#{content.poster_path}"
-    content.poster_image.attach(io: URI.open(poster_url), filename: "#{content.title.parameterize}.jpg")
+
+    begin
+      Timeout.timeout(2) do
+        content.poster_image.attach(io: URI.open(poster_url), filename: "#{content.title.parameterize}.jpg")
+      end
+    rescue Timeout::Error
+      puts "Timeout: Failed to fetch poster for movie #{content.title}. Deleting movie record."
+      content.destroy
+    rescue => e
+      puts "Error: #{e.message} while fetching poster for movie #{content.title}. Deleting movie record."
+      content.destroy
+    end
   end
 end
