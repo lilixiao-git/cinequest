@@ -1,20 +1,8 @@
-<!DOCTYPE html>
-<html>
-<head>
-  <title>YourAppName</title>
-  <%= csrf_meta_tags %>
-  <%= csp_meta_tag %>
-  <%= stylesheet_link_tag 'application', media: 'all' %>
-  <%= javascript_importmap_tags %>
-</head>
-
 <body class="bg-gray-100">
   <header>
     <nav class="bg-white shadow">
       <div class="max-w-7xl mx-auto px-2 sm:px-6 lg:px-8">
         <div class="relative flex items-center justify-between h-16">
-          <div class="absolute inset-y-0 left-0 flex items-center sm:hidden">
-          </div>
           <div class="flex-1 flex items-center justify-center sm:items-stretch sm:justify-start">
             <a href="#" class="text-lg font-semibold text-gray-800">Cinequest</a>
           </div>
@@ -31,26 +19,23 @@
     </nav>
   </header>
 
-  <main class="container mx-auto my-8">
-    <div class="text-center">
-      <h1 class="text-4xl font-bold">Binge Your Favorite Shows</h1>
-      <p class="mt-4 text-lg">Discover the latest trending shows and movies!</p>
-      <p>
-        <%= link_to 'View All Movies', contents_path, class: "mt-5 inline-block bg-blue-500 text-white px-4 py-2 rounded" %>
-      </p>
-      <form action="/search" method="get" class="mt-5">
-        <input class="border border-gray-300 rounded py-2 px-4" type="search" placeholder="Search for a show or movie" aria-label="Search">
-        <button class="bg-blue-500 text-white px-4 py-2 rounded" type="submit">Search</button>
-      </form>
-    </div>
+  <main class="container mx-auto my-8 text-center">
+    <h1 class="text-4xl font-bold">Binge Your Favorite Shows</h1>
+    <p class="mt-4 text-lg">Discover the latest trending shows and movies!</p>
+    <p>
+      <%= link_to 'View All Movies', contents_path, class: "mt-5 inline-block bg-blue-500 text-white px-4 py-2 rounded hover:bg-blue-600" %>
+    </p>
+    <form action="/search" method="get" class="mt-5">
+      <input class="border border-gray-300 rounded py-2 px-4" type="search" placeholder="Search for a show or movie" aria-label="Search">
+      <button class="bg-blue-500 text-white px-4 py-2 rounded hover:bg-blue-600" type="submit">Search</button>
+    </form>
   </main>
 
   <footer class="bg-gray-800 text-white text-center py-4">
-    <p>&copy; 2024 YourAppName - All Rights Reserved</p>
-    <ul class="list-inline">
-      <li class="inline-block"><a href="#" class="text-white">Privacy Policy</a></li>
-      <li class="inline-block ml-2"><a href="#" class="text-white">Terms of Service</a></li>
+    <p>&copy; 2024 Cinequest - All Rights Reserved</p>
+    <ul class="flex justify-center space-x-4">
+      <li><a href="#" class="hover:underline">Privacy Policy</a></li>
+      <li><a href="#" class="hover:underline">Terms of Service</a></li>
     </ul>
   </footer>
 </body>
-</html>
