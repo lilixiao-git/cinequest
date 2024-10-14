@@ -2,8 +2,8 @@
 
 <div class="movie-details" style="display: flex;">
   <% if @content.poster_path.present? %>
-    <% poster_size = "w500" %>
     <% poster_url = "#{Tmdb::Configuration.get.images.secure_base_url}#{poster_size}#{@content.poster_path}" %>
+    <% poster_size = "w500" %>
     <%= image_tag poster_url, alt: @content.title, style: "margin-right: 20px; width: 300px; height: auto;" %>
   <% else %>
     <%= image_tag "default-movie.png", alt: "Default Poster", size: "300x450", style: "margin-right: 20px;" %>
