@@ -11,13 +11,13 @@
   <%= javascript_importmap_tags %>
 </head>
 
-<body class="bg-gray-100">
+<body class="bg-gray-100 flex flex-col min-h-screen">
     <header>
     <nav class="bg-white shadow-lg w-full">
       <div class="px-2 sm:px-6 lg:px-8">
         <div class="relative flex items-center justify-between h-16">
           <div class="flex-1 flex items-center justify-center sm:items-stretch sm:justify-start">
-            <a href="#" class="text-lg font-semibold text-gray-800">Cinequest</a>
+            <a href="<%= root_path %>" class="text-lg font-semibold text-gray-800">Cinequest</a>
           </div>
           <div class="hidden sm:block sm:ml-6">
             <div class="flex space-x-4">
@@ -31,9 +31,12 @@
       </div>
     </nav>
   </header>
-  <%= yield %>
 
-  <footer class="bg-gray-800 text-white text-center py-4">
+  <main class="flex-grow">
+  <%= yield %>
+  </main>
+
+  <footer class="bg-gray-800 text-white text-center py-4 mt-6">
     <p>&copy; 2024 Cinequest - All Rights Reserved</p>
     <ul class="flex justify-center space-x-4">
       <li><a href="#" class="hover:underline">Privacy Policy</a></li>
