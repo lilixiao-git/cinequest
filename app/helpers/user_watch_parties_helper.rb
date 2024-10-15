@@ -1,0 +1,2 @@
+module UserWatchPartiesHelper
+end

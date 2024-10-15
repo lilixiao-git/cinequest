@@ -1,0 +1,2 @@
+module WatchPartiesHelper
+end

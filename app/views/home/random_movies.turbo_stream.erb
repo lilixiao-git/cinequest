@@ -1,0 +1,21 @@
+<%= turbo_stream.replace 'random-movies-container' do %>
+  <div id="random-movies-container" class="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-2 lg:grid-cols-4 gap-6 px-4 mt-8">
+    <% @random_movies.each do |movie| %>
+      <%= link_to content_path(movie, from: 'home'), class: "relative max-w-sm rounded overflow-hidden shadow-lg bg-white transition-transform duration-300 hover:scale-105" do %>
+        <% if movie.poster_path.present? %>
+          <% poster_url = "https://image.tmdb.org/t/p/w500#{movie.poster_path}" %>
+          <%= image_tag poster_url, alt: movie.title, class: "w-full h-auto object-cover" %>
+        <% else %>
+          <%= image_tag "default-movie.png", alt: "Default Poster", class: "w-full h-auto object-cover" %>
+        <% end %>
+
+        <div class="p-4">
+          <h2 class="text-lg font-semibold">
+            <%= movie.title %>
+          </h2>
+          <p class="text-gray-600"><%= movie.release_year.present? ? movie.release_year : "Unknown Release Year" %></p>
+        </div>
+      <% end %>
+    <% end %>
+  </div>
+<% end %>

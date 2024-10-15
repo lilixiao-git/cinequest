@@ -1,21 +1,32 @@
 Rails.application.routes.draw do
   devise_for :users
   get "home/index"
-  # Define your application routes per the DSL in https://guides.rubyonrails.org/routing.html
 
-  # Reveal health status on /up that returns 200 if the app boots with no exceptions, otherwise 500.
-  # Can be used by load balancers and uptime monitors to verify that the app is live.
+  # Reveal health status on /up
   get "up" => "rails/health#show", as: :rails_health_check
 
-  # Render dynamic PWA files from app/views/pwa/*
+  # PWA routes
   get "service-worker" => "rails/pwa#service_worker", as: :pwa_service_worker
   get "manifest" => "rails/pwa#manifest", as: :pwa_manifest
 
-  # Defines the root path route ("/")
-  # root "posts#index"
-
+  # Root and additional routes
   root "home#index"
   get "search", to: "contents#search", as: "search_contents"
+  get 'random_movies', to: 'home#random_movies'
 
-  resources :contents, only: [ :index, :show ]
+  resources :contents, only: [:index, :show]
+
+  resources :watchlist_items
+  resources :reviews
+  resources :followings, only: [:create, :destroy]
+  resources :badges, only: [:index, :show]
+  resources :user_badges, only: [:index]
+  resources :leaderboards, only: [:index]
+  resources :watch_parties
+  resources :user_watch_parties, only: [:create]
+  resources :discussions
+  resources :comments, only: [:create]
+  resources :challenges, only: [:index, :show]
+  resources :user_challenges, only: [:index]
+
 end

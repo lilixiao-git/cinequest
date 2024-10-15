@@ -1,0 +1,20 @@
+<h1>Available Badges</h1>
+
+<table>
+  <thead>
+    <tr>
+      <th>Name</th>
+      <th>Description</th>
+      <th>Icon</th>
+    </tr>
+  </thead>
+  <tbody>
+    <% @badges.each do |badge| %>
+      <tr>
+        <td><%= badge.name %></td>
+        <td><%= badge.description %></td>
+        <td><img src="<%= badge.icon %>" alt="<%= badge.name %> icon"></td>
+      </tr>
+    <% end %>
+  </tbody>
+</table>

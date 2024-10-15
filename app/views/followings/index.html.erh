@@ -1,0 +1,22 @@
+<h1>Following List</h1>
+
+<table>
+  <thead>
+    <tr>
+      <th>Follower</th>
+      <th>Followed</th>
+      <th>Actions</th>
+    </tr>
+  </thead>
+  <tbody>
+    <% @followings.each do |following| %>
+      <tr>
+        <td><%= following.follower.username %></td>
+        <td><%= following.followed.username %></td>
+        <td>
+          <%= link_to 'Unfollow', following_path(following), method: :delete, data: { confirm: 'Are you sure?' } %>
+        </td>
+      </tr>
+    <% end %>
+  </tbody>
+</table>

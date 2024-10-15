@@ -1,0 +1,12 @@
+<h1>Reviews</h1>
+<ul>
+  <% @reviews.each do |review| %>
+    <li>
+      <strong><%= link_to review.content.title, content_path(review.content) %>:</strong>
+      <%= review.rating %>/5 - <%= review.comment %>
+      <%= link_to 'Edit', edit_review_path(review) %> |
+      <%= link_to 'Delete', review_path(review), method: :delete, data: { confirm: 'Are you sure?' } %>
+    </li>
+  <% end %>
+</ul>
+<%= link_to 'Add New Review', new_review_path %>

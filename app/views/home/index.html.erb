@@ -1,4 +1,3 @@
-
 <div class="my-8 text-center p-6 rounded-lg w-full mx-auto">
   <h1 class="text-4xl font-bold text-blue-600">Binge Your Favorite Shows</h1>
   <p class="mt-4 text-lg text-gray-600">Discover the latest trending shows and movies!</p>
@@ -8,11 +7,11 @@
     <button class="bg-blue-500 text-white px-4 py-2 rounded hover:bg-blue-600 transition-transform transform hover:scale-105" type="submit">Search</button>
   </form>
 
-  <p>
-    <%= link_to 'View All Movies', contents_path, class: "mt-5 inline-block bg-blue-500 text-white px-4 py-2 rounded hover:bg-blue-600 transition-transform transform hover:scale-105" %>
-  </p>
-
-  <div class="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-2 lg:grid-cols-4 gap-6 px-4 mt-8">
+  <div class="flex justify-center space-x-4 mt-5">
+    <%= link_to 'View All Movies', contents_path, class: "inline-block bg-blue-500 text-white px-4 py-2 rounded hover:bg-blue-600 transition-transform transform hover:scale-105" %>
+    <%= button_to 'Refresh Movies', random_movies_path, method: :get, remote: true, class: "inline-block bg-blue-500 text-white px-4 py-2 rounded hover:bg-blue-600 transition-transform transform hover:scale-105", data: { turbo_action: "replace" } %>
+  </div>
+  <div id="random-movies-container" class="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-2 lg:grid-cols-4 gap-6 px-4 mt-8">
     <% @random_movies.each do |movie| %>
       <%= link_to content_path(movie, from: 'home'), class: "relative max-w-sm rounded overflow-hidden shadow-lg bg-white transition-transform duration-300 hover:scale-105" do %>
         <% if movie.poster_path.present? %>
