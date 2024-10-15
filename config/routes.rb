@@ -12,21 +12,28 @@ Rails.application.routes.draw do
   # Root and additional routes
   root "home#index"
   get "search", to: "contents#search", as: "search_contents"
-  get 'random_movies', to: 'home#random_movies'
+  get "random_movies", to: "home#random_movies"
 
-  resources :contents, only: [:index, :show]
+  resources :cinetune, only: [ :index ] do
+    collection do
+      post "choose"
+      get "recommend"
+    end
+  end
+
+
+  resources :contents, only: [ :index, :show ]
 
   resources :watchlist_items
   resources :reviews
-  resources :followings, only: [:create, :destroy]
-  resources :badges, only: [:index, :show]
-  resources :user_badges, only: [:index]
-  resources :leaderboards, only: [:index]
+  resources :followings, only: [ :create, :destroy ]
+  resources :badges, only: [ :index, :show ]
+  resources :user_badges, only: [ :index ]
+  resources :leaderboards, only: [ :index ]
   resources :watch_parties
-  resources :user_watch_parties, only: [:create]
+  resources :user_watch_parties, only: [ :create ]
   resources :discussions
-  resources :comments, only: [:create]
-  resources :challenges, only: [:index, :show]
-  resources :user_challenges, only: [:index]
-
+  resources :comments, only: [ :create ]
+  resources :challenges, only: [ :index, :show ]
+  resources :user_challenges, only: [ :index ]
 end

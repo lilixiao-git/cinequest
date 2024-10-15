@@ -1,0 +1,31 @@
+<h1 class="text-5xl font-extrabold text-center my-12 text-gray-800 tracking-wider">Movie Recommendations For You</h1>
+
+<div class="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-3 lg:grid-cols-4 gap-8 px-6">
+  <% if @recommended_movies.present? %>
+    <% @recommended_movies.each do |movie| %>
+      <% poster_url = "https://image.tmdb.org/t/p/w500#{movie.poster_path}" %>
+      <div class="relative max-w-full rounded-lg overflow-hidden shadow-xl bg-white transition-transform duration-300 hover:scale-105 group">
+        <%= image_tag poster_url, alt: movie.title, class: "w-full h-auto object-cover transition-opacity duration-300 group-hover:opacity-80" %>
+
+        <div class="p-5 relative z-20 bg-gray-50 shadow-inner group-hover:shadow-lg transition-shadow duration-300">
+          <h2 class="text-xl font-semibold text-gray-800 leading-tight group-hover:text-indigo-600 transition-colors duration-300">
+            <%= movie.title %>
+          </h2>
+          <p class="text-gray-500 text-sm mt-1"><%= movie.release_date.present? ? movie.release_date.split('-').first : "Unknown Release Year" %></p>
+        </div>
+
+        <!-- Like Button -->
+        <div class="absolute bottom-5 right-5">
+          <%= button_to "Like", like_movie_path(movie), method: :post, class: "bg-green-600 text-white px-4 py-2 rounded-full hover:bg-green-500 transition-colors duration-300" %>
+        </div>
+      </div>
+    <% end %>
+  <% else %>
+    <p class="text-center text-lg text-gray-600">No recommendations available right now. Please choose some movies first!</p>
+  <% end %>
+</div>
+
+<!-- Back Button to Choose More Movies -->
+<div class="mt-12 flex justify-center">
+  <%= link_to "Choose More Movies", choose_movies_path, class: "bg-indigo-600 text-white px-6 py-3 rounded-lg hover:bg-indigo-500 transition-colors duration-300" %>
+</div>

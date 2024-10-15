@@ -1,0 +1,21 @@
+<h1>Cinetune</h1>
+
+<h2>Select Your Movies</h2>
+
+<% if @movies.any? %>
+  <div class="movies">
+    <% @movies.each do |movie| %>
+      <div class="movie">
+        <h3><%= movie[:title] %></h3>
+        <p><%= movie[:description] %></p>
+        <p>Release Year: <%= movie[:release_year] %></p>
+        <% if movie[:poster_path] %>
+          <img src="<%= "https://image.tmdb.org/t/p/w500#{movie[:poster_path]}" %>" alt="<%= movie[:title] %> Poster" />
+        <% end %>
+        <%= button_to 'Choose', choose_cinetune_path(movie_id: movie[:id]), method: :post %>
+      </div>
+    <% end %>
+  </div>
+<% else %>
+  <p>No movies available at the moment.</p>
+<% end %>

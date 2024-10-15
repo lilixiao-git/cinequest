@@ -1,0 +1,13 @@
+# Read about fixtures at https://api.rubyonrails.org/classes/ActiveRecord/FixtureSet.html
+
+one:
+  user: one
+  chosen_content_ids: 1
+  recommended_content_id: 1
+  completed: false
+
+two:
+  user: two
+  chosen_content_ids: 1
+  recommended_content_id: 1
+  completed: false

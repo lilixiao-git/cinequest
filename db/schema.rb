@@ -10,7 +10,7 @@
 #
 # It's strongly recommended that you check this file into your version control system.
 
-ActiveRecord::Schema[7.2].define(version: 2024_10_15_150537) do
+ActiveRecord::Schema[7.2].define(version: 2024_10_15_162317) do
   # These are extensions that must be enabled in order to support this database
   enable_extension "plpgsql"
 
@@ -57,6 +57,16 @@ ActiveRecord::Schema[7.2].define(version: 2024_10_15_150537) do
     t.datetime "end_date"
     t.datetime "created_at", null: false
     t.datetime "updated_at", null: false
+  end
+
+  create_table "cinetune_sessions", force: :cascade do |t|
+    t.bigint "user_id", null: false
+    t.integer "recommended_content_id"
+    t.boolean "completed"
+    t.datetime "created_at", null: false
+    t.datetime "updated_at", null: false
+    t.text "chosen_content_ids", default: [], array: true
+    t.index ["user_id"], name: "index_cinetune_sessions_on_user_id"
   end
 
   create_table "comments", force: :cascade do |t|
@@ -196,6 +206,7 @@ ActiveRecord::Schema[7.2].define(version: 2024_10_15_150537) do
 
   add_foreign_key "active_storage_attachments", "active_storage_blobs", column: "blob_id"
   add_foreign_key "active_storage_variant_records", "active_storage_blobs", column: "blob_id"
+  add_foreign_key "cinetune_sessions", "users"
   add_foreign_key "comments", "discussions"
   add_foreign_key "comments", "users"
   add_foreign_key "content_genres", "contents"
