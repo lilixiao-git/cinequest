@@ -21,9 +21,11 @@
       <strong>Description:</strong> <%= @content.description %>
     </p>
     <div class="mt-auto mb-5">
-      <%= link_to 'Back to Movies', contents_path, class: "inline-block bg-blue-500 text-white px-4 py-2 rounded-lg shadow hover:bg-blue-600 transition duration-300" %>
+      <% if params[:from] == 'home' %>
+        <%= link_to 'Back', root_path, class: "inline-block bg-blue-500 text-white px-4 py-2 rounded-lg shadow hover:bg-blue-600 transition duration-300" %>
+      <% else %>
+        <%= link_to 'Back to Movies', contents_path, class: "inline-block bg-blue-500 text-white px-4 py-2 rounded-lg shadow hover:bg-blue-600 transition duration-300" %>
+      <% end %>
     </div>
   </div>
 </div>
-
-

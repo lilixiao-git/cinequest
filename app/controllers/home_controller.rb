@@ -1,5 +1,5 @@
 class HomeController < ApplicationController
   def index
-    @contents = Content.all  # Fetch all contents or whatever logic you have
+    @random_movies = Content.order("RANDOM()").limit(4)
   end
 end

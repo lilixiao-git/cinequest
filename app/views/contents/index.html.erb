@@ -1,26 +1,44 @@
 <h1 class="text-4xl font-bold text-center my-8">Movies</h1>
+
 <div class="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-3 lg:grid-cols-4 gap-6 px-4">
-  <% @contents.each do |content| %>
-    <div class="relative max-w-sm rounded overflow-hidden shadow-lg bg-white transition-transform duration-300 hover:scale-105 group">
-      <% if content.poster_path.present? %>
-        <% poster_size = "original" %>
-        <% poster_url = "#{Tmdb::Configuration.get.images.secure_base_url}#{poster_size}#{content.poster_path}" %>
-        <%= image_tag poster_url, alt: content.title, class: "w-full h-auto object-cover transition-transform duration-300" %>
-      <% else %>
-        <%= image_tag "default-movie.png", alt: "Default Poster", class: "w-full h-auto object-cover" %>
+  <% if @movies.present? %>
+    <% @movies.each do |movie| %>
+      <% poster_url = "https://image.tmdb.org/t/p/w500#{movie.poster_path}" %>
+      <%= link_to content_path(movie.id), class: "relative max-w-sm rounded overflow-hidden shadow-lg bg-white transition-transform duration-300 hover:scale-105 group" do %>
+        <%= image_tag poster_url, alt: movie.title, class: "w-full h-auto object-cover" %>
+
+        <div class="absolute inset-0 bg-black bg-opacity-70 flex items-center justify-center text-white opacity-0 transition-opacity duration-300 hover:opacity-100 z-10">
+          <p class="p-4 text-center"><%= movie.overview %></p>
+        </div>
+
+        <div class="p-4 relative z-20">
+          <h2 class="text-lg font-semibold">
+            <%= movie.title %>
+          </h2>
+          <p class="text-gray-600"><%= movie.release_date.present? ? movie.release_date.split('-').first : "Unknown Release Year" %></p>
+        </div>
       <% end %>
+    <% end %>
+  <% elsif @contents.present? %>
+    <% @contents.each do |content| %>
+      <% poster_url = "https://image.tmdb.org/t/p/w500#{content.poster_path}" %>
+      <%= link_to content_path(content.id), class: "relative max-w-sm rounded overflow-hidden shadow-lg bg-white transition-transform duration-300 hover:scale-105 group" do %>
+        <%= image_tag poster_url, alt: content.title, class: "w-full h-auto object-cover" %>
 
-      <!-- Overlay -->
-      <div class="absolute inset-0 bg-black bg-opacity-70 flex items-center justify-center text-white opacity-0 transition-opacity duration-300 hover:opacity-100 z-10">
-        <p class="p-4 text-center"><%= content.description %></p>
-      </div>
+        <div class="absolute inset-0 bg-black bg-opacity-70 flex items-center justify-center text-white opacity-0 transition-opacity duration-300 hover:opacity-100 z-10">
+          <p class="p-4 text-center"><%= content.description %></p>
+        </div>
 
-      <div class="p-4 relative z-20">
-        <h2 class="text-lg font-semibold">
-          <%= link_to content.title, content_path(content), class: "hover:text-blue-500 transition-colors duration-300" %>
-        </h2>
-        <p class="text-gray-600"><%= content.release_year %></p>
-      </div>
-    </div>
+        <div class="p-4 relative z-20">
+          <h2 class="text-lg font-semibold">
+            <%= content.title %>
+          </h2>
+          <p class="text-gray-600"><%= content.release_year.present? ? content.release_year : "Unknown Release Year" %></p>
+        </div>
+      <% end %>
+    <% end %>
+  <% else %>
+    <p>No movies or contents available to display.</p>
   <% end %>
 </div>
+

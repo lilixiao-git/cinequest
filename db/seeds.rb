@@ -1,5 +1,6 @@
 require 'open-uri'
 
+# Initialize the TMDB service
 tmdb_service = TmdbService.new
 config = Tmdb::Configuration.get
 base_url = config.images.base_url
@@ -9,7 +10,7 @@ Content.destroy_all
 Genre.destroy_all
 
 # Fetch and map genres
-genres_data = TmdbService.fetch_genres # This already returns an array of genres
+genres_data = TmdbService.fetch_genres
 genres_map = genres_data.each_with_object({}) do |genre, hash|
   hash[genre.id] = genre.name
 end
@@ -40,7 +41,7 @@ def seed_movie(movie_data, genres_map, base_url)
       end
     end
 
-    # Attach poster image if present
+    # Attach poster if available
     if content.poster_path
       poster_url = "#{base_url}w500#{content.poster_path}"
       content.poster_image.attach(io: URI.open(poster_url), filename: "#{content.title.parameterize}.jpg")
@@ -49,8 +50,8 @@ def seed_movie(movie_data, genres_map, base_url)
   end
 end
 
-# Fetch popular movies (seed 100 popular movies)
-total_movies_to_seed = 100
+# Seed popular movies (example logic remains the same)
+total_movies_to_seed = 10
 movies_seeded = 0
 page_number = 1
 
@@ -70,11 +71,19 @@ end
 
 puts "Seeded #{movies_seeded} popular movies."
 
-# Fetch and seed "Lord of the Rings" movies
-lotr_movies = tmdb_service.fetch_lord_of_the_rings_movies
+# Seed movies based on user search input
+puts "Enter a search query to seed specific movies:"
+user_query = gets.chomp
 
-lotr_movies.each do |movie_data|
-  seed_movie(movie_data, genres_map, base_url)
+searched_movies = tmdb_service.fetch_movies_by_query(user_query)
+
+if searched_movies.any?
+  searched_movies.each do |movie_data|
+    seed_movie(movie_data, genres_map, base_url)
+  end
+  puts "Seeded movies based on your search query: '#{user_query}'."
+else
+  puts "No movies found for your search query: '#{user_query}'."
 end
 
-puts "Seeded #{Content.count} total movies, including Lord of the Rings movies."
+puts "Seeded #{Content.count} total movies."
