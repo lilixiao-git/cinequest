@@ -69,21 +69,3 @@ while movies_seeded < total_movies_to_seed
   page_number += 1
 end
 
-puts "Seeded #{movies_seeded} popular movies."
-
-# Seed movies based on user search input
-puts "Enter a search query to seed specific movies:"
-user_query = gets.chomp
-
-searched_movies = tmdb_service.fetch_movies_by_query(user_query)
-
-if searched_movies.any?
-  searched_movies.each do |movie_data|
-    seed_movie(movie_data, genres_map, base_url)
-  end
-  puts "Seeded movies based on your search query: '#{user_query}'."
-else
-  puts "No movies found for your search query: '#{user_query}'."
-end
-
-puts "Seeded #{Content.count} total movies."
