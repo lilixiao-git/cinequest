@@ -14,7 +14,20 @@ class TmdbService
     Tmdb::Genre.movie_list
   end
 
-  def fetch_movies_by_query(query)
-    Tmdb::Search.movie(query).results
+  def fetch_movies(movie_ids)
+    movie_ids.map do |id|
+      response = Tmdb::Movie.detail(id)
+      OpenStruct.new(
+        id: response.id,
+        title: response.title,
+        overview: response.overview,
+        poster_path: response.poster_path,
+        genre_ids: response.genres.map(&:id)
+      )
+    end
+  end
+
+  def fetch_lord_of_the_rings_movies
+    Tmdb::Search.movie("Lord of the Rings").results
   end
 end

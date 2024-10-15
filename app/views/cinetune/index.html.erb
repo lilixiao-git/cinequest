@@ -1,21 +1,31 @@
-<h1>Cinetune</h1>
+<div class="container mx-auto px-4">
+  <h1 class="text-5xl font-extrabold text-center my-12 text-gray-800 tracking-wider">Select One Movie</h1>
 
-<h2>Select Your Movies</h2>
-
-<% if @movies.any? %>
-  <div class="movies">
+  <div class="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-3 lg:grid-cols-3 gap-8">
     <% @movies.each do |movie| %>
-      <div class="movie">
-        <h3><%= movie[:title] %></h3>
-        <p><%= movie[:description] %></p>
-        <p>Release Year: <%= movie[:release_year] %></p>
-        <% if movie[:poster_path] %>
-          <img src="<%= "https://image.tmdb.org/t/p/w500#{movie[:poster_path]}" %>" alt="<%= movie[:title] %> Poster" />
-        <% end %>
-        <%= button_to 'Choose', choose_cinetune_path(movie_id: movie[:id]), method: :post %>
-      </div>
+      <%= form_with url: choose_cinetune_index_path, method: :post, local: true do %>
+        <%= hidden_field_tag :movie_id, movie[:id] %>
+        <div class="bg-white shadow-lg rounded-lg transition-transform duration-300 hover:scale-105 select-card" onclick="this.closest('form').submit();">
+          <h2 class="text-xl font-semibold text-center p-4"><%= movie[:title] %></h2>
+          <% if movie[:poster_path] %>
+            <%= image_tag "#{Tmdb::Configuration.get.images.base_url}w500#{movie[:poster_path]}", class: 'rounded-lg mb-4' %>
+          <% end %>
+        </div>
+      <% end %>
     <% end %>
   </div>
-<% else %>
-  <p>No movies available at the moment.</p>
-<% end %>
+</div>
+
+<style>
+  .select-card {
+    max-height: 65vh;
+    overflow: hidden;
+    cursor: pointer; /* Change cursor to indicate it's clickable */
+  }
+
+  .select-card img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+  }
+</style>
