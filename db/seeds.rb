@@ -1,25 +1,20 @@
 require 'open-uri'
 
-# Initialize the TMDB service
 tmdb_service = TmdbService.new
 config = Tmdb::Configuration.get
 base_url = config.images.base_url
 
-# Clear existing data
 Content.destroy_all
 Genre.destroy_all
 
-# Fetch and map genres
 genres_data = TmdbService.fetch_genres
 genres_map = genres_data.each_with_object({}) do |genre, hash|
   hash[genre.id] = genre.name
 end
 
-# Function to create or update content with genres and posters
 def seed_movie(movie_data, genres_map, base_url)
   return unless movie_data
 
-  # Create or update content for each movie
   content = Content.find_or_initialize_by(tmdb_id: movie_data.id)
   content.title = movie_data.title
   content.description = movie_data.overview
@@ -29,8 +24,6 @@ def seed_movie(movie_data, genres_map, base_url)
 
   if content.save
     puts "Created/Updated: #{content.title}"
-
-    # Associate genres
     if movie_data['genre_ids'].present?
       movie_data['genre_ids'].each do |genre_id|
         genre_name = genres_map[genre_id]
@@ -41,7 +34,6 @@ def seed_movie(movie_data, genres_map, base_url)
       end
     end
 
-    # Attach poster if available
     if content.poster_path
       poster_url = "#{base_url}w500#{content.poster_path}"
       content.poster_image.attach(io: URI.open(poster_url), filename: "#{content.title.parameterize}.jpg")
@@ -50,7 +42,6 @@ def seed_movie(movie_data, genres_map, base_url)
   end
 end
 
-# Seed popular movies (example logic remains the same)
 total_movies_to_seed = 10
 movies_seeded = 0
 page_number = 1
@@ -68,4 +59,3 @@ while movies_seeded < total_movies_to_seed
 
   page_number += 1
 end
-
