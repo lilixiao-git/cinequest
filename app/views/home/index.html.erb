@@ -1,30 +1,37 @@
-<div class="my-8 text-center p-6 rounded-lg w-full mx-auto">
-  <h1 class="text-4xl font-bold text-blue-600">Binge Your Favorite Shows 🍿</h1>
-  <p class="mt-4 text-lg text-gray-600">Discover the latest trending shows and movies!</p>
+<div class="min-h-screen flex flex-col bg-gray-50">
 
-  <form action="<%= search_contents_path %>" method="get" class="mt-5">
-    <input class="border border-gray-300 rounded py-2 px-4 focus:outline-none focus:ring-2 focus:ring-blue-500" type="search" name="query" placeholder="Search for a show or movie" aria-label="Search" required>
-    <button class="bg-blue-500 text-white px-4 py-2 rounded hover:bg-blue-600 transition-transform transform hover:scale-105" type="submit">Search</button>
-  </form>
-
-  <div class="flex justify-center space-x-4 mt-5">
-    <%= link_to 'View All Movies', contents_path, class: "inline-block bg-blue-500 text-white px-4 py-2 rounded hover:bg-blue-600 transition-transform transform hover:scale-105" %>
-    <%= button_to 'Refresh Movies', random_movies_path, method: :get, remote: true, class: "inline-block bg-blue-500 text-white px-4 py-2 rounded hover:bg-blue-600 transition-transform transform hover:scale-105", data: { turbo_action: "replace" } %>
+  <div class="flex justify-between items-center px-8 py-16 bg-gray-100">
+    <div class="w-1/2">
+      <h1 class="text-4xl font-bold text-gray-900">Get Personalised Movies and Shows Recommendations</h1>
+      <p class="mt-4 text-lg text-gray-600">Find your next favourite movies and shows with our AI-powered affinity score!</p>
+      <a href="/users/sign_up" class="mt-6 inline-block bg-black text-white px-6 py-3 rounded-lg hover:bg-gray-800 transition">Sign up</a>
+    </div>
+    <div class="w-1/2 bg-gray-200 h-96"></div>
   </div>
-  <div id="random-movies-container" class="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-2 lg:grid-cols-4 gap-6 px-4 mt-8">
-    <% @random_movies.each do |movie| %>
-      <%= link_to content_path(movie, from: 'home'), class: "relative max-w-sm rounded overflow-hidden shadow-lg bg-white transition-transform duration-300 hover:scale-105" do %>
-        <% if movie.poster_path.present? %>
-          <% poster_url = "https://image.tmdb.org/t/p/w500#{movie.poster_path}" %>
-          <%= image_tag poster_url, alt: movie.title, class: "w-full h-auto object-cover" %>
-        <% else %>
-          <%= image_tag "default-movie.png", alt: "Default Poster", class: "w-full h-auto object-cover" %>
-        <% end %>
 
-        <div class="p-4">
-          <h2 class="text-lg font-semibold">
-            <%= movie.title %>
-          </h2>
+    <div class="px-8 py-8 bg-white">
+    <form action="<%= search_contents_path %>" method="get" class="flex justify-center space-x-4">
+      <input type="text" name="query" placeholder="Search for movies or shows..." class="w-full sm:w-1/2 p-3 border border-gray-300 rounded-lg focus:outline-none focus:ring-2 focus:ring-blue-500" />
+      <button type="submit" class="bg-blue-500 text-white px-6 py-3 rounded-lg hover:bg-blue-600 transition">Search</button>
+    </form>
+  </div>
+
+<div class="px-8 py-16 bg-white">
+  <h2 class="text-2xl font-bold text-gray-900">Our Top Picks</h2>
+  <div id="random-movies-container" class="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-3 lg:grid-cols-4 gap-6 mt-8">
+    <% @random_movies.each do |movie| %>
+      <%= link_to content_path(movie, from: 'home'), class: "relative h-full rounded overflow-hidden shadow-lg bg-white transition-transform duration-300 hover:scale-105" do %>
+        <div class="h-64">
+          <% if movie.poster_path.present? %>
+            <% poster_url = "https://image.tmdb.org/t/p/w500#{movie.poster_path}" %>
+            <%= image_tag poster_url, alt: movie.title, class: "w-full h-full object-cover" %>
+          <% else %>
+            <%= image_tag "default-movie.png", alt: "Default Poster", class: "w-full h-full object-cover" %>
+          <% end %>
+        </div>
+
+        <div class="p-4 flex flex-col justify-between h-full">
+          <h3 class="text-lg font-semibold truncate"><%= movie.title %></h3>
           <p class="text-gray-600"><%= movie.release_year.present? ? movie.release_year : "Unknown Release Year" %></p>
         </div>
       <% end %>
@@ -32,11 +39,37 @@
   </div>
 </div>
 
-<style>
-  .p-6 {
-    padding: 2.5rem;
-  }
+  <footer class="w-full bg-gray-100 py-6">
+    <div class="max-w-7xl mx-auto flex justify-between items-center">
+      <div class="flex items-center space-x-4">
+        <img src="/path-to-logo.svg" alt="Logo" class="h-8">
+        <div class="text-gray-600">
+          <p class="text-sm">Amet minim mollit non deserunt ullamco est sit aliqua dolor do amet sint.</p>
+        </div>
+      </div>
+      <div class="flex space-x-8">
+        <div class="text-gray-600">
+          <h4 class="font-bold mb-2">Heading</h4>
+          <a href="#" class="block">Link here</a>
+          <a href="#" class="block">Link here</a>
+          <a href="#" class="block">Link here</a>
+          <a href="#" class="block">Link here</a>
+        </div>
+        <div class="text-gray-600">
+          <h4 class="font-bold mb-2">Connect with us</h4>
+          <div class="flex space-x-4">
+            <a href="#"><img src="/path-to-icon.svg" alt="icon" class="h-6"></a>
+            <a href="#"><img src="/path-to-icon.svg" alt="icon" class="h-6"></a>
+            <a href="#"><img src="/path-to-icon.svg" alt="icon" class="h-6"></a>
+            <a href="#"><img src="/path-to-icon.svg" alt="icon" class="h-6"></a>
+          </div>
+        </div>
+      </div>
+    </div>
+  </footer>
+</div>
 
+<style>
   .hover\:scale-105:hover {
     transform: scale(1.05);
   }
