@@ -22,8 +22,26 @@ def seed_movie(movie_data, genres_map, base_url)
   content.content_type = 'movie'
   content.poster_path = movie_data.poster_path
 
+  # Fetch additional details (Director, Actors, and Ratings)
+  movie_credits = TmdbService.new.fetch_movie_credits(movie_data.id)
+  director = movie_credits[:crew]&.find { |crew_member| crew_member['job'] == 'Director' }&.fetch('name', 'Unknown Director')
+  top_actors = movie_credits[:cast]&.take(5)&.map { |cast_member| cast_member['name'] }
+
+  director = movie_credits[:crew]&.find { |crew_member| crew_member['job'] == 'Director' }&.fetch('name', 'Unknown Director') || 'Unknown Director'
+top_actors = movie_credits[:cast]&.take(5)&.map { |cast_member| cast_member['name'] } || ['Unknown Actors']
+
+  # Fetch ratings
+  movie_ratings = TmdbService.new.fetch_movie_details(movie_data.id)
+  tmdb_rating = movie_ratings['vote_average']
+
+  content.director = director
+  content.actors = top_actors.join(', ')
+  content.tmdb_rating = tmdb_rating
+
   if content.save
     puts "Created/Updated: #{content.title}"
+
+    # Associate genres
     if movie_data['genre_ids'].present?
       movie_data['genre_ids'].each do |genre_id|
         genre_name = genres_map[genre_id]
@@ -34,6 +52,7 @@ def seed_movie(movie_data, genres_map, base_url)
       end
     end
 
+    # Attach poster image if available
     if content.poster_path
       poster_url = "#{base_url}w500#{content.poster_path}"
       content.poster_image.attach(io: URI.open(poster_url), filename: "#{content.title.parameterize}.jpg")

@@ -27,7 +27,21 @@ class TmdbService
     end
   end
 
-  def fetch_movies_by_query(query)
-    Tmdb::Search.movie(query).results
+  def fetch_movie_details(movie_id)
+    Tmdb::Movie.detail(movie_id)
+  end
+
+  def fetch_movie_credits(movie_id)
+    details = Tmdb::Movie.detail(movie_id, append_to_response: 'credits')
+    credits = details['credits'] || { 'cast' => [], 'crew' => [] }
+
+    {
+      cast: credits['cast'],
+      crew: credits['crew']
+    }
+  end
+
+  def fetch_movie_ratings(movie_id)
+    Tmdb::Movie.reviews(movie_id)
   end
 end

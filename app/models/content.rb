@@ -1,6 +1,7 @@
 class Content < ApplicationRecord
   has_many :content_genres, dependent: :destroy
   has_many :genres, through: :content_genres
+  
 
   validates :tmdb_id, uniqueness: true, allow_nil: true
   validates :title, presence: true
