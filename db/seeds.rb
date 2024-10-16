@@ -12,9 +12,11 @@ genres_map = genres_data.each_with_object({}) do |genre, hash|
   hash[genre.id] = genre.name
 end
 
+# Existing seed_movie method
 def seed_movie(movie_data, genres_map, base_url)
   return unless movie_data
 
+  # Fetch movie details
   content = Content.find_or_initialize_by(tmdb_id: movie_data.id)
   content.title = movie_data.title
   content.description = movie_data.overview
@@ -22,24 +24,22 @@ def seed_movie(movie_data, genres_map, base_url)
   content.content_type = 'movie'
   content.poster_path = movie_data.poster_path
 
-  # Fetch additional details (Director, Actors, and Ratings)
-  movie_credits = TmdbService.new.fetch_movie_credits(movie_data.id)
-  director = movie_credits[:crew]&.find { |crew_member| crew_member['job'] == 'Director' }&.fetch('name', 'Unknown Director')
-  top_actors = movie_credits[:cast]&.take(5)&.map { |cast_member| cast_member['name'] }
-
-  director = movie_credits[:crew]&.find { |crew_member| crew_member['job'] == 'Director' }&.fetch('name', 'Unknown Director') || 'Unknown Director'
-top_actors = movie_credits[:cast]&.take(5)&.map { |cast_member| cast_member['name'] } || ['Unknown Actors']
+  # Fetch director and actors using the updated TmdbService methods
+  director = TmdbService.new.fetch_director(movie_data.id)
+  top_actors = TmdbService.new.fetch_top_actors(movie_data.id)
 
   # Fetch ratings
-  movie_ratings = TmdbService.new.fetch_movie_details(movie_data.id)
+  movie_ratings = Tmdb::Movie.detail(movie_data.id)
   tmdb_rating = movie_ratings['vote_average']
 
-  content.director = director
-  content.actors = top_actors.join(', ')
+  # Set additional fields
+  content.director = director || 'Unknown Director'
+  content.actors = top_actors.join(', ') || 'Unknown Actors'
   content.tmdb_rating = tmdb_rating
 
   if content.save
     puts "Created/Updated: #{content.title}"
+    puts "Director: #{content.director}"
 
     # Associate genres
     if movie_data['genre_ids'].present?
@@ -61,7 +61,7 @@ top_actors = movie_credits[:cast]&.take(5)&.map { |cast_member| cast_member['nam
   end
 end
 
-total_movies_to_seed = 10
+total_movies_to_seed = 1
 movies_seeded = 0
 page_number = 1
 

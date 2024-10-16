@@ -1,7 +1,6 @@
 class Content < ApplicationRecord
   has_many :content_genres, dependent: :destroy
   has_many :genres, through: :content_genres
-  
 
   validates :tmdb_id, uniqueness: true, allow_nil: true
   validates :title, presence: true
@@ -10,7 +9,7 @@ class Content < ApplicationRecord
 
   has_one_attached :poster_image
 
-
+  # Methods for poster URL and attachment
   def poster_url
     return unless poster_path
     "https://image.tmdb.org/t/p/w500#{poster_path}"
@@ -23,5 +22,10 @@ class Content < ApplicationRecord
     poster_image.attach(io: downloaded_image, filename: "#{title}_poster.jpg", content_type: "image/jpeg")
   rescue OpenURI::HTTPError => e
     Rails.logger.error("Failed to attach poster image for #{title}: #{e.message}")
+  end
+
+  # New method to display the actors
+  def display_actors
+    actors.present? ? actors.split(', ').join(', ') : 'Unknown Actors'
   end
 end
