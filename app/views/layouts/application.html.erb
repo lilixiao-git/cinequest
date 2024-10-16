@@ -16,7 +16,9 @@
   <div class="px-2 sm:px-6 lg:px-8">
     <div class="relative flex items-center justify-between h-16">
       <div class="flex-1 flex items-center justify-center sm:items-stretch sm:justify-start">
-        <a href="<%= root_path %>" class="text-lg font-semibold text-gray-800">Cinequest</a>
+        <a href="<%= root_path %>" class="flex items-center">
+          <%= image_tag "CQlogo3.png", alt: "Cinequest Logo", class: "h-full max-h-12 sm:max-h-10 lg:max-h-12" %>
+        </a>
       </div>
       <div class="hidden sm:block sm:ml-6">
         <div class="flex space-x-4">
@@ -36,6 +38,11 @@
   </div>
 </nav>
 
+<style>
+  .grid{
+  justify-items: center;
+  }
+</style>
   </header>
 
   <main class="flex-grow">

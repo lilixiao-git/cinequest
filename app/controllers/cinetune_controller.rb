@@ -51,6 +51,7 @@ class CinetuneController < ApplicationController
       flash[:alert] = "Could not find a suitable recommendation."
       redirect_to cinetune_index_path and return
     end
+    @cinetune_session.chosen_content_ids ||= []
 
     render :recommend
   end
