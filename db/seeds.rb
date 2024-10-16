@@ -4,6 +4,7 @@ tmdb_service = TmdbService.new
 config = Tmdb::Configuration.get
 base_url = config.images.base_url
 
+WatchlistItem.destroy_all
 Content.destroy_all
 Genre.destroy_all
 

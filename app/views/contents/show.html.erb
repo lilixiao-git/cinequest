@@ -18,10 +18,10 @@
 
     <div class="flex flex-col justify-start">
       <p class="text-lg font-semibold mb-2">
-        <strong>Director:</strong> <%= @content.director %>
+        <strong>Director:</strong> <%= @content.director.present? ? @content.director : 'Unknown' %>
       </p>
       <p class="text-lg font-semibold mb-2">
-        <strong>Actors:</strong> <%= @content.actors %>
+        <strong>Actors:</strong> <%= @content.actors.present? ? @content.actors : 'Unknown' %>
       </p>
       <p class="text-lg font-semibold mb-2">
         <strong>Genres:</strong> <%= @content.genres.map(&:name).join(', ') %>
@@ -37,34 +37,11 @@
       </p>
 
       <div class="flex space-x-4">
-        <%= button_to 'Add to Watchlist', class: "bg-blue-500 text-white px-4 py-2 rounded-lg shadow hover:bg-blue-600 transition duration-300" %>
-        <%= button_to 'Watch Trailer',  class: "bg-green-500 text-white px-4 py-2 rounded-lg shadow hover:bg-green-600 transition duration-300" %>
-        <%= button_to 'Start Watch Party',  class: "bg-yellow-500 text-white px-4 py-2 rounded-lg shadow hover:bg-yellow-600 transition duration-300" %>
-        <%= button_to 'Add My Review',  class: "bg-red-500 text-white px-4 py-2 rounded-lg shadow hover:bg-red-600 transition duration-300" %>
+        <%= button_to 'Add to Watchlist', watchlist_items_path(watchlist_item: { content_id: @content.id }), method: :post, class: "bg-blue-500 text-white px-4 py-2 rounded-lg shadow hover:bg-blue-600 transition duration-300" %>
+        <%= button_to 'Watch Trailer', class: "bg-green-500 text-white px-4 py-2 rounded-lg shadow hover:bg-green-600 transition duration-300" %>
+        <%= button_to 'Start Watch Party', class: "bg-yellow-500 text-white px-4 py-2 rounded-lg shadow hover:bg-yellow-600 transition duration-300" %>
+        <%= button_to 'Add My Review', class: "bg-red-500 text-white px-4 py-2 rounded-lg shadow hover:bg-red-600 transition duration-300" %>
       </div>
     </div>
-  </div>
-
-  <div class="bg-gray-100 p-4 rounded-lg mb-6">
-    <h2 class="text-2xl font-bold text-center mb-4">Unlock These Badges</h2>
-    <div class="flex justify-center space-x-4">
-      <% 5.times do %>
-        <div class="w-16 h-16 bg-gray-300 rounded-full"></div>
-      <% end %>
-    </div>
-  </div>
-
-  <div class="bg-gray-100 p-4 rounded-lg mb-6">
-    <h2 class="text-2xl font-bold text-center mb-4">User Reviews</h2>
-    <div class="grid grid-cols-1 md:grid-cols-3 gap-6">
-      <div class="p-4 border rounded-lg">
-        <!-- Review content here -->
-      </div>
-    </div>
-  </div>
-
-  <div class="bg-gray-100 p-4 rounded-lg mb-6">
-    <h2 class="text-2xl font-bold text-center mb-4">Related Movies</h2>
-    <!-- Related movies content here -->
   </div>
 </div>
