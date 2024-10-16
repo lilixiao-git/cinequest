@@ -17,9 +17,8 @@ class TmdbService
   def fetch_movies(movie_ids)
     movie_ids.map do |id|
       response = Tmdb::Movie.detail(id)
-
-      # Fetch director and actors using the methods we added earlier
       director = fetch_director(id)
+
       top_actors = fetch_top_actors(id)
 
       OpenStruct.new(
@@ -34,35 +33,27 @@ class TmdbService
     end
   end
 
-
-  def fetch_director(movie_id)
-    credits = fetch_movie_credits(movie_id)
-    director = credits[:crew].find { |crew_member| crew_member['job'] == 'Director' }
-    director ? director['name'] : 'Unknown Director'
+  def fetch_top_actors(movie_id, limit = 5)
+    cast = Tmdb::Movie.cast(movie_id)
+    top_actors = cast.first(limit).map { |actor| actor['name'] }
+    top_actors.presence || ['Unknown Actors']
   end
 
-  def fetch_top_actors(movie_id, limit = 3)
-    credits = fetch_movie_credits(movie_id)
-    top_actors = credits[:cast].first(limit).map { |actor| actor['name'] }
-    top_actors.presence || ['Unknown Actors']
+    def fetch_director(movie_id)
+    directors = Tmdb::Movie.director(movie_id)
+    director = directors.find { |person| person.job == 'Director' }
+    director&.name || 'Unknown Director'
   end
 
   def fetch_movie_details(movie_id)
     Tmdb::Movie.detail(movie_id)
   end
 
-  def fetch_movie_credits(movie_id)
-    details = Tmdb::Movie.detail(movie_id)
-
-    credits = details['credits'] || { 'cast' => [], 'crew' => [] }
-
-    {
-      cast: credits['cast'],
-      crew: credits['crew']
-    }
+  def fetch_movies_by_query(query)
+    Tmdb::Search.movie(query).results
   end
 
-  def fetch_movie_ratings(movie_id)
-    Tmdb::Movie.reviews(movie_id)
+  def fetch_movie_by_id(movie_id)
+    Tmdb::Movie.detail(movie_id)
   end
 end

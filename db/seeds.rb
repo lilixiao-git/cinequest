@@ -24,8 +24,10 @@ def seed_movie(movie_data, genres_map, base_url)
   content.content_type = 'movie'
   content.poster_path = movie_data.poster_path
 
-  # Fetch director and actors using the updated TmdbService methods
-  director = TmdbService.new.fetch_director(movie_data.id)
+  # Fetch director and actors using the Tmdb::Movie methods
+  directors = Tmdb::Movie.director(movie_data.id)
+  director_name = directors.first&.name || 'Unknown Director'  # Safely extract the director's name
+
   top_actors = TmdbService.new.fetch_top_actors(movie_data.id)
 
   # Fetch ratings
@@ -33,7 +35,7 @@ def seed_movie(movie_data, genres_map, base_url)
   tmdb_rating = movie_ratings['vote_average']
 
   # Set additional fields
-  content.director = director || 'Unknown Director'
+  content.director = director_name
   content.actors = top_actors.join(', ') || 'Unknown Actors'
   content.tmdb_rating = tmdb_rating
 
@@ -61,7 +63,7 @@ def seed_movie(movie_data, genres_map, base_url)
   end
 end
 
-total_movies_to_seed = 1
+total_movies_to_seed = 10
 movies_seeded = 0
 page_number = 1
 

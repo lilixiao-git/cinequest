@@ -9,6 +9,13 @@
     <div class="w-1/2 bg-gray-200 h-96"></div>
   </div>
 
+    <div class="px-8 py-8 bg-white">
+    <form action="<%= search_contents_path %>" method="get" class="flex justify-center space-x-4">
+      <input type="text" name="query" placeholder="Search for movies or shows..." class="w-full sm:w-1/2 p-3 border border-gray-300 rounded-lg focus:outline-none focus:ring-2 focus:ring-blue-500" />
+      <button type="submit" class="bg-blue-500 text-white px-6 py-3 rounded-lg hover:bg-blue-600 transition">Search</button>
+    </form>
+  </div>
+
 <div class="px-8 py-16 bg-white">
   <h2 class="text-2xl font-bold text-gray-900">Our Top Picks</h2>
   <div id="random-movies-container" class="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-3 lg:grid-cols-4 gap-6 mt-8">
