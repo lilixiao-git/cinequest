@@ -27,7 +27,7 @@ class TmdbService
     end
   end
 
-  def fetch_lord_of_the_rings_movies
-    Tmdb::Search.movie("Lord of the Rings").results
+  def fetch_movies_by_query(query)
+    Tmdb::Search.movie(query).results
   end
 end
