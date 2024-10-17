@@ -95,30 +95,33 @@
     </div>
   </div>
   <!-- Related Picks Section -->
-<div class="p-4">
-  <h2 class="text-2xl font-bold text-gray-900">Related Picks</h2>
+<% if @related_movies.empty? %>
+  <p>No related movies found.</p>
+<% else %>
   <div class="mt-8 overflow-x-auto">
-    <div id="related-movies-container" class="flex space-x-4 mb-4">
+    <div id="related-movies-container" class="flex space-x-4 mb-3">
       <% @related_movies.each do |related_movie| %>
-        <%= link_to content_path(related_movie.id), class: "relative group flex-shrink-0 flex flex-col h-full rounded-lg overflow-hidden shadow-lg transition-transform duration-300 related-movie-card" do %>
+        <%= link_to content_path(related_movie['id']), class: "relative group flex-shrink-0 flex flex-col h-full rounded-lg overflow-hidden shadow-lg transition-transform duration-300" do %>
           <div class="h-36 sm:h-32 md:h-64 lg:h-[26rem]">
-            <% if related_movie.poster_path.present? %>
-              <% poster_url = "https://image.tmdb.org/t/p/original#{related_movie.poster_path}" %>
-              <%= image_tag poster_url, alt: related_movie.title, class: "w-full h-full object-cover transition-transform duration-300 group-hover:scale-110" %>
+            <% if related_movie['poster_path'].present? %>
+              <% poster_url = "https://image.tmdb.org/t/p/original#{related_movie['poster_path']}" %>
+              <%= image_tag poster_url, alt: related_movie['title'], class: "w-full h-full object-cover transition-transform duration-300 group-hover:scale-110" %>
             <% else %>
               <%= image_tag "default-movie.png", alt: "Default Poster", class: "w-full h-full object-cover" %>
             <% end %>
           </div>
           <div class="absolute inset-0 flex flex-col justify-end p-4 bg-black bg-opacity-50 opacity-0 transition-opacity duration-300 group-hover:opacity-100">
-            <h3 class="text-lg font-semibold text-white transform translate-y-4 transition-transform duration-300 group-hover:translate-y-0"><%= related_movie.title %></h3>
-            <p class="text-sm text-gray-300 transform translate-y-4 transition-transform duration-300 group-hover:translate-y-0"><%= related_movie.release_date.present? ? related_movie.release_date[0..3] : "Unknown Year" %></p>
-            <p class="text-sm text-gray-300 transform translate-y-4 transition-transform duration-300 group-hover:translate-y-0"><%= related_movie.genres.present? ? related_movie.genres.map(&:name).join(', ') : "Unknown Genre" %></p>
+            <h3 class="text-lg font-semibold text-white transform translate-y-4 transition-transform duration-300 group-hover:translate-y-0"><%= related_movie['title'] %></h3>
+            <p class="text-sm text-gray-300 transform translate-y-4 transition-transform duration-300 group-hover:translate-y-0"><%= related_movie['release_date'].present? ? related_movie['release_date'][0..3] : "Unknown Year" %></p>
+            <p class="text-sm text-gray-300 transform translate-y-4 transition-transform duration-300 group-hover:translate-y-0"><%= related_movie['genres'].present? ? related_movie['genres'].map(&:name).join(', ') : "Unknown Genre" %></p>
           </div>
         <% end %>
       <% end %>
     </div>
   </div>
-</div>
+<% end %>
+
+
 
 <style>
   #related-movies-container {
