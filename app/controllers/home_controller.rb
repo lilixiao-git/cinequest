@@ -1,6 +1,6 @@
 class HomeController < ApplicationController
   def index
-    @random_movies = Content.order("RANDOM()").limit(4)
+    @random_movies = Content.order("RANDOM()").limit(6)
   end
 
   def random_movies
