@@ -6,6 +6,7 @@ class ContentsController < ApplicationController
   end
   def show
     @content = Content.find_by(id: params[:id])
+    @reviews = @content.reviews.includes(:user).order(created_at: :desc)
 
     if @content.nil?
       tmdb_service = TmdbService.new
@@ -47,6 +48,7 @@ class ContentsController < ApplicationController
     end
 
     Rails.logger.info("Content loaded: #{@content.inspect}")
+
   end
 
   def search

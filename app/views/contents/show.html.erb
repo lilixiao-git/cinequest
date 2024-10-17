@@ -41,8 +41,173 @@
         <%= button_to 'Add to Watchlist', watchlist_items_path(watchlist_item: { content_id: @content.id }), method: :post, class: "bg-blue-500 text-white px-4 py-2 rounded-lg shadow hover:bg-blue-600 transition duration-300" %>
         <%= button_to 'Watch Trailer', class: "bg-green-500 text-white px-4 py-2 rounded-lg shadow hover:bg-green-600 transition duration-300" %>
         <%= button_to 'Start Watch Party', class: "bg-yellow-500 text-white px-4 py-2 rounded-lg shadow hover:bg-yellow-600 transition duration-300" %>
-        <%= button_to 'Add My Review', class: "bg-red-500 text-white px-4 py-2 rounded-lg shadow hover:bg-red-600 transition duration-300" %>
+        <!-- Button to Open Review Modal -->
+        <button id="open-review-modal" class="bg-red-500 text-white px-4 py-2 rounded-lg shadow hover:bg-red-600 transition duration-300">
+          Add My Review
+        </button>
+
+      <!-- Modal Form for Adding Review -->
       </div>
     </div>
   </div>
+
+
+
+<div id="review-modal" class="fixed inset-0 flex items-center justify-center bg-gray-800 bg-opacity-50 hidden">
+  <div class="bg-white rounded-lg p-6 w-full max-w-md mx-4 shadow-lg">
+    <h2 class="text-2xl font-bold mb-4">Add Your Review</h2>
+
+    <%= form_with model: [@content, Review.new], local: true do |f| %>
+      <div class="mb-4">
+        <%= f.label :rating, "Rating", class: "block text-lg font-semibold mb-2" %>
+
+        <!-- Star Rating -->
+        <div id="star-rating" class="flex space-x-1 mb-4">
+          <span data-value="1" class="star text-gray-400 text-3xl cursor-pointer">&#9733;</span>
+          <span data-value="2" class="star text-gray-400 text-3xl cursor-pointer">&#9733;</span>
+          <span data-value="3" class="star text-gray-400 text-3xl cursor-pointer">&#9733;</span>
+          <span data-value="4" class="star text-gray-400 text-3xl cursor-pointer">&#9733;</span>
+          <span data-value="5" class="star text-gray-400 text-3xl cursor-pointer">&#9733;</span>
+        </div>
+
+        <!-- Hidden input to store selected rating -->
+        <%= f.hidden_field :rating, id: "selected-rating", value: 0 %>
+      </div>
+
+      <div class="mb-4">
+        <%= f.label :comment, "Your Review", class: "block text-lg font-semibold" %>
+        <%= f.text_area :comment, rows: 4, class: "w-full p-2 border border-gray-300 rounded-lg focus:outline-none focus:ring-2 focus:ring-red-500" %>
+      </div>
+
+      <div class="flex justify-between">
+        <button id="close-review-modal" type="button" class="bg-gray-500 text-white px-4 py-2 rounded-lg shadow hover:bg-gray-600 transition duration-300">Cancel</button>
+        <%= f.submit "Submit Review", class: "bg-red-500 text-white px-4 py-2 rounded-lg shadow hover:bg-red-600 transition duration-300" %>
+      </div>
+    <% end %>
+  </div>
 </div>
+
+
+
+
+<div class="max-w-screen-lg mx-auto mt-10 p-6 bg-white rounded-lg shadow-lg">
+  <!-- Display the reviews section -->
+  <h2 class="text-2xl font-bold mt-10 mb-4">Reviews</h2>
+
+  <% if @reviews.any? %>
+    <% @reviews.each do |review| %>
+      <div class="mb-6 p-4 bg-gray-100 rounded-lg shadow-md">
+        <div class="flex items-center mb-2">
+          <!-- User avatar next to username -->
+          <div class="w-10 h-10 rounded-full overflow-hidden mr-4">
+            <% if review.user.avatar.attached? %>
+              <%= image_tag review.user.avatar.variant(resize_to_fill: [40, 40]), alt: review.user.username, class: "object-cover w-full h-full" %>
+            <% else %>
+              <%= image_tag "default_avatar.png", alt: "Default Avatar", class: "object-cover w-full h-full" %>
+            <% end %>
+          </div>
+
+          <!-- Username and publish time -->
+          <div>
+            <p class="text-lg font-bold"><%= review.user.username %></p>
+            <p class="text-sm text-gray-500">Published on <%= review.created_at.strftime("%B %d, %Y at %I:%M %p") %></p>
+          </div>
+        </div>
+
+        <!-- Star Rating based on reviewer's rating -->
+        <div class="flex items-center mb-2">
+          <% 5.times do |i| %>
+            <span class="<%= i < review.rating ? 'text-yellow-400' : 'text-gray-400' %> text-2xl">&#9733;</span>
+          <% end %>
+        </div>
+
+        <!-- Review content -->
+        <p class="text-gray-700"><%= review.comment %></p>
+      </div>
+    <% end %>
+  <% else %>
+    <p class="text-gray-600">There are no reviews yet. Be the first to add one!</p>
+  <% end %>
+</div>
+
+
+
+<script type="module">
+
+  document.addEventListener('turbo:load', function () {
+    console.log("JavaScript loaded with Turbo");
+    console.log('JavaScript loaded');
+
+    const openModalBtn = document.getElementById('open-review-modal');
+    const closeModalBtn = document.getElementById('close-review-modal');
+    const modal = document.getElementById('review-modal');
+
+    if (openModalBtn && closeModalBtn && modal) {
+      openModalBtn.addEventListener('click', function () {
+        modal.classList.remove('hidden');
+      });
+
+      closeModalBtn.addEventListener('click', function (event) {
+        event.preventDefault();
+        modal.classList.add('hidden');
+      });
+    }
+  });
+
+    document.addEventListener('turbolinks:load', function () {
+      const openModalBtn = document.getElementById('open-review-modal');
+      const closeModalBtn = document.getElementById('close-review-modal');
+      const modal = document.getElementById('review-modal');
+
+      if (openModalBtn && closeModalBtn && modal) {
+        openModalBtn.addEventListener('click', function () {
+          modal.classList.remove('hidden');
+        });
+
+        closeModalBtn.addEventListener('click', function (event) {
+          event.preventDefault();
+          modal.classList.add('hidden');
+        });
+      }
+    });
+
+    document.addEventListener('turbo:load', function () { // Change to turbo:load
+      const stars = document.querySelectorAll('#star-rating .star');
+      const ratingInput = document.getElementById('selected-rating');
+      console.log('JavaScript loaded');
+      // Function to update star colors
+      function updateStarColors(rating) {
+        stars.forEach((star, index) => {
+          if (index < rating) {
+            star.classList.remove('text-gray-400');
+            star.classList.add('text-yellow-400');
+          } else {
+            star.classList.remove('text-yellow-400');
+            star.classList.add('text-gray-400');
+          }
+        });
+      }
+
+      // Add click event listeners to each star
+      stars.forEach(star => {
+        star.addEventListener('click', function () {
+          const ratingValue = this.getAttribute('data-value');
+          ratingInput.value = ratingValue;  // Update hidden input value
+          updateStarColors(ratingValue);    // Update the star colors based on the clicked value
+        });
+      });
+
+      // Optional: Add hover effect if needed
+      stars.forEach(star => {
+        star.addEventListener('mouseover', function () {
+          const hoverValue = this.getAttribute('data-value');
+          updateStarColors(hoverValue); // Temporarily update stars on hover
+        });
+
+        star.addEventListener('mouseout', function () {
+          updateStarColors(ratingInput.value); // Restore stars based on the actual selected rating
+        });
+      });
+    });
+
+</script>

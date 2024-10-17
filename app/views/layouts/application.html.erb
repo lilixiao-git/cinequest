@@ -7,6 +7,11 @@
   <%= csrf_meta_tags %>
   <%= csp_meta_tag %>
   <%= stylesheet_link_tag "tailwind", "inter-font", "data-turbo-track": "reload" %>
+
+  <!-- JavaScript -->
+  <%= javascript_include_tag "application", "data-turbo-track": "reload", defer: true %>
+
+
   <link rel="apple-touch-icon" sizes="180x180" href="/apple-touch-icon.png">
   <link rel="icon" type="image/png" sizes="32x32" href="/favicon-32x32.png">
   <link rel="icon" type="image/png" sizes="16x16" href="/favicon-16x16.png">
@@ -26,7 +31,7 @@
           </div>
 
           <div class="hidden md:flex space-x-8">
-            <a href="/" class="text-gray-900 hover:text-blue-500 transition duration-300">Home</a>
+          <a href="/" class="text-gray-900 hover:text-blue-500 transition duration-300">Home</a>
             <a href="#" class="text-gray-900 hover:text-blue-500 transition duration-300">Genres</a>
             <a href="/watchlist_items" class="text-gray-900 hover:text-blue-500 transition duration-300">CinePick</a>
             <a href="/cinetune" class="text-gray-900 hover:text-blue-500 transition duration-300">CineTune™</a>
