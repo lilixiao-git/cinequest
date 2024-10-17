@@ -26,7 +26,7 @@ class ContentsController < ApplicationController
             release_year: tmdb_movie.release_date[0..3],
             description: tmdb_movie.overview,
             director: director,
-            actors: actors.join(', '),
+            actors: actors.join(", "),
             poster_path: tmdb_movie.poster_path,
             tmdb_rating: tmdb_movie.vote_average,
             content_type: "movie"
@@ -46,6 +46,12 @@ class ContentsController < ApplicationController
     end
 
     Rails.logger.info("Content loaded: #{@content.inspect}")
+
+    if @content&.tmdb_id
+      @related_movies = Tmdb::Movie.similar(@content.tmdb_id).results
+    else
+      @related_movies = []
+    end
   end
 
   def search
@@ -63,7 +69,7 @@ class ContentsController < ApplicationController
         poster_path: tmdb_movie.poster_path,
         tmdb_rating: tmdb_movie.vote_average,
         director: tmdb_service.fetch_director(tmdb_movie.id),
-        actors: tmdb_service.fetch_top_actors(tmdb_movie.id).join(', '),
+        actors: tmdb_service.fetch_top_actors(tmdb_movie.id).join(", "),
         genres: tmdb_movie.genres&.map(&:name) || []
       }
     end

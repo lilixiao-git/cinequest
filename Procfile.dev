@@ -1,2 +1,2 @@
-web: bin/rails server
+web: dotenv -f .env rails s
 css: bin/rails tailwindcss:watch
