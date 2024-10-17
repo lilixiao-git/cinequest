@@ -1,5 +1,3 @@
-# db/seeds.rb
-
 require 'open-uri'
 
 # Clear previous data
@@ -12,14 +10,8 @@ tmdb_service = TmdbService.new
 config = Tmdb::Configuration.get
 base_url = config.images.base_url
 
-# Fetch genres
-genres_data = tmdb_service.fetch_all_genres
-genres_map = genres_data.each_with_object({}) do |(id, name), hash|
-  hash[id] = name
-end
-
 # Seed movies from TMDB
-def seed_movie(movie_data, genres_map, base_url)
+def seed_movie(movie_data, base_url)
   return unless movie_data
 
   content = Content.find_or_initialize_by(tmdb_id: movie_data.id)
@@ -44,14 +36,13 @@ def seed_movie(movie_data, genres_map, base_url)
     puts "Created/Updated: #{content.title}"
     puts "Director: #{content.director}"
 
-    if movie_data.genre_ids.present?
-      movie_data.genre_ids.each do |genre_id|
-        genre_name = genres_map[genre_id]
-        if genre_name
-          genre = Genre.find_or_create_by(name: genre_name)
-          content.genres << genre unless content.genres.include?(genre)
-        end
-      end
+    # Fetch movie details including genres
+    movie_details = Tmdb::Movie.detail(movie_data.id)
+    genres = movie_details['genres'] # This gives you an array of genre hashes
+
+    genres.each do |genre|
+      genre_record = Genre.find_or_create_by(name: genre['name'])
+      content.genres << genre_record unless content.genres.include?(genre_record)
     end
 
     if content.poster_path
@@ -62,7 +53,7 @@ def seed_movie(movie_data, genres_map, base_url)
   end
 end
 
-# Seed the top 500 movies
+# Seed the top 250 movies
 total_movies_to_seed = 250
 movies_seeded = 0
 page_number = 1
@@ -73,7 +64,7 @@ while movies_seeded < total_movies_to_seed
   break if popular_movies_data.empty?
 
   popular_movies_data.each do |movie_data|
-    seed_movie(movie_data, genres_map, base_url)
+    seed_movie(movie_data, base_url)
     movies_seeded += 1
     break if movies_seeded >= total_movies_to_seed
   end

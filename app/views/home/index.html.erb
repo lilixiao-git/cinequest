@@ -20,7 +20,7 @@
   <!-- Movie grid container -->
   <div id="random-movies-container" class="grid grid-cols-2 sm:grid-cols-2 md:grid-cols-2 lg:grid-cols-6 gap-8 mt-8 p-4">
     <% @random_movies.each do |movie| %>
-      <%= link_to content_path(movie, from: 'home'), class: "relative group flex flex-col h-full rounded-lg overflow-hidden shadow-lg transition-transform duration-300" do %>
+      <%= link_to content_path(movie.id), class: "relative group flex flex-col h-full rounded-lg overflow-hidden shadow-lg transition-transform duration-300" do %>
         
         <!-- Poster image -->
         <div class="lg:h-[38rem]">
@@ -36,23 +36,16 @@
         <div class="absolute inset-0 flex flex-col justify-end p-4 bg-black bg-opacity-50 opacity-0 transition-opacity duration-300 group-hover:opacity-100">
           <div class="absolute inset-0 bg-gradient-to-t from-[rgba(111,0,255,0.6)] via-[rgba(51,51,255,0.5)] to-[rgba(51,204,255,0)] opacity-0 group-hover:opacity-100 transition-opacity duration-300"></div>
           <h3 class="relative text-lg font-semibold text-white transform translate-y-4 transition-transform duration-300 group-hover:translate-y-0 z-10"><%= movie.title %></h3>
-          <p class="relative text-sm text-gray-300 transform translate-y-4 transition-transform duration-300 group-hover:translate-y-0 z-10"><%= movie.release_year.present? ? movie.release_year : "Unknown Year" %></p>
-          <p class="relative text-sm text-gray-300 transform translate-y-4 transition-transform duration-300 group-hover:translate-y-0 z-10"><%= movie.genres.present? ? movie.genres.map(&:name).join(', ') : "Unknown Genre" %></p>
+          <p class="relative text-sm text-gray-300 transform translate-y-4 transition-transform duration-300 group-hover:translate-y-0 z-10"><%= movie.release_date.present? ? movie.release_date[0..3] : "Unknown Year" %></p>
+      <p class="relative text-sm text-gray-300 transform translate-y-4 transition-transform duration-300 group-hover:translate-y-0 z-10">
+         <%= movie.genres.present? ? movie.genres.join(', ') : "Unknown Genre" %>
+        </p>
+
         </div>
       <% end %>
     <% end %>
   </div>
 </div>
-
-
-
-
-
-
-
-
-
-
 
 <style>
   .hover\:scale-105:hover {

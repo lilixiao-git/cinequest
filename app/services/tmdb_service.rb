@@ -7,7 +7,9 @@ class TmdbService
 
   def initialize
     @genres = fetch_all_genres
+    puts "Fetched Genres: #{@genres.inspect}"  # Debug output
   end
+
 
   def fetch_all_genres
     Tmdb::Genre.movie_list.map { |g| [ g.id, g.name ] }.to_h
@@ -16,6 +18,9 @@ class TmdbService
   def fetch_popular_movies(page_number = 1)
     movies_data = Tmdb::Movie.popular(page: page_number).results
     movies_data.map do |movie|
+      genres = map_genres(movie.genre_ids)
+      puts "Movie ID: #{movie.id}, Genres: #{genres.inspect}"  # Debug output
+
       OpenStruct.new(
         id: movie.id,
         title: movie.title,
@@ -24,10 +29,11 @@ class TmdbService
         backdrop_path: movie.backdrop_path,
         release_date: movie.release_date,
         vote_average: movie.vote_average,
-        genres: map_genres(movie.genre_ids)
+        genres: genres
       )
     end
   end
+
 
   def map_genres(genre_ids)
     genre_ids.map { |id| @genres[id] || "Unknown Genre" }

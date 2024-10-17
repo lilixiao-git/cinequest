@@ -28,6 +28,6 @@ class Content < ApplicationRecord
 
   # New method to display the actors
   def display_actors
-    actors.present? ? actors.split(', ').join(', ') : 'Unknown Actors'
+    actors.present? ? actors.split(", ").join(", ") : "Unknown Actors"
   end
 end
