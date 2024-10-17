@@ -1,10 +1,7 @@
 class HomeController < ApplicationController
   def index
-    tmdb_service = TmdbService.new
-    @random_movies = tmdb_service.fetch_popular_movies.take(6) # Use 'take' instead of 'limit'
+    @random_movies = Content.includes(:genres).order("RANDOM()").limit(6)
   end
-
-
 
   def random_movies
     @random_movies = Content.includes(:genres).order("RANDOM()").limit(4)
