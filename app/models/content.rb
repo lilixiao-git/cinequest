@@ -1,4 +1,5 @@
 class Content < ApplicationRecord
+  has_many :watchlist_items, dependent: :destroy
   has_many :content_genres, dependent: :destroy
   has_many :genres, through: :content_genres
 
