@@ -13,11 +13,10 @@ genres_map = genres_data.each_with_object({}) do |genre, hash|
   hash[genre.id] = genre.name
 end
 
-# Existing seed_movie method
 def seed_movie(movie_data, genres_map, base_url)
   return unless movie_data
 
-  # Fetch movie details
+
   content = Content.find_or_initialize_by(tmdb_id: movie_data.id)
   content.title = movie_data.title
   content.description = movie_data.overview
@@ -25,17 +24,16 @@ def seed_movie(movie_data, genres_map, base_url)
   content.content_type = 'movie'
   content.poster_path = movie_data.poster_path
 
-  # Fetch director and actors using the Tmdb::Movie methods
-  directors = Tmdb::Movie.director(movie_data.id)
-  director_name = directors.first&.name || 'Unknown Director'  # Safely extract the director's name
 
+  directors = Tmdb::Movie.director(movie_data.id)
+  director_name = directors.first&.name || 'Unknown Director'
   top_actors = TmdbService.new.fetch_top_actors(movie_data.id)
 
-  # Fetch ratings
+
   movie_ratings = Tmdb::Movie.detail(movie_data.id)
   tmdb_rating = movie_ratings['vote_average']
 
-  # Set additional fields
+
   content.director = director_name
   content.actors = top_actors.join(', ') || 'Unknown Actors'
   content.tmdb_rating = tmdb_rating
@@ -44,7 +42,6 @@ def seed_movie(movie_data, genres_map, base_url)
     puts "Created/Updated: #{content.title}"
     puts "Director: #{content.director}"
 
-    # Associate genres
     if movie_data['genre_ids'].present?
       movie_data['genre_ids'].each do |genre_id|
         genre_name = genres_map[genre_id]
@@ -55,7 +52,6 @@ def seed_movie(movie_data, genres_map, base_url)
       end
     end
 
-    # Attach poster image if available
     if content.poster_path
       poster_url = "#{base_url}w500#{content.poster_path}"
       content.poster_image.attach(io: URI.open(poster_url), filename: "#{content.title.parameterize}.jpg")

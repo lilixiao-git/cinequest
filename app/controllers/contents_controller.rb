@@ -7,25 +7,20 @@ class ContentsController < ApplicationController
   def show
     @content = Content.find_by(id: params[:id])
 
-    # Only fetch from TMDB if @content is nil (not in the database)
     if @content.nil?
       tmdb_service = TmdbService.new
       tmdb_movie = tmdb_service.fetch_movie_by_id(params[:id])
 
       if tmdb_movie
-        # Check if content with the same tmdb_id already exists
         existing_content = Content.find_by(tmdb_id: tmdb_movie.id)
 
         if existing_content
-          # If content with the tmdb_id exists, use it instead of creating a new one
           @content = existing_content
           Rails.logger.info("Content already exists with tmdb_id: #{@content.tmdb_id}")
         else
-          # Fetch director and actors from TMDB
           director = tmdb_service.fetch_director(tmdb_movie.id)
           actors = tmdb_service.fetch_top_actors(tmdb_movie.id)
 
-          # Create the Content object but DO NOT SAVE IT
           @content = Content.new(
             id: tmdb_movie.id,
             title: tmdb_movie.title,
@@ -38,13 +33,11 @@ class ContentsController < ApplicationController
             content_type: "movie"
           )
 
-          # Add genres to @content (without saving)
           tmdb_movie.genres.each do |genre|
             genre_record = Genre.find_or_create_by(name: genre.name)
             @content.genres << genre_record
           end
 
-          # Log fetched data without saving to the database
           Rails.logger.info("Fetched content but not saved: #{@content.inspect}")
         end
       else

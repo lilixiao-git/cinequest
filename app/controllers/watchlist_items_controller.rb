@@ -17,21 +17,17 @@ class WatchlistItemsController < ApplicationController
   def create
     Rails.logger.info("Params: #{params.inspect}")
 
-    # Find the content by id if it already exists in the database
     @content = Content.find_by(id: watchlist_item_params[:content_id])
 
     unless @content
-      # Content not found, fetch from TMDB API
       tmdb_service = TmdbService.new
       begin
         tmdb_movie = tmdb_service.fetch_movie_by_id(watchlist_item_params[:content_id])
 
         if tmdb_movie
-          # Fetch movie details from the TMDB API
           director = tmdb_service.fetch_director(tmdb_movie.id)
           actors = tmdb_service.fetch_top_actors(tmdb_movie.id)
 
-          # Create a new content record
           @content = Content.new(
             title: tmdb_movie.title,
             release_year: tmdb_movie.release_date[0..3],
@@ -43,13 +39,11 @@ class WatchlistItemsController < ApplicationController
             content_type: "movie"
           )
 
-          # Add genres to content
           tmdb_movie.genres.each do |genre|
             genre_record = Genre.find_or_create_by(name: genre.name)
             @content.genres << genre_record
           end
 
-          # Save the content to the database
           if @content.save
             Rails.logger.info("New content saved: #{@content.inspect}")
           else
@@ -67,11 +61,10 @@ class WatchlistItemsController < ApplicationController
       end
     end
 
-    # Now that the content is saved, add it to the user's watchlist
     @watchlist_item = WatchlistItem.new(
       user: current_user,
-      content: @content, # Use the saved content
-      status: 'pending' # Adjust the status as needed
+      content: @content,
+      status: 'pending'
     )
 
     if @watchlist_item.save
@@ -91,13 +84,12 @@ class WatchlistItemsController < ApplicationController
   end
 
   def destroy
-    content = @watchlist_item.content  # Keep reference to the associated content
+    content = @watchlist_item.content
 
-    @watchlist_item.destroy  # Remove the watchlist item
+    @watchlist_item.destroy
 
-    # Check if any other watchlist items reference the same content
     if content.watchlist_items.empty?
-      content.destroy  # Only destroy the content if it's no longer associated with any watchlist items
+      content.destroy  
       Rails.logger.info("Content '#{content.title}' deleted as it was no longer referenced in any watchlists.")
     end
 
