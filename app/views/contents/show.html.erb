@@ -1,47 +1,137 @@
-<div class="max-w-screen-lg mx-auto mt-10 p-6 bg-white rounded-lg shadow-lg">
+<div class="max-w my-4 mx-4">
+  <!-- Image Section (Banner Style) -->
+  <div class="w-full h-48 lg:h-96 overflow-hidden">
+    <% if @content.poster_path.present? %>
+      <% poster_size = "original" %>
+      <% poster_url = "#{Tmdb::Configuration.get.images.secure_base_url}#{poster_size}#{@content.poster_path}" %>
+      <%= image_tag poster_url, alt: @content.title, class: "w-full h-full object-cover" %>
+    <% else %>
+      <%= image_tag "default-movie.png", alt: "Default Poster", class: "w-full h-full object-cover" %>
+    <% end %>
+  </div>
 
-  <h1 class="text-4xl font-bold mb-4 text-center">
-    <%= @content.title %> (<%= @content.release_year %>)
-  </h1>
+  <!-- Title Section -->
+  <div class="p-4">
+    <h2 class="text-xl font-semibold text-gray-900">
+      <%= @content.title %>
+    </h2>
 
-  <div class="grid grid-cols-1 md:grid-cols-2 gap-6 mb-10">
-
-    <div class="flex justify-center">
-      <% if @content.poster_path.present? %>
-        <% poster_size = "w500" %>
-        <% poster_url = "#{Tmdb::Configuration.get.images.secure_base_url}#{poster_size}#{@content.poster_path}" %>
-        <%= image_tag poster_url, alt: @content.title, class: "rounded-lg shadow-lg" %>
-      <% else %>
-        <%= image_tag "default-movie.png", alt: "Default Poster", class: "rounded-lg shadow-lg" %>
+    <!-- Genre and Year Section -->
+    <p class="text-sm text-gray-600 mt-1">
+      <% if @content.genres.any? %>
+        <%= @content.genres.map(&:name).join(', ') %> - 
       <% end %>
+      <%= @content.release_year %>
+    </p>
+
+    <!-- Description Section -->
+    <p class="text-gray-700 mt-3">
+      <%= @content.description %>
+    </p>
+  </div>
+
+  <!-- Buttons Section -->
+  <div class="px-4 pb-4 flex">
+    <%= link_to 'Details', content_path(@content.id), class: "inline-block mr-4 bg-blue-500 text-white px-4 py-2 rounded hover:bg-blue-600 transition-transform transform hover:scale-105" %>
+    <%= link_to 'Add to Favorites', content_path(@content.id), method: :post, class: "inline-block bg-green-500 text-white px-4 py-2 rounded hover:bg-green-600 transition-transform transform hover:scale-105" %>
+  </div>
+
+  <!-- Badges Section -->
+  <div class="mt-8 p-4">
+    <h2 class="text-xl font-semibold">Unlock These Badges</h2>
+    <div class="flex flex-wrap gap-3 mt-6 justify-evenly">
+      <!-- Loop through your badges here -->
+      <div class="w-20 h-20 bg-gray-200 rounded-full"></div>
+      <div class="w-20 h-20 bg-gray-200 rounded-full"></div>
+      <div class="w-20 h-20 bg-gray-200 rounded-full"></div>
+      <div class="w-20 h-20 bg-gray-200 rounded-full"></div>
+      <div class="w-20 h-20 bg-gray-200 rounded-full"></div>
+      <div class="w-20 h-20 bg-gray-200 rounded-full"></div>
+      <div class="w-20 h-20 bg-gray-200 rounded-full"></div>
+      <div class="w-20 h-20 bg-gray-200 rounded-full"></div>
+      <div class="w-20 h-20 bg-gray-200 rounded-full"></div>
+      <div class="w-20 h-20 bg-gray-200 rounded-full"></div>
+      <div class="w-20 h-20 bg-gray-200 rounded-full"></div>
+      <div class="w-20 h-20 bg-gray-200 rounded-full"></div>
+      <div class="w-20 h-20 bg-gray-200 rounded-full"></div>
+      <div class="w-20 h-20 bg-gray-200 rounded-full"></div>
     </div>
-
-    <div class="flex flex-col justify-start">
-      <p class="text-lg font-semibold mb-2">
-        <strong>Director:</strong> <%= @content.director.present? ? @content.director : 'Unknown' %>
-      </p>
-      <p class="text-lg font-semibold mb-2">
-        <strong>Actors:</strong> <%= @content.actors.present? ? @content.actors : 'Unknown' %>
-      </p>
-      <p class="text-lg font-semibold mb-2">
-        <strong>Genres:</strong> <%= @content.genres.map(&:name).join(', ') %>
-      </p>
-      <p class="text-lg font-semibold mb-2">
-        <strong>Year:</strong> <%= @content.release_year %>
-      </p>
-      <p class="text-lg font-semibold mb-2">
-        <strong>Rating:</strong> <%= @content.tmdb_rating %> / 10
-      </p>
-      <p class="text-gray-700 mb-4">
-        <strong>Description:</strong> <%= @content.description %>
-      </p>
-
-      <div class="flex space-x-4">
-        <%= button_to 'Add to Watchlist', watchlist_items_path(watchlist_item: { content_id: @content.id }), method: :post, class: "bg-blue-500 text-white px-4 py-2 rounded-lg shadow hover:bg-blue-600 transition duration-300" %>
-        <%= button_to 'Watch Trailer', class: "bg-green-500 text-white px-4 py-2 rounded-lg shadow hover:bg-green-600 transition duration-300" %>
-        <%= button_to 'Start Watch Party', class: "bg-yellow-500 text-white px-4 py-2 rounded-lg shadow hover:bg-yellow-600 transition duration-300" %>
-        <%= button_to 'Add My Review', class: "bg-red-500 text-white px-4 py-2 rounded-lg shadow hover:bg-red-600 transition duration-300" %>
+  </div>
+  <!-- User Reviews Section -->
+  <div class="mt-6 p-4">
+    <h2 class="text-xl font-semibold">User Reviews</h2>
+    <div class="flex h-40 gap-6 mt-4">
+      <!-- Loop through your user reviews here -->
+      <div class="w-96 h-32 p-4  bg-gray-100 rounded-lg shadow-lg">
+        <p class="text-gray-600">Review...</p>
+      </div>
+      <div class="w-96 h-32 p-4  bg-gray-100 rounded-lg shadow-lg">
+        <p class="text-gray-600">Review...</p>
+      </div>
+       <div class="w-96 h-32 p-4 bg-gray-100 rounded-lg shadow-lg">
+        <p class="text-gray-600">Review...</p>
+      </div>
+      <div class="w-96 h-32 p-4 bg-gray-100 rounded-lg shadow-lg">
+        <p class="text-gray-600">Review...</p>
+      </div>
+       <div class="w-96 h-32 p-4  bg-gray-100 rounded-lg shadow-lg">
+        <p class="text-gray-600">Review...</p>
+      </div>
+      <div class="w-96 h-32 p-4  bg-gray-100 rounded-lg shadow-lg">
+        <p class="text-gray-600">Review...</p>
+      </div>
+       <div class="w-96 h-32 p-4  bg-gray-100 rounded-lg shadow-lg">
+        <p class="text-gray-600">Review...</p>
+      </div>
+      <div class="w-96 h-32 p-4  bg-gray-100 rounded-lg shadow-lg">
+        <p class="text-gray-600">Review...</p>
+      </div>
+        <div class="w-96 h-32 p-4  bg-gray-100 rounded-lg shadow-lg">
+        <p class="text-gray-600">Review...</p>
+      </div>
+      <div class="w-96 h-32 p-4 bg-gray-100 rounded-lg shadow-lg">
+        <p class="text-gray-600">Review...</p>
       </div>
     </div>
   </div>
+  <!-- Related Picks Section -->
+<div class="p-4">
+  <h2 class="text-2xl font-bold text-gray-900">Related Picks</h2>
+  <div class="mt-8 overflow-x-auto">
+    <div id="related-movies-container" class="flex space-x-4 mb-4">
+      <% @related_movies.each do |related_movie| %>
+        <%= link_to content_path(related_movie.id), class: "relative group flex-shrink-0 flex flex-col h-full rounded-lg overflow-hidden shadow-lg transition-transform duration-300 related-movie-card" do %>
+          <div class="h-36 sm:h-32 md:h-64 lg:h-[26rem]">
+            <% if related_movie.poster_path.present? %>
+              <% poster_url = "https://image.tmdb.org/t/p/original#{related_movie.poster_path}" %>
+              <%= image_tag poster_url, alt: related_movie.title, class: "w-full h-full object-cover transition-transform duration-300 group-hover:scale-110" %>
+            <% else %>
+              <%= image_tag "default-movie.png", alt: "Default Poster", class: "w-full h-full object-cover" %>
+            <% end %>
+          </div>
+          <div class="absolute inset-0 flex flex-col justify-end p-4 bg-black bg-opacity-50 opacity-0 transition-opacity duration-300 group-hover:opacity-100">
+            <h3 class="text-lg font-semibold text-white transform translate-y-4 transition-transform duration-300 group-hover:translate-y-0"><%= related_movie.title %></h3>
+            <p class="text-sm text-gray-300 transform translate-y-4 transition-transform duration-300 group-hover:translate-y-0"><%= related_movie.release_date.present? ? related_movie.release_date[0..3] : "Unknown Year" %></p>
+            <p class="text-sm text-gray-300 transform translate-y-4 transition-transform duration-300 group-hover:translate-y-0"><%= related_movie.genres.present? ? related_movie.genres.map(&:name).join(', ') : "Unknown Genre" %></p>
+          </div>
+        <% end %>
+      <% end %>
+    </div>
+  </div>
+</div>
+
+<style>
+  #related-movies-container {
+    width: calc(100% + 1rem);
+  }
+
+  .related-movie-card {
+    width: calc(20% - 1rem);
+  }
+</style>
+
+
+
+
+
 </div>
