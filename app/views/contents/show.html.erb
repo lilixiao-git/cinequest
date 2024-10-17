@@ -39,8 +39,12 @@
 
   <!-- Buttons Section -->
   <div class="px-4 pb-4 flex">
+    <button id="open-review-modal" class="bg-red-500 text-white px-4 py-2 mr-4 rounded shadow hover:bg-red-600 transition duration-300">
+        Watched!
+    </button>
     <%= link_to 'Details', content_path(@content.id), class: "inline-block mr-4 bg-blue-500 text-white px-4 py-2 rounded hover:bg-blue-600 transition-transform transform hover:scale-105" %>
     <%= button_to 'Add to Favorites', watchlist_items_path(watchlist_item: { content_id: @content.id }), method: :post, class: "inline-block bg-green-500 text-white px-4 py-2 rounded hover:bg-green-600 transition-transform transform hover:scale-105" %>
+    
   </div>
 
   <!-- Badges Section -->
@@ -67,13 +71,11 @@
 
   <!-- User Reviews Section -->
   <div class="mt-6 p-4">
-    <h2 class="text-xl font-semibold">User Reviews</h2>
+    <h2 class="text-xl font-semibold">Reviews</h2>
 
     <!-- Review Form -->
-    <div class="flex justify-end mb-4">
-      <button id="open-review-modal" class="bg-red-500 text-white px-4 py-2 rounded-lg shadow hover:bg-red-600 transition duration-300">
-        Add My Review
-      </button>
+    <div class="flex mb-4">
+      
     </div>
 
     <div id="review-modal" class="fixed inset-0 flex items-center justify-center bg-gray-800 bg-opacity-50 hidden">
@@ -98,7 +100,7 @@
             <%= f.text_area :comment, rows: 4, class: "w-full p-2 border border-gray-300 rounded-lg focus:outline-none focus:ring-2 focus:ring-red-500" %>
           </div>
 
-          <div class="flex">
+          <div class="flex justify-between">
             <button id="close-review-modal" type="button" class="bg-gray-500 text-white px-4 py-2 rounded-lg shadow hover:bg-gray-600 transition duration-300">Cancel</button>
             <%= f.submit "Submit Review", class: "bg-red-500 text-white px-4 py-2 rounded-lg shadow hover:bg-red-600 transition duration-300" %>
           </div>
