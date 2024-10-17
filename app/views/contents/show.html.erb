@@ -19,7 +19,7 @@
     <!-- Genre and Year Section -->
     <p class="text-sm text-gray-600 mt-1">
       <% if @content.genres.any? %>
-        <%= @content.genres.map(&:name).join(', ') %> - 
+        <%= @content.genres.map(&:name).join(', ') %> -
       <% end %>
       <%= @content.release_year %>
     </p>
@@ -32,8 +32,8 @@
 
   <!-- Buttons Section -->
   <div class="px-4 pb-4 flex">
-    <%= link_to 'Details', content_path(@content.id), class: "inline-block mr-4 bg-blue-500 text-white px-4 py-2 rounded hover:bg-blue-600 transition-transform transform hover:scale-105" %>
-    <%= link_to 'Add to Favorites', content_path(@content.id), method: :post, class: "inline-block bg-green-500 text-white px-4 py-2 rounded hover:bg-green-600 transition-transform transform hover:scale-105" %>
+      <%= link_to 'Details', content_path(@content.id), class: "inline-block mr-4 bg-blue-500 text-white px-4 py-2 rounded hover:bg-blue-600 transition-transform transform hover:scale-105" %>
+      <%= button_to 'Add to Favorites', watchlist_items_path(watchlist_item: { content_id: @content.id }), method: :post, class: "inline-block bg-green-500 text-white px-4 py-2 rounded hover:bg-green-600 transition-transform transform hover:scale-105" %>
   </div>
 
   <!-- Badges Section -->
