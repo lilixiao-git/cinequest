@@ -53,7 +53,6 @@ class ContentsController < ApplicationController
       @related_movies = []
     end
   end
-
   def search
     @query = params[:query]
     tmdb_service = TmdbService.new
