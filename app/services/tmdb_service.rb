@@ -13,8 +13,8 @@ class TmdbService
     Tmdb::Genre.movie_list.map { |g| [ g.id, g.name ] }.to_h
   end
 
-  def fetch_popular_movies
-    movies_data = Tmdb::Movie.popular.results
+  def fetch_popular_movies(page_number = 1)
+    movies_data = Tmdb::Movie.popular(page: page_number).results
     movies_data.map do |movie|
       OpenStruct.new(
         id: movie.id,

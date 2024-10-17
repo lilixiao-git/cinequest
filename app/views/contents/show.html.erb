@@ -82,7 +82,7 @@
       <div class="bg-white rounded-lg p-6 w-full max-w-md mx-4 shadow-lg">
         <h2 class="text-2xl font-bold mb-4">Add Your Review</h2>
 
-        <%= form_with model: [@content, Review.new], local: true do |f| %>
+        <%= form_with model: [@content, Review.new], local: false do |f| %>
           <div class="mb-4">
             <%= f.label :rating, "Rating", class: "block text-lg font-semibold mb-2" %>
             <div id="star-rating" class="flex space-x-1 mb-4">
@@ -108,66 +108,66 @@
       </div>
     </div>
 
-    <div class="flex flex-col">
-      <% if @reviews.any? %>
-        <% @reviews.each do |review| %>
-          <div class="mb-6 p-4 bg-gray-100 rounded-lg shadow-md">
-            <div class="flex items-center mb-2">
-              <div class="w-10 h-10 rounded-full overflow-hidden mr-4">
-                <% if review.user.avatar.attached? %>
-                  <%= image_tag review.user.avatar.variant(resize_to_fill: [40, 40]), alt: review.user.username, class: "object-cover w-full h-full" %>
-                <% else %>
-                  <%= image_tag "default_avatar.png", alt: "Default Avatar", class: "object-cover w-full h-full" %>
-                <% end %>
-              </div>
-              <div>
-                <p class="text-lg font-bold"><%= review.user.username %></p>
-                <p class="text-sm text-gray-500">Published on <%= review.created_at.strftime("%B %d, %Y at %I:%M %p") %></p>
-              </div>
-            </div>
-            <div class="flex items-center mb-2">
-              <% 5.times do |i| %>
-                <span class="<%= i < review.rating ? 'text-yellow-400' : 'text-gray-400' %> text-2xl">&#9733;</span>
-              <% end %>
-            </div>
-            <p class="text-gray-700"><%= review.comment %></p>
-          </div>
-        <% end %>
-      <% else %>
-        <p class="text-gray-600">There are no reviews yet. Be the first to add one!</p>
-      <% end %>
-    </div>
-  </div>
+<!-- Display the reviews section -->
+<div class="max-w-screen-lg mx-auto mt-10 p-6 bg-white rounded-lg shadow-lg reviews-container"> <!-- Add this class -->
+  <h2 class="text-2xl font-bold mt-10 mb-4">Reviews</h2>
+  <% if @reviews.any? %>
+    <% @reviews.each do |review| %>
+      <%= render review %> <!-- Use the partial here -->
+    <% end %>
+  <% else %>
+    <p class="text-gray-600">There are no reviews yet. Be the first to add one!</p>
+  <% end %>
+</div>
 
   <!-- Related Picks Section -->
-  <div class="p-4">
-    <h2 class="text-2xl font-bold text-gray-900">Related Picks</h2>
-    
-    <% if @related_movies.empty? %>
-      <p>No related movies found.</p>
-    <% else %>
-      <div class="mt-8 overflow-x-auto">
-        <div id="related-movies-container" class="flex space-x-4 mb-3">
-          <% @related_movies.each do |related_movie| %>
-            <%= link_to content_path(related_movie['id']), class: "relative group flex-none w-48 bg-white rounded-lg overflow-hidden shadow-md hover:shadow-lg transition-all duration-300" do %>
-              <% if related_movie['poster_path'] %>
-                <% poster_url = "#{Tmdb::Configuration.get.images.secure_base_url}w500#{related_movie['poster_path']}" %>
-                <%= image_tag poster_url, alt: related_movie['title'], class: "w-full h-72 object-cover" %>
+<div class="p-4">
+  <h2 class="text-2xl font-bold text-gray-900">Related Picks</h2>
+  
+  <% if @related_movies.empty? %>
+    <p>No related movies found.</p>
+  <% else %>
+    <div class="mt-8 overflow-x-auto">
+      <div id="related-movies-container" class="flex space-x-4 mb-3">
+        <% @related_movies.each do |related_movie| %>
+          <%= link_to content_path(related_movie['id']), class: "relative group flex-shrink-0 flex flex-col h-full rounded-lg overflow-hidden shadow-lg transition-transform duration-300" do %>
+            <div class="h-36 sm:h-32 md:h-64 lg:h-[26rem]">
+              <% if related_movie['poster_path'].present? %>
+                <% poster_url = "https://image.tmdb.org/t/p/original#{related_movie['poster_path']}" %>
+                <%= image_tag poster_url, alt: related_movie['title'], class: "w-full h-full object-cover transition-transform duration-300 group-hover:scale-110" %>
               <% else %>
-                <%= image_tag "default-movie.png", alt: "Default Poster", class: "w-full h-72 object-cover" %>
+                <%= image_tag "default-movie.png", alt: "Default Poster", class: "w-full h-full object-cover" %>
               <% end %>
-
-              <div class="p-4">
-                <h3 class="text-lg font-semibold"><%= related_movie['title'] %></h3>
-                <p class="text-sm text-gray-600"><%= related_movie['release_date'].to_date.strftime("%B %d, %Y") if related_movie['release_date'] %></p>
-              </div>
-            <% end %>
+            </div>
+            <div class="absolute inset-0 flex flex-col justify-end p-4 bg-black bg-opacity-50 opacity-0 transition-opacity duration-300 group-hover:opacity-100">
+              <h3 class="text-lg font-semibold text-white transform translate-y-4 transition-transform duration-300 group-hover:translate-y-0"><%= related_movie['title'] %></h3>
+              <p class="text-sm text-gray-300 transform translate-y-4 transition-transform duration-300 group-hover:translate-y-0"><%= related_movie['release_date'].present? ? related_movie['release_date'][0..3] : "Unknown Year" %></p>
+              <p class="text-sm text-gray-300 transform translate-y-4 transition-transform duration-300 group-hover:translate-y-0"><%= related_movie['genres'].present? ? related_movie['genres'].map(&:name).join(', ') : "Unknown Genre" %></p>
+            </div>
           <% end %>
-        </div>
+        <% end %>
       </div>
-    <% end %>
-  </div>
+    </div>
+  <% end %>
 </div>
+
+
+
+<style>
+  #related-movies-container {
+    width: calc(100% + 1rem);
+  }
+
+  .related-movie-card {
+    width: calc(20% - 1rem);
+  }
+</style>
+
+
+
+
+</div>
+
 
 <!-- Add your JavaScript to handle the review modal here -->
 <script>

@@ -1,0 +1,6 @@
+// app/views/reviews/create.js.erb
+const reviewsContainer = document.querySelector('.reviews-container'); // Ensure this matches your structure
+
+if (reviewsContainer) {
+  reviewsContainer.insertAdjacentHTML('afterbegin', `<%= j render @review %>`);
+}

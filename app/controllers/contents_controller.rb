@@ -1,7 +1,7 @@
 class ContentsController < ApplicationController
   def index
-    tmdb_service = TmdbService.new
-    @movies = tmdb_service.fetch_random_movies.first(4)
+    random_ids = Content.pluck(:id).sample(4)
+    @movies = Content.where(id: random_ids)
   end
   def show
     @content = Content.find_by(id: params[:id])

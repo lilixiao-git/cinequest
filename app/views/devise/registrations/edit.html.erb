@@ -14,9 +14,9 @@
   </div>
 
   <div class="field">
-    <%= f.lable :avatar, "Profile Picture" %>
+    <%= f.label :avatar, "Profile Picture" %>
     <br />
-    <%= f.file_files :avatar %>
+    <%= f.file_field :avatar %>
   </div>
 
   <% if resource.avatar.attached? %>
