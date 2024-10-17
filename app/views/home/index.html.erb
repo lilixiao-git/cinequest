@@ -14,13 +14,15 @@
       <button type="submit" class="bg-blue-500 text-white px-6 py-3 rounded-lg hover:bg-blue-600 transition">Search</button>
     </form>
   </div>
-  
 <div class="px-8 py-16 bg-white">
   <h2 class="text-2xl font-bold text-gray-900">Our Top Picks</h2>
+  
+  <!-- Movie grid container -->
   <div id="random-movies-container" class="grid grid-cols-2 sm:grid-cols-2 md:grid-cols-2 lg:grid-cols-6 gap-8 mt-8 p-4">
     <% @random_movies.each do |movie| %>
       <%= link_to content_path(movie, from: 'home'), class: "relative group flex flex-col h-full rounded-lg overflow-hidden shadow-lg transition-transform duration-300" do %>
         
+        <!-- Poster image -->
         <div class="lg:h-[38rem]">
           <% if movie.poster_path.present? %>
             <% poster_url = "https://image.tmdb.org/t/p/original#{movie.poster_path}" %>
@@ -30,15 +32,19 @@
           <% end %>
         </div>
 
+        <!-- Gradient overlay with transparency -->
         <div class="absolute inset-0 flex flex-col justify-end p-4 bg-black bg-opacity-50 opacity-0 transition-opacity duration-300 group-hover:opacity-100">
-          <h3 class="text-lg font-semibold text-white transform translate-y-4 transition-transform duration-300 group-hover:translate-y-0"><%= movie.title %></h3>
-          <p class="text-sm text-gray-300 transform translate-y-4 transition-transform duration-300 group-hover:translate-y-0"><%= movie.release_year.present? ? movie.release_year : "Unknown Year" %></p>
-          <p class="text-sm text-gray-300 transform translate-y-4 transition-transform duration-300 group-hover:translate-y-0"><%= movie.genres.present? ? movie.genres.map(&:name).join(', ') : "Unknown Genre" %></p>
+          <div class="absolute inset-0 bg-gradient-to-t from-[rgba(111,0,255,0.8)] via-[rgba(51,51,255,0.5)] to-[rgba(51,204,255,0)] opacity-0 group-hover:opacity-100 transition-opacity duration-300"></div>
+          <h3 class="relative text-lg font-semibold text-white transform translate-y-4 transition-transform duration-300 group-hover:translate-y-0 z-10"><%= movie.title %></h3>
+          <p class="relative text-sm text-gray-300 transform translate-y-4 transition-transform duration-300 group-hover:translate-y-0 z-10"><%= movie.release_year.present? ? movie.release_year : "Unknown Year" %></p>
+          <p class="relative text-sm text-gray-300 transform translate-y-4 transition-transform duration-300 group-hover:translate-y-0 z-10"><%= movie.genres.present? ? movie.genres.map(&:name).join(', ') : "Unknown Genre" %></p>
         </div>
       <% end %>
     <% end %>
   </div>
 </div>
+
+
 
 
 
