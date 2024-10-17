@@ -9,12 +9,12 @@
           <%= image_tag poster_url, alt: movie.title, class: "w-full h-72 object-cover" %>
 
           <div class="absolute inset-0 bg-black bg-opacity-70 flex items-center justify-center text-white opacity-0 transition-opacity duration-300 group-hover:opacity-100 z-10">
-            <p class="p-4 text-center text-sm"><%= truncate(movie.description.presence || "No description available.", length: 250) %></p>
+            <p class="p-4 text-center text-sm transition-transform duration-300 group-hover:-translate-y-4"><%= truncate(movie.description.presence || "No description available.", length: 280) %></p>
           </div>
 
-          <div class="p-4">
-            <h2 class="text-lg font-semibold"><%= movie.title %></h2>
-            <p class="text-gray-600 text-sm"><%= movie.release_year || "Unknown Release Year" %></p>
+          <div class="p-4 relative z-20">
+            <h2 class="text-lg font-semibold transition-all duration-300 group-hover:text-white group-hover:-translate-y-2"><%= movie.title %></h2>
+            <p class="text-gray-600 text-sm transition-opacity duration-300 group-hover:opacity-0"><%= movie.release_year || "Unknown Release Year" %></p>
           </div>
         <% end %>
       <% end %>
