@@ -18,7 +18,7 @@
   <h2 class="text-2xl font-bold text-gray-900">Our Top Picks</h2>
   
   <!-- Movie grid container -->
-  <div id="random-movies-container" class="grid grid-cols-2 sm:grid-cols-2 md:grid-cols-2 lg:grid-cols-6 gap-8 mt-8 p-4">
+  <div id="random-movies-container" class="grid grid-cols-2 sm:grid-cols-2 md:grid-cols-2 lg:grid-cols-6 gap-8 mt-4">
     <% @random_movies.each do |movie| %>
       <%= link_to content_path(movie.id), class: "relative group flex flex-col h-full rounded-lg overflow-hidden shadow-lg transition-transform duration-300" do %>
         

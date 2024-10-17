@@ -131,7 +131,6 @@
               <div class="absolute inset-0 bg-gradient-to-t from-[rgba(111,0,255,0.5)] via-[rgba(51,51,255,0.4)] to-[rgba(51,204,255,0)] opacity-0 group-hover:opacity-100 transition-opacity duration-300"></div>
               <h3 class="relative text-lg font-semibold text-white transform translate-y-4 transition-transform duration-300 group-hover:translate-y-0 z-10"><%= related_movie['title'] %></h3>
               <p class="relative text-sm text-gray-300 transform translate-y-4 transition-transform duration-300 group-hover:translate-y-0 z-10"><%= related_movie['release_date'].present? ? related_movie['release_date'][0..3] : "Unknown Year" %></p>
-              <p class="relative text-sm text-gray-300 transform translate-y-4 transition-transform duration-300 group-hover:translate-y-0 z-10"><%= related_movie['genres'].present? ? related_movie['genres'].map(&:name).join(', ') : "Unknown Genre" %></p>
             </div>
 
           <% end %>
