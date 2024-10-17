@@ -4,17 +4,17 @@
   <div class="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-3 lg:grid-cols-4 gap-6 px-4">
     <% if @movies.present? %>
       <% @movies.each do |movie| %>
-        <% poster_url = "https://image.tmdb.org/t/p/w500#{movie.poster_path}" %>
+        <% poster_url = movie.poster_path.present? ? "https://image.tmdb.org/t/p/w500#{movie.poster_path}" : "default-movie.png" %>
         <%= link_to content_path(movie.id), class: "relative rounded overflow-hidden shadow-lg bg-white transition-transform duration-300 hover:scale-105 group" do %>
           <%= image_tag poster_url, alt: movie.title, class: "w-full h-72 object-cover" %>
 
           <div class="absolute inset-0 bg-black bg-opacity-70 flex items-center justify-center text-white opacity-0 transition-opacity duration-300 group-hover:opacity-100 z-10">
-            <p class="p-4 text-center text-sm"><%= truncate(movie.overview, length: 100) %></p>
+            <p class="p-4 text-center text-sm"><%= truncate(movie.description.presence || "No description available.", length: 250) %></p>
           </div>
 
           <div class="p-4">
             <h2 class="text-lg font-semibold"><%= movie.title %></h2>
-            <p class="text-gray-600 text-sm"><%= movie.release_date.present? ? movie.release_date.split('-').first : "Unknown Release Year" %></p>
+            <p class="text-gray-600 text-sm"><%= movie.release_year || "Unknown Release Year" %></p>
           </div>
         <% end %>
       <% end %>
