@@ -50,7 +50,7 @@ class ContentsController < ApplicationController
   # Fetch backdrops for the movie
   if @content&.tmdb_id
     backdrops = Tmdb::Movie.backdrops(@content.tmdb_id)
-    @backdrop_path = backdrops.first&.file_path # Get the file path of the first backdrop
+    @backdrop_path = backdrops.sample&.file_path # Get the file path of the first backdrop
     @related_movies = Tmdb::Movie.similar(@content.tmdb_id).results
   else
     @backdrop_path = nil
