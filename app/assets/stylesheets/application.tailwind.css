@@ -2,7 +2,6 @@
 @tailwind components;
 @tailwind utilities;
 
-
 /*
 
 @layer components {
@@ -51,5 +50,5 @@ main {
 }
 
 footer {
-  
+
 }

@@ -5,8 +5,22 @@ module.exports = {
     './app/javascript/**/*.{js,jsx,ts,tsx}',
     './app/views/**/*.html.erb',
   ],
+
+  purge: [
+    './app/views/**/*.html.erb',
+    './app/helpers/**/*.rb',
+    './app/javascript/**/*.js',
+  ],
+
   theme: {
-    extend: {},
+    extend: {
+      width: {
+        '50px': '50px',
+      },
+      height: {
+        '50px': '50px',
+      },
+    },
   },
   plugins: [],
 }

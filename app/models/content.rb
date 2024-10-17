@@ -2,6 +2,7 @@ class Content < ApplicationRecord
   has_many :watchlist_items, dependent: :destroy
   has_many :content_genres, dependent: :destroy
   has_many :genres, through: :content_genres
+  has_many :reviews, dependent: :destroy
 
   validates :tmdb_id, uniqueness: true, allow_nil: true
   validates :title, presence: true

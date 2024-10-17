@@ -1,4 +1,6 @@
 class ReviewsController < ApplicationController
+  before_action :authenticate_user!, only: [ :create, :new ]
+  before_action :set_content, only: [ :create ]
   before_action :set_review, only: %i[show edit update destroy]
 
   def index
@@ -6,6 +8,7 @@ class ReviewsController < ApplicationController
   end
 
   def show
+    @review = Review.find(params[:id])
   end
 
   def new
@@ -13,11 +16,15 @@ class ReviewsController < ApplicationController
   end
 
   def create
-    @review = Review.new(review_params)
+    @review = @content.reviews.build(review_params)
+    @review.user = current_user
+    # @review = Review.new(review_params)
+
+
     if @review.save
-      redirect_to @review, notice: 'Review was successfully created.'
+      redirect_to @content, notice: 'Review was successfully created.'
     else
-      render :new
+      render :new, status: :unprocessble_entity
     end
   end
 
@@ -45,5 +52,9 @@ class ReviewsController < ApplicationController
 
   def review_params
     params.require(:review).permit(:user_id, :content_id, :rating, :comment)
+  end
+
+  def set_content
+    @content = Content.find(params[:content_id])
   end
 end

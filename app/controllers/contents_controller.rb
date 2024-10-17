@@ -4,7 +4,9 @@ class ContentsController < ApplicationController
     @movies = tmdb_service.fetch_random_movies.first(4)
   end
   def show
-  @content = Content.find_by(id: params[:id])
+    @content = Content.find_by(id: params[:id])
+    @reviews = @content.reviews.includes(:user).order(created_at: :desc)
+
 
   if @content.nil?
     tmdb_service = TmdbService.new
@@ -46,7 +48,7 @@ class ContentsController < ApplicationController
   end
 
   Rails.logger.info("Content loaded: #{@content.inspect}")
-
+    
   # Fetch backdrops for the movie
   if @content&.tmdb_id
     backdrops = Tmdb::Movie.backdrops(@content.tmdb_id)
