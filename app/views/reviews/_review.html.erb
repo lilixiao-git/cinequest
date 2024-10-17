@@ -1,5 +1,6 @@
-<div class="mb-6 p-4 bg-gray-100 rounded-lg shadow-md" id="review_<%= review.id %>">
+<div class="w-96 min-h-48 p-4 bg-gray-100 rounded-lg shadow-lg" id="review_<%= review.id %>">
   <div class="flex items-center mb-2">
+    <!-- User avatar -->
     <div class="w-10 h-10 rounded-full overflow-hidden mr-4">
       <% if review.user.avatar.attached? %>
         <%= image_tag review.user.avatar.variant(resize_to_fill: [40, 40]), alt: review.user.username, class: "object-cover w-full h-full" %>
@@ -7,15 +8,22 @@
         <%= image_tag "default_avatar.png", alt: "Default Avatar", class: "object-cover w-full h-full" %>
       <% end %>
     </div>
-    <div>
-      <p class="text-lg font-bold"><%= review.user.username %></p>
-      <p class="text-sm text-gray-500">Published on <%= review.created_at.strftime("%B %d, %Y at %I:%M %p") %></p>
+    
+    <!-- Username and Date -->
+    <div class="flex flex-col">
+      <p class="text-md font-bold"><%= review.user.username %></p>
+      <p class="text-xs text-gray-500">Published on <%= review.created_at.strftime("%B %d, %Y") %></p>
     </div>
   </div>
+  
+  <!-- Star rating -->
   <div class="flex items-center mb-2">
     <% 5.times do |i| %>
-      <span class="<%= i < review.rating ? 'text-yellow-400' : 'text-gray-400' %> text-2xl">&#9733;</span>
+      <span class="<%= i < review.rating ? 'text-yellow-400' : 'text-gray-400' %> text-xl">&#9733;</span>
     <% end %>
   </div>
-  <p class="text-gray-700"><%= review.comment %></p>
+  
+  <p class="text-sm text-gray-600 break-words overflow-auto">“<%= review.comment %>”</p>
 </div>
+
+

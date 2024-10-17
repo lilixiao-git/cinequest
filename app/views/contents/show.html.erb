@@ -1,5 +1,4 @@
 <div class="max-w my-4 mx-4">
-  <!-- Image Section (Banner Style) -->
   <div class="relative w-full h-64 lg:h-[40rem] overflow-hidden">
     <% if @backdrop_path.present? %>
       <% backdrop_size = "original" %>
@@ -13,17 +12,14 @@
       <%= image_tag "default-movie.png", alt: "Default Poster", class: "w-full h-full object-cover" %>
     <% end %>
 
-    <!-- Dark Overlay -->
     <div class="absolute inset-0 bg-black opacity-50"></div>
   </div>
 
-  <!-- Title Section -->
   <div class="p-4">
-    <h2 class="text-xl font-semibold text-gray-900">
+    <h2 class="text-2xl font-bold text-gray-900">
       <%= @content.title %>
     </h2>
 
-    <!-- Genre and Year Section -->
     <p class="text-sm text-gray-600 mt-1">
       <% if @content.genres.any? %>
         <%= @content.genres.map(&:name).join(', ') %> -
@@ -31,13 +27,11 @@
       <%= @content.release_year %>
     </p>
 
-    <!-- Description Section -->
     <p class="text-gray-700 mt-3">
       <%= @content.description %>
     </p>
   </div>
 
-  <!-- Buttons Section -->
   <div class="px-4 pb-4 flex">
     <button id="open-review-modal" class="bg-red-500 text-white px-4 py-2 mr-4 rounded shadow hover:bg-red-600 transition duration-300">
         Watched!
@@ -46,12 +40,10 @@
     <%= button_to 'Add to Favorites', watchlist_items_path(watchlist_item: { content_id: @content.id }), method: :post, class: "inline-block bg-green-500 text-white px-4 py-2 rounded hover:bg-green-600 transition-transform transform hover:scale-105" %>
     
   </div>
-
-  <!-- Badges Section -->
+<div class="bg-gray-100 p-4">
   <div class="mt-8 p-4">
-    <h2 class="text-xl font-semibold">Unlock These Badges</h2>
-    <div class="flex flex-wrap gap-3 mt-6 justify-evenly">
-      <!-- Loop through your badges here -->
+    <h2 class="text-2xl font-bold mb-4">Unlock These Badges</h2>
+    <div class="flex flex-wrap gap-3 mt-8 justify-evenly">
       <div class="w-20 h-20 bg-gray-200 rounded-full"></div>
       <div class="w-20 h-20 bg-gray-200 rounded-full"></div>
       <div class="w-20 h-20 bg-gray-200 rounded-full"></div>
@@ -69,14 +61,7 @@
     </div>
   </div>
 
-  <!-- User Reviews Section -->
-  <div class="mt-6 p-4">
-    <h2 class="text-xl font-semibold">Reviews</h2>
 
-    <!-- Review Form -->
-    <div class="flex mb-4">
-      
-    </div>
 
     <div id="review-modal" class="fixed inset-0 flex items-center justify-center bg-gray-800 bg-opacity-50 hidden">
       <div class="bg-white rounded-lg p-6 w-full max-w-md mx-4 shadow-lg">
@@ -107,23 +92,24 @@
         <% end %>
       </div>
     </div>
+  <div class="mt-6 p-4">
 
-<!-- Display the reviews section -->
-<div class="max-w-screen-lg mx-auto mt-10 p-6 bg-white rounded-lg shadow-lg reviews-container"> <!-- Add this class -->
-  <h2 class="text-2xl font-bold mt-10 mb-4">Reviews</h2>
+  <h2 class="text-2xl font-bold mb-6">Reviews</h2>
+  
   <% if @reviews.any? %>
-    <% @reviews.each do |review| %>
-      <%= render review %> <!-- Use the partial here -->
-    <% end %>
+    <div class="flex gap-6 flex-wrap mt-2">
+      <% @reviews.each do |review| %>
+        <%= render review %>
+      <% end %>
+    </div>
   <% else %>
     <p class="text-gray-600">There are no reviews yet. Be the first to add one!</p>
   <% end %>
 </div>
 
-  <!-- Related Picks Section -->
 <div class="p-4">
   <h2 class="text-2xl font-bold text-gray-900">Related Picks</h2>
-  
+
   <% if @related_movies.empty? %>
     <p>No related movies found.</p>
   <% else %>
@@ -131,6 +117,7 @@
       <div id="related-movies-container" class="flex space-x-4 mb-3">
         <% @related_movies.each do |related_movie| %>
           <%= link_to content_path(related_movie['id']), class: "relative group flex-shrink-0 flex flex-col h-full rounded-lg overflow-hidden shadow-lg transition-transform duration-300" do %>
+
             <div class="h-36 sm:h-32 md:h-64 lg:h-[26rem]">
               <% if related_movie['poster_path'].present? %>
                 <% poster_url = "https://image.tmdb.org/t/p/original#{related_movie['poster_path']}" %>
@@ -139,17 +126,21 @@
                 <%= image_tag "default-movie.png", alt: "Default Poster", class: "w-full h-full object-cover" %>
               <% end %>
             </div>
+
             <div class="absolute inset-0 flex flex-col justify-end p-4 bg-black bg-opacity-50 opacity-0 transition-opacity duration-300 group-hover:opacity-100">
-              <h3 class="text-lg font-semibold text-white transform translate-y-4 transition-transform duration-300 group-hover:translate-y-0"><%= related_movie['title'] %></h3>
-              <p class="text-sm text-gray-300 transform translate-y-4 transition-transform duration-300 group-hover:translate-y-0"><%= related_movie['release_date'].present? ? related_movie['release_date'][0..3] : "Unknown Year" %></p>
-              <p class="text-sm text-gray-300 transform translate-y-4 transition-transform duration-300 group-hover:translate-y-0"><%= related_movie['genres'].present? ? related_movie['genres'].map(&:name).join(', ') : "Unknown Genre" %></p>
+              <div class="absolute inset-0 bg-gradient-to-t from-[rgba(111,0,255,0.5)] via-[rgba(51,51,255,0.4)] to-[rgba(51,204,255,0)] opacity-0 group-hover:opacity-100 transition-opacity duration-300"></div>
+              <h3 class="relative text-lg font-semibold text-white transform translate-y-4 transition-transform duration-300 group-hover:translate-y-0 z-10"><%= related_movie['title'] %></h3>
+              <p class="relative text-sm text-gray-300 transform translate-y-4 transition-transform duration-300 group-hover:translate-y-0 z-10"><%= related_movie['release_date'].present? ? related_movie['release_date'][0..3] : "Unknown Year" %></p>
+              <p class="relative text-sm text-gray-300 transform translate-y-4 transition-transform duration-300 group-hover:translate-y-0 z-10"><%= related_movie['genres'].present? ? related_movie['genres'].map(&:name).join(', ') : "Unknown Genre" %></p>
             </div>
+
           <% end %>
         <% end %>
       </div>
     </div>
   <% end %>
 </div>
+
 
 
 
@@ -163,13 +154,12 @@
   }
 </style>
 
-
+</div>
 
 
 </div>
 
 
-<!-- Add your JavaScript to handle the review modal here -->
 <script>
   document.addEventListener("DOMContentLoaded", function() {
     const openModalButton = document.getElementById('open-review-modal');
@@ -184,7 +174,6 @@
       reviewModal.classList.add('hidden');
     });
 
-    // Star rating handling
     const stars = document.querySelectorAll('.star');
     stars.forEach(star => {
       star.addEventListener('click', function() {
