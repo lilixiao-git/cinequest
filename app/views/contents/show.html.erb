@@ -1,14 +1,23 @@
 <div class="max-w my-4 mx-4">
   <!-- Image Section (Banner Style) -->
-  <div class="w-full h-48 lg:h-96 overflow-hidden">
-    <% if @content.poster_path.present? %>
-      <% poster_size = "original" %>
-      <% poster_url = "#{Tmdb::Configuration.get.images.secure_base_url}#{poster_size}#{@content.poster_path}" %>
-      <%= image_tag poster_url, alt: @content.title, class: "w-full h-full object-cover" %>
-    <% else %>
-      <%= image_tag "default-movie.png", alt: "Default Poster", class: "w-full h-full object-cover" %>
-    <% end %>
-  </div>
+<div class="w-full h-64 lg:h-[40rem] overflow-hidden">
+  <% if @backdrop_path.present? %>
+    <% backdrop_size = "original" %>
+    <% backdrop_url = "#{Tmdb::Configuration.get.images.secure_base_url}#{backdrop_size}#{@backdrop_path}" %>
+    <%= image_tag backdrop_url, alt: @content.title, class: "w-full h-full object-cover" %>
+  <% elsif @content&.poster_path.present? %>
+    <% poster_size = "original" %>
+    <% poster_url = "#{Tmdb::Configuration.get.images.secure_base_url}#{poster_size}#{@content.poster_path}" %>
+    <%= image_tag poster_url, alt: @content.title, class: "w-full h-full object-cover" %>
+  <% else %>
+    <%= image_tag "default-movie.png", alt: "Default Poster", class: "w-full h-full object-cover" %>
+  <% end %>
+</div>
+
+
+
+
+
 
   <!-- Title Section -->
   <div class="p-4">
