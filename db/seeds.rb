@@ -60,7 +60,7 @@ def seed_movie(movie_data, genres_map, base_url)
   end
 end
 
-total_movies_to_seed = 1
+total_movies_to_seed = 10
 movies_seeded = 0
 page_number = 1
 
