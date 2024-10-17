@@ -2,9 +2,7 @@ require "themoviedb-api"
 require "open-uri"
 
 class TmdbService
-
   def fetch_random_movies
-
   end
 
   def initialize
@@ -12,7 +10,7 @@ class TmdbService
   end
 
   def fetch_all_genres
-    Tmdb::Genre.movie_list.map { |g| [g.id, g.name] }.to_h
+    Tmdb::Genre.movie_list.map { |g| [ g.id, g.name ] }.to_h
   end
 
   def fetch_popular_movies
@@ -23,6 +21,7 @@ class TmdbService
         title: movie.title,
         overview: movie.overview,
         poster_path: movie.poster_path,
+        backdrop_path: movie.backdrop_path,
         release_date: movie.release_date,
         vote_average: movie.vote_average,
         genres: map_genres(movie.genre_ids)
@@ -31,7 +30,7 @@ class TmdbService
   end
 
   def map_genres(genre_ids)
-    genre_ids.map { |id| @genres[id] || 'Unknown Genre' }
+    genre_ids.map { |id| @genres[id] || "Unknown Genre" }
   end
 
   def fetch_latest_movies
@@ -51,8 +50,8 @@ class TmdbService
         overview: response.overview,
         poster_path: response.poster_path,
         genre_ids: response.genres.map(&:id),
-        director: director || 'Unknown Director',
-        actors: top_actors.join(', ') || 'Unknown Actors'
+        director: director || "Unknown Director",
+        actors: top_actors.join(", ") || "Unknown Actors"
 
       )
     end
@@ -60,14 +59,14 @@ class TmdbService
 
   def fetch_top_actors(movie_id, limit = 5)
     cast = Tmdb::Movie.cast(movie_id)
-    top_actors = cast.first(limit).map { |actor| actor['name'] }
-    top_actors.presence || ['Unknown Actors']
+    top_actors = cast.first(limit).map { |actor| actor["name"] }
+    top_actors.presence || [ "Unknown Actors" ]
   end
 
     def fetch_director(movie_id)
     directors = Tmdb::Movie.director(movie_id)
-    director = directors.find { |person| person.job == 'Director' }
-    director&.name || 'Unknown Director'
+    director = directors.find { |person| person.job == "Director" }
+    director&.name || "Unknown Director"
   end
 
   def fetch_movie_details(movie_id)
