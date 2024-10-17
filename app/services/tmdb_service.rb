@@ -2,16 +2,40 @@ require "themoviedb-api"
 require "open-uri"
 
 class TmdbService
-  def fetch_popular_movies(page = 1)
-    Tmdb::Movie.popular(page: page).results
+
+  def fetch_random_movies
+
+  end
+
+  def initialize
+    @genres = fetch_all_genres
+  end
+
+  def fetch_all_genres
+    Tmdb::Genre.movie_list.map { |g| [g.id, g.name] }.to_h
+  end
+
+  def fetch_popular_movies
+    movies_data = Tmdb::Movie.popular.results
+    movies_data.map do |movie|
+      OpenStruct.new(
+        id: movie.id,
+        title: movie.title,
+        overview: movie.overview,
+        poster_path: movie.poster_path,
+        release_date: movie.release_date,
+        vote_average: movie.vote_average,
+        genres: map_genres(movie.genre_ids)
+      )
+    end
+  end
+
+  def map_genres(genre_ids)
+    genre_ids.map { |id| @genres[id] || 'Unknown Genre' }
   end
 
   def fetch_latest_movies
     Tmdb::Movie.latest
-  end
-
-  def self.fetch_genres
-    Tmdb::Genre.movie_list
   end
 
   def fetch_movies(movie_ids)
@@ -29,6 +53,7 @@ class TmdbService
         genre_ids: response.genres.map(&:id),
         director: director || 'Unknown Director',
         actors: top_actors.join(', ') || 'Unknown Actors'
+
       )
     end
   end

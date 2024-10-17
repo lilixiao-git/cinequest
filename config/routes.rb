@@ -22,7 +22,7 @@ Rails.application.routes.draw do
   end
 
 
-  resources :contents, only: [ :index, :show ]
+  resources :contents, only: [ :show ]
 
   resources :watchlist_items
   resources :reviews
