@@ -1,9 +1,11 @@
 #!/usr/bin/env sh
+dotenv -f .env
 
 if ! gem list foreman -i --silent; then
   echo "Installing foreman..."
   gem install foreman
 fi
+export $(cat .env | xargs)
 
 # Default to port 3000 if not specified
 export PORT="${PORT:-3000}"
