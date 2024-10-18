@@ -1,4 +1,4 @@
-<div class="max-w-[32rem] md:max-w-[58rem] lg:max-w-[142rem] mt-8 mx-auto">
+<div class="max-w-[32rem] md:max-w-[38rem] lg:max-w-[58rem] xl:max-w-[108rem] mt-8 mx-auto">
 <div class="relative max-w bg-slate-950 text-gray-200">
   <div class="relative hidden sm:hidden lg:block w-full h-64 lg:h-[40rem] overflow-hidden rounded-md shadow-lg">
     <% if @backdrop_path.present? %>
@@ -27,7 +27,7 @@
       <% end %>
     </div>
 
-    <div class="flex-1 pl-4 lg:pl-8">
+    <div class="flex-1 pl-4 xl:pl-8">
       <h2 class="text-2xl lg:text-3xl mt-3 font-bold text-white drop-shadow-xl">
         <%= @content.title %>
       </h2>
@@ -39,7 +39,7 @@
         <%= @content.release_year %>
       </p>
 
-      <p class="text-gray-300 mt-4 lg:pr-80 drop-shadow-xl">
+      <p class="text-gray-300 mt-4 xl:pr-80 drop-shadow-xl">
         <%= @content.description %>
       </p>
 
