@@ -32,26 +32,41 @@
 
     <div class="col-span-3 grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-6">
       <% @watchlist_items.each do |item| %>
-        <div class="bg-gray-800 p-4 border border-gray-700 rounded-lg shadow-lg">
-          <% if item.content.poster_path.present? %>
-            <% poster_size = "w500" %>
-            <% poster_url = "#{Tmdb::Configuration.get.images.secure_base_url}#{poster_size}#{item.content.poster_path}" %>
-            <img src="<%= poster_url %>" alt="<%= item.content.title %> Poster" class="bg-gray-300 w-full h-72 rounded-lg mb-4 object-cover">
-          <% else %>
-            <div class="bg-gray-300 h-40 rounded-lg mb-4"></div>
-          <% end %>
+        <div class="relative p-[2px] rounded-lg hover:bg-[conic-gradient(from_90deg_at_50%_50%,#E2CBFF_0%,#393BB2_50%,#E2CBFF_100%)] transition duration-300">
+          <div class="bg-gray-800 p-4 border border-transparent rounded-lg shadow-lg hover:shadow-xl">
+            <% if item.content.poster_path.present? %>
+              <% poster_size = "w500" %>
+              <% poster_url = "#{Tmdb::Configuration.get.images.secure_base_url}#{poster_size}#{item.content.poster_path}" %>
+              <img src="<%= poster_url %>" alt="<%= item.content.title %> Poster" class="bg-gray-300 w-full h-72 rounded-lg mb-4 object-cover">
+            <% else %>
+              <div class="bg-gray-300 h-40 rounded-lg mb-4"></div>
+            <% end %>
 
-          <h4 class="text-lg font-semibold text-white mb-2"><%= item.content.title %></h4>
-          <p class="text-gray-400 mb-2"><%= item.content.genres.map(&:name).join(', ') %> • <%= item.content.release_year %></p>
+            <h4 class="text-lg font-semibold text-white mb-2"><%= item.content.title %></h4>
+            <p class="text-gray-400 mb-2"><%= item.content.genres.map(&:name).join(', ') %> • <%= item.content.release_year %></p>
 
-          <div class="flex items-center space-x-2 mb-4">
-            <span class="text-yellow-500">⭐</span>
-            <span class="text-white"><%= item.content.tmdb_rating || "N/A" %></span> <!-- TMDb rating from the content -->
-          </div>
+            <div class="flex items-center space-x-2 mb-4">
+              <span class="text-yellow-500">⭐</span>
+              <span class="text-white"><%= item.content.tmdb_rating || "N/A" %></span>
+            </div>
 
-          <div class="flex space-x-2">
-            <button class="bg-blue-500 text-white px-3 py-1 rounded-lg">Mark as Watched</button>
-            <%= button_to 'Remove', watchlist_item_path(item), method: :delete, data: { turbo_confirm: 'Are you sure?' }, class: 'bg-red-500 text-white px-3 py-1 rounded-lg' %>
+            <div class="flex space-x-2">
+              <!-- Mark as Watched Button with Border Magic -->
+              <button class="relative inline-flex h-12 overflow-hidden rounded-full p-[1px] mr-2 focus:outline-none focus:ring-2 focus:ring-slate-400 focus:ring-offset-2 focus:ring-offset-slate-50">
+                <span class="absolute inset-[-1000%] animate-[spin_2s_linear_infinite] bg-[conic-gradient(from_90deg_at_50%_50%,#E2CBFF_0%,#393BB2_50%,#E2CBFF_100%)]"></span>
+                <span class="inline-flex h-full w-full cursor-pointer items-center justify-center rounded-full bg-slate-950 px-6 py-3 text-sm font-medium text-white backdrop-blur-3xl">
+                  Mark as Watched
+                </span>
+              </button>
+
+              <!-- Remove Button with Border Magic -->
+              <%= button_to watchlist_item_path(item), method: :delete, data: { turbo_confirm: 'Are you sure?' }, class: "relative inline-flex h-12 overflow-hidden rounded-full p-[1px] mr-2 focus:outline-none focus:ring-2 focus:ring-slate-400 focus:ring-offset-2 focus:ring-offset-slate-50" do %>
+                <span class="absolute inset-[-1000%] animate-[spin_2s_linear_infinite] bg-[conic-gradient(from_90deg_at_50%_50%,#E2CBFF_0%,#393BB2_50%,#E2CBFF_100%)]"></span>
+                <span class="inline-flex h-full w-full cursor-pointer items-center justify-center rounded-full bg-slate-950 px-6 py-3 text-sm font-medium text-white backdrop-blur-3xl">
+                  Remove
+                </span>
+              <% end %>
+            </div>
           </div>
         </div>
       <% end %>
