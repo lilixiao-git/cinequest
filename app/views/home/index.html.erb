@@ -9,9 +9,9 @@
   <div class="absolute inset-0 bg-gradient-to-r from-black/100 via-black/20 to-transparent z-10"></div>
   <div class="absolute inset-0 bg-gradient-to-r from-purple/100 via-blue/20 to-transparent z-10"></div>
 
-  <div class="relative z-20 max-w-2xl text-left md:ml-6 lg:ml-16">
+  <div class="relative z-20  max-w-2xl text-left md:ml-6 lg:ml-16">
     <h1 class="glowing-title text-4xl lg:text-5xl font-bold">Get Personalised Movies Recommendations</h1>
-    <p class="mt-4 text-lg text-gray-300">Find your next favourite movies and shows with our AI-powered affinity score!</p>
+    <p class="mt-4 pr-16 md:pr-[18rem] lg:pr-0 text-lg text-gray-300">Find your next favourite movies and shows with our AI-powered affinity score!</p>
       <% unless user_signed_in? %>
         <a href="/users/sign_up">
           <button class="relative inline-flex h-12 overflow-hidden rounded-full p-[1px] mt-10 focus:outline-none focus:ring-2 focus:ring-slate-400 focus:ring-offset-2 focus:ring-offset-slate-50">
@@ -25,7 +25,7 @@
 
 
 <!-- search section -->
-<div class="relative px-8 py-12 pb-16 bg-gradient-to-b from-slate-950 to-blue-950/30">
+<div class="relative px-8 py-12 pb-16 bg-gradient-to-b from-slate-950/60 to-blue-950/30">
   <h1 class="glowing-title text-4xl font-bold text-center my-12 mx-auto">
     🎬 Ready to Discover Your Next Favourite Film? <br>
   </h1>
@@ -49,8 +49,8 @@
 
 
 <!-- badge section -->
-<div class="p-4 bg-gradient-to-b from-blue-950/30 to-slate-900 ">
-  <h2 class="glowing-title p-4 text-4xl lg:text-4xl font-bold  text-white mx-auto">Unlock Achievements!</h2>
+<div class="p-4 bg-gradient-to-b from-blue-950/30 to-slate-950/50 ">
+  <h2 class="glowing-title p-4 text-4xl lg:text-4xl font-bold text-center text-white mx-auto">Unlock Achievements!</h2>
       <p class="text-lg text-gray-300 text-center mb-12">Battle your friends and collect as many badges as you can from your favourite actors and directors.</p>
 
   <div class="flex flex-wrap gap-8 justify-center mb-20">
@@ -103,7 +103,7 @@
 
 
 <!-- Picks Section -->
-<div class="px-8 py-16 bg-gradient-to-b from-slate-900 to-gray-900">
+<div class="px-8 py-16 bg-gradient-to-b from-slate-950/50 to-gray-900">
   <h2 class="text-2xl font-bold text-white">Our Top Picks</h2>
 <div class="relative">
   <!-- Left Arrow -->
@@ -122,7 +122,7 @@
     <% @random_movies.each do |movie| %>
       <%= link_to content_path(movie.id), class: "relative group flex-none rounded-lg overflow-hidden shadow-lg transition-transform duration-300 dark:shadow-xl" do %>
 
-        <div class="w-80  h-[26rem] lg:h-[28rem] 2xl:h-[30rem]">          
+        <div class="w-60 md:w-80 h-[24rem] lg:h-[28rem] 2xl:h-[29rem]">          
           <% if movie.poster_path.present? %>
             <% poster_url = "https://image.tmdb.org/t/p/original#{movie.poster_path}" %>
             <%= image_tag poster_url, alt: movie.title, class: "w-full h-full object-cover transition-transform duration-300 group-hover:scale-110" %>
@@ -161,7 +161,7 @@
   <div class="flex overflow-x-auto gap-8 mt-4 pb-4 hide-scrollbar" id="popular-movies-container">
     <% @popular_movies.each do |movie| %>
       <%= link_to content_path(movie.id), class: "relative group flex-none rounded-lg overflow-hidden shadow-lg transition-transform duration-300 dark:shadow-xl" do %>
-        <div class="w-80 h-[26rem] lg:h-[28rem] 2xl:h-[30rem]">          
+        <div class="w-60 md:w-80 h-[24rem] lg:h-[28rem] 2xl:h-[29rem]">          
           <% if movie.poster_path.present? %>
             <% poster_url = "https://image.tmdb.org/t/p/original#{movie.poster_path}" %>
             <%= image_tag poster_url, alt: "#{movie.title} poster", class: "w-full h-full object-cover transition-transform duration-300 group-hover:scale-110" %>
@@ -198,7 +198,7 @@
   <div class="flex overflow-x-auto gap-8 mt-4 pb-4 hide-scrollbar" id="upcoming-movies-container">
     <% @upcoming_movies.reject { |upcoming| @popular_movies.map(&:id).include?(upcoming.id) || @random_movies.map(&:id).include?(upcoming.id) }.each do |movie| %>
       <%= link_to content_path(movie.id), class: "relative group flex-none rounded-lg overflow-hidden shadow-lg transition-transform duration-300 dark:shadow-xl" do %>
-        <div class="w-80 h-[26rem] lg:h-[28rem] 2xl:h-[30rem]">          
+        <div class="w-60 md:w-80 h-[24rem] lg:h-[28rem] 2xl:h-[29rem]">          
           <% if movie.poster_path.present? %>
             <% poster_url = "https://image.tmdb.org/t/p/original#{movie.poster_path}" %>
             <%= image_tag poster_url, alt: "#{movie.title} poster", class: "w-full h-full object-cover transition-transform duration-300 group-hover:scale-110" %>
