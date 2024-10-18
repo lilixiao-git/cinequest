@@ -1,10 +1,10 @@
 <div class="max-w-[32rem] md:max-w-[58rem] lg:max-w-[142rem] mt-8 mx-auto">
-<div class="relative max-w bg-gray-900 text-gray-200">
+<div class="relative max-w bg-slate-950 text-gray-200">
   <div class="relative hidden sm:hidden lg:block w-full h-64 lg:h-[40rem] overflow-hidden rounded-md shadow-lg">
     <% if @backdrop_path.present? %>
       <% backdrop_size = "original" %>
       <% backdrop_url = "#{Tmdb::Configuration.get.images.secure_base_url}#{backdrop_size}#{@backdrop_path}" %>
-      <%= image_tag backdrop_url, alt: @content.title, class: "w-full h-full object-cover opacity-30" %>
+      <%= image_tag backdrop_url, alt: @content.title, class: "w-full h-full object-cover opacity-40" %>
     <% elsif @content&.poster_path.present? %>
       <% poster_size = "original" %>
       <% poster_url = "#{Tmdb::Configuration.get.images.secure_base_url}#{poster_size}#{@content.poster_path}" %>
@@ -57,9 +57,9 @@
 
 
 <div class="my-6 mb-8 p-6 bg-slate-900 rounded-md shadow-md">
-  <div class="p-4 pt-10">
-    <h2 class="p-4 text-2xl font-bold mb-6 text-white">Unlock These Badges</h2>
-    <div class="flex p-4 flex-wrap gap-3 mt-8 justify-space-between">
+  <div class="p-4 pt-6">
+    <h2 class="p-4 text-2xl font-bold mb-2 text-white">Unlock These Badges</h2>
+    <div class="flex p-4 flex-wrap gap-8 justify-space-between">
       <div class="w-20 h-20 bg-gray-600 rounded-full"></div>
       <div class="w-20 h-20 bg-gray-600 rounded-full"></div>
       <div class="w-20 h-20 bg-gray-600 rounded-full"></div>
@@ -110,10 +110,10 @@
     </div>
   </div>
 
-  <div class="mt-6 p-4">
+  <div class="mt-8 p-4">
     <h2 class="text-2xl font-bold mb-6 text-white">Reviews</h2>
     <% if @reviews.any? %>
-      <div class="flex gap-6 flex-wrap mt-2">
+      <div class="flex gap-6 flex-wrap ">
         <% @reviews.each do |review| %>
           <%= render review %>
         <% end %>
@@ -123,7 +123,7 @@
     <% end %>
   </div>
 
-  <div class="p-4 mt-3">
+  <div class="p-4 mt-8">
       <h2 class="text-2xl font-bold text-white">Related Picks</h2>
       <% if @related_movies.empty? %>
         <p class="text-gray-400">No related movies found.</p>
