@@ -10,7 +10,7 @@
           <div class="bg-slate-900 shadow-lg rounded-lg p-4 border border-transparent">
             <h2 class="text-xl font-semibold text-center mb-4"><%= movie[:title] %></h2>
             <% if movie[:poster_path] %>
-              <%= image_tag "#{Tmdb::Configuration.get.images.base_url}w500#{movie[:poster_path]}", class: 'rounded-lg mb-4 w-full h-72 object-cover' %>
+              <%= image_tag "#{Tmdb::Configuration.get.images.base_url}w500#{movie[:poster_path]}", class: 'rounded-lg mb-4 w-full xl:h-36 2xl:h-72 object-cover' %>
             <% else %>
               <div class="bg-gray-300 h-72 rounded-lg mb-4"></div>
             <% end %>
