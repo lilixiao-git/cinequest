@@ -1,16 +1,23 @@
 <div class="container mx-auto px-4">
-  <h1 class="text-5xl font-extrabold text-center my-12 text-gray-800 tracking-wider">Select One Movie</h1>
+  <h1 class="text-5xl font-extrabold text-center my-12 text-white tracking-wider">Select One Movie</h1>
 
   <div class="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-3 lg:grid-cols-3 gap-8">
     <% @movies.each do |movie| %>
       <%= form_with url: choose_cinetune_index_path, method: :post, local: true do %>
         <%= hidden_field_tag :movie_id, movie[:id] %>
-        <div class="bg-white shadow-lg rounded-lg transition-transform duration-300 hover:scale-105 select-card" onclick="this.closest('form').submit();">
-          <h2 class="text-xl font-semibold text-center p-4"><%= movie[:title] %></h2>
-          <% if movie[:poster_path] %>
-            <%= image_tag "#{Tmdb::Configuration.get.images.base_url}w500#{movie[:poster_path]}", class: 'rounded-lg mb-4' %>
-          <% end %>
+
+        <!-- Movie Card with Gradient Border and Hover Effect -->
+        <div class="relative p-[2px] rounded-lg hover:bg-[conic-gradient(from_90deg_at_50%_50%,#E2CBFF_0%,#393BB2_50%,#E2CBFF_100%)] transition duration-300 select-card" onclick="this.closest('form').submit();">
+          <div class="bg-slate-900 shadow-lg rounded-lg p-4 border border-transparent">
+            <h2 class="text-xl font-semibold text-center mb-4"><%= movie[:title] %></h2>
+            <% if movie[:poster_path] %>
+              <%= image_tag "#{Tmdb::Configuration.get.images.base_url}w500#{movie[:poster_path]}", class: 'rounded-lg mb-4 w-full h-72 object-cover' %>
+            <% else %>
+              <div class="bg-gray-300 h-72 rounded-lg mb-4"></div>
+            <% end %>
+          </div>
         </div>
+
       <% end %>
     <% end %>
   </div>
@@ -20,12 +27,16 @@
   .select-card {
     max-height: 65vh;
     overflow: hidden;
-    cursor: pointer; /* Change cursor to indicate it's clickable */
+    cursor: pointer;
   }
 
   .select-card img {
     width: 100%;
     height: 100%;
     object-fit: cover;
+  }
+
+  .select-card:hover {
+    transform: scale(1.05);
   }
 </style>
