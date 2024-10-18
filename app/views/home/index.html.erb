@@ -1,13 +1,13 @@
 <!-- hero section -->
-<div class="relative flex items-center justify-start px-8 py-16 h-[34rem] 2xl:h-[42rem] bg-black overflow-hidden">
+<div class="relative flex items-center justify-start px-8 py-16 h-[38rem] 2xl:h-[54rem] overflow-hidden">
 
   <video autoplay muted loop class="absolute inset-0 w-full h-full object-cover z-0">
     <source src="<%= asset_path('Cinequest Banner.webm') %>" type="video/webm">
     Your browser does not support the video tag.
   </video>
 
-  <div class="absolute inset-0 bg-gradient-to-r from-black/100 via-black/60 to-transparent z-10"></div>
-  <div class="absolute inset-0 bg-gradient-to-r from-purple/100 via-blue/50 to-transparent z-10"></div>
+  <div class="absolute inset-0 bg-gradient-to-r from-black/100 via-black/20 to-transparent z-10"></div>
+  <div class="absolute inset-0 bg-gradient-to-r from-purple/100 via-blue/20 to-transparent z-10"></div>
 
   <div class="relative z-20 max-w-2xl text-left md:ml-6 lg:ml-16">
     <h1 class="glowing-title text-4xl lg:text-5xl font-bold">Get Personalised Movies Recommendations</h1>
@@ -100,15 +100,29 @@
 
 
 
-<!-- picks section -->
+
+
+<!-- Picks Section -->
 <div class="px-8 py-16 bg-gradient-to-b from-slate-900 to-gray-900">
   <h2 class="text-2xl font-bold text-white">Our Top Picks</h2>
+<div class="relative">
+  <!-- Left Arrow -->
+<span class="scroll-arrow left-arrow inline-flex items-center justify-center h-12 w-12 rounded-full border border-white bg-slate-900">
+  &lt;
+</span>
 
-  <div id="random-movies-container" class="grid grid-cols-2 sm:grid-cols-2 md:grid-cols-2 lg:grid-cols-6 gap-8 mt-4">
+<!-- Right Arrow -->
+<span class="scroll-arrow right-arrow inline-flex items-center justify-center h-12 w-12 rounded-full border border-white bg-slate-900">
+  &gt;
+</span>
+
+
+
+  <div id="random-movies-container" class="flex overflow-x-auto gap-8 mt-4 pb-4 hide-scrollbar">
     <% @random_movies.each do |movie| %>
-      <%= link_to content_path(movie.id), class: "relative group flex flex-col h-full rounded-lg overflow-hidden shadow-lg transition-transform duration-300 dark:shadow-xl" do %>
+      <%= link_to content_path(movie.id), class: "relative group flex-none rounded-lg overflow-hidden shadow-lg transition-transform duration-300 dark:shadow-xl" do %>
 
-        <div class="lg:h-[24rem] 2xl:h-[38rem]">
+        <div class="w-80  h-[26rem] lg:h-[28rem] 2xl:h-[30rem]">          
           <% if movie.poster_path.present? %>
             <% poster_url = "https://image.tmdb.org/t/p/original#{movie.poster_path}" %>
             <%= image_tag poster_url, alt: movie.title, class: "w-full h-full object-cover transition-transform duration-300 group-hover:scale-110" %>
@@ -130,13 +144,123 @@
   </div>
 </div>
 
+
+ <!-- Popular Movies Section -->
+<h2 class="text-2xl font-bold text-white mt-12">The Current Buzz</h2>
+<div class="relative">
+  <!-- Left Arrow -->
+  <span class="scroll-arrow left-arrow inline-flex items-center justify-center h-12 w-12 rounded-full border border-white bg-slate-900">
+    &lt;
+  </span>
+
+  <!-- Right Arrow -->
+  <span class="scroll-arrow right-arrow inline-flex items-center justify-center h-12 w-12 rounded-full border border-white bg-slate-900">
+    &gt;
+  </span>
+
+  <div class="flex overflow-x-auto gap-8 mt-4 pb-4 hide-scrollbar" id="popular-movies-container">
+    <% @popular_movies.each do |movie| %>
+      <%= link_to content_path(movie.id), class: "relative group flex-none rounded-lg overflow-hidden shadow-lg transition-transform duration-300 dark:shadow-xl" do %>
+        <div class="w-80 h-[26rem] lg:h-[28rem] 2xl:h-[30rem]">          
+          <% if movie.poster_path.present? %>
+            <% poster_url = "https://image.tmdb.org/t/p/original#{movie.poster_path}" %>
+            <%= image_tag poster_url, alt: "#{movie.title} poster", class: "w-full h-full object-cover transition-transform duration-300 group-hover:scale-110" %>
+          <% else %>
+            <%= image_tag 'fallback_poster.jpg', alt: 'No poster available', class: "w-full h-full object-cover" %>
+          <% end %>
+        </div>
+        <div class="absolute inset-0 flex flex-col justify-end p-4 bg-black bg-opacity-50 dark:bg-opacity-70 opacity-0 transition-opacity duration-300 group-hover:opacity-100">
+          <div class="absolute inset-0 bg-gradient-to-t from-[rgba(111,0,255,0.6)] via-[rgba(51,51,255,0.5)] to-[rgba(51,204,255,0)] opacity-0 group-hover:opacity-100 transition-opacity duration-300"></div>
+          <h3 class="relative text-lg font-semibold text-white transform translate-y-4 transition-transform duration-300 group-hover:translate-y-0 z-10"><%= movie.title.presence || "Untitled" %></h3>
+          <p class="relative text-sm text-gray-300 dark:text-gray-400 transform translate-y-4 transition-transform duration-300 group-hover:translate-y-0 z-10"><%= movie.release_year.presence || "Unknown Year" %></p>
+          <p class="relative text-sm text-gray-300 dark:text-gray-400 transform translate-y-4 transition-transform duration-300 group-hover:translate-y-0 z-10">
+            <%= movie.genres.any? ? movie.genres.map(&:name).join(', ') : "Unknown Genre" %>
+          </p>
+        </div>
+      <% end %>
+    <% end %>
+  </div>
+</div>
+
+<!-- Upcoming Movies Section -->
+<h2 class="text-2xl font-bold text-white mt-12">In Theaters Soon</h2>
+<div class="relative">
+  <!-- Left Arrow -->
+  <span class="scroll-arrow left-arrow inline-flex items-center justify-center h-12 w-12 rounded-full border border-white bg-slate-900">
+    &lt;
+  </span>
+
+  <!-- Right Arrow -->
+  <span class="scroll-arrow right-arrow inline-flex items-center justify-center h-12 w-12 rounded-full border border-white bg-slate-900">
+    &gt;
+  </span>
+
+  <div class="flex overflow-x-auto gap-8 mt-4 pb-4 hide-scrollbar" id="upcoming-movies-container">
+    <% @upcoming_movies.reject { |upcoming| @popular_movies.map(&:id).include?(upcoming.id) || @random_movies.map(&:id).include?(upcoming.id) }.each do |movie| %>
+      <%= link_to content_path(movie.id), class: "relative group flex-none rounded-lg overflow-hidden shadow-lg transition-transform duration-300 dark:shadow-xl" do %>
+        <div class="w-80 h-[26rem] lg:h-[28rem] 2xl:h-[30rem]">          
+          <% if movie.poster_path.present? %>
+            <% poster_url = "https://image.tmdb.org/t/p/original#{movie.poster_path}" %>
+            <%= image_tag poster_url, alt: "#{movie.title} poster", class: "w-full h-full object-cover transition-transform duration-300 group-hover:scale-110" %>
+          <% else %>
+            <%= image_tag 'fallback_poster.jpg', alt: 'No poster available', class: "w-full h-full object-cover" %>
+          <% end %>
+        </div>
+        <div class="absolute inset-0 flex flex-col justify-end p-4 bg-black bg-opacity-50 dark:bg-opacity-70 opacity-0 transition-opacity duration-300 group-hover:opacity-100">
+          <div class="absolute inset-0 bg-gradient-to-t from-[rgba(111,0,255,0.6)] via-[rgba(51,51,255,0.5)] to-[rgba(51,204,255,0)] opacity-0 group-hover:opacity-100 transition-opacity duration-300"></div>
+          <h3 class="relative text-lg font-semibold text-white transform translate-y-4 transition-transform duration-300 group-hover:translate-y-0 z-10"><%= movie.title.presence || "Untitled" %></h3>
+          <p class="relative text-sm text-gray-300 dark:text-gray-400 transform translate-y-4 transition-transform duration-300 group-hover:translate-y-0 z-10"><%= movie.release_year.presence || "Unknown Year" %></p>
+          <p class="relative text-sm text-gray-300 dark:text-gray-400 transform translate-y-4 transition-transform duration-300 group-hover:translate-y-0 z-10">
+            <%= movie.genres.any? ? movie.genres.map(&:name).join(', ') : "Unknown Genre" %>
+          </p>
+        </div>
+      <% end %>
+    <% end %>
+  </div>
+</div>
+
+
+
+
+</div>
+
 <style>
   .hover\:scale-105:hover {
     transform: scale(1.05);
   }
-</style>
 
-<style>
+  #random-movies-container {
+    scroll-behavior: smooth; 
+    overflow-x: auto;
+    white-space: nowrap;
+  }
+  .scroll-arrow {
+  position: absolute;
+  top: 50%;
+  transform: translateY(-50%);
+  color: white;
+  padding: 1rem;
+  border-radius: 50%;
+  opacity: 0.6;
+  cursor: pointer;
+  z-index: 30;
+  transition: all 0.1s ease;
+}
+
+.scroll-arrow:hover {
+  background-color: rgba(0, 0, 0, 0.8);
+    opacity: 1;
+
+}
+
+.left-arrow {
+  left: 1rem; /* Adjust position */
+}
+
+.right-arrow {
+  right: 1rem; /* Adjust position */
+}
+
   .badge {
     filter: grayscale(100%);  
     transition: filter 0.3s ease-in-out;  
@@ -174,7 +298,21 @@
     text-align: center;
     color: white;
   }
+  .hide-scrollbar {
+    scrollbar-width: none;
+  }
+  
+  .hide-scrollbar::-webkit-scrollbar {
+    display: none; 
+  }
 
+  .flex {
+    scroll-behavior: smooth; 
+  }
+.badge-container:hover {
+  transform: scale(1.05);
+  transition: transform 0.3s ease; 
+}
   .glowing-title {
     width: fit-content;
     background: linear-gradient(to right, #FFFBFF, #393BB2); 

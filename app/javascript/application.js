@@ -76,3 +76,69 @@ import "controllers"
         });
       });
     });
+
+    document.addEventListener("DOMContentLoaded", function() {
+        const randomContainer = document.getElementById('random-movies-container');
+        const popularContainer = document.getElementById('popular-movies-container');
+        const upcomingContainer = document.getElementById('upcoming-movies-container');
+        const scrollAmount = 1200; // Adjust this value as needed
+    
+        function smoothScrollTo(container, target) {
+            const start = container.scrollLeft;
+            const change = target - start;
+            const duration = 500; // Duration of the animation in ms
+            let startTime = null;
+    
+            function animateScroll(timestamp) {
+                if (!startTime) startTime = timestamp;
+                const elapsed = timestamp - startTime;
+                const progress = Math.min(elapsed / duration, 1);
+                const easeInOut = progress < 0.5 ? 2 * progress * progress : -1 + (4 - 2 * progress) * progress; // Easing function
+    
+                container.scrollLeft = start + change * easeInOut;
+    
+                if (elapsed < duration) {
+                    requestAnimationFrame(animateScroll);
+                }
+            }
+    
+            requestAnimationFrame(animateScroll);
+        }
+    
+        function scrollLeft(container) {
+            if (container) {
+                const target = Math.max(0, container.scrollLeft - scrollAmount);
+                smoothScrollTo(container, target);
+            } else {
+                console.error('Container not found');
+            }
+        }
+    
+        function scrollRight(container) {
+            if (container) {
+                const maxScrollLeft = container.scrollWidth - container.clientWidth;
+                const target = Math.min(maxScrollLeft, container.scrollLeft + scrollAmount);
+                smoothScrollTo(container, target);
+            } else {
+                console.error('Container not found');
+            }
+        }
+    
+        const leftArrows = document.querySelectorAll('.left-arrow');
+        const rightArrows = document.querySelectorAll('.right-arrow');
+    
+        leftArrows.forEach(arrow => {
+            arrow.addEventListener('click', () => {
+                const container = arrow.closest('.relative').querySelector('.flex');
+                scrollLeft(container);
+            });
+        });
+    
+        rightArrows.forEach(arrow => {
+            arrow.addEventListener('click', () => {
+                const container = arrow.closest('.relative').querySelector('.flex');
+                scrollRight(container);
+            });
+        });
+    });
+    

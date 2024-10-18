@@ -76,7 +76,7 @@
 
   <div class="flex gap-4 p-4 pt-6">
     <div class="relative w-24 h-24 bg-gray-600 rounded-full overflow-hidden group mx-auto">
-      <% if @content&.director_pic.present? %>
+      <% if @content&.director.present? %>
         <% director_image_url = "https://image.tmdb.org/t/p/w500#{@content.director_pic}" %>
       <% else %>
         <% director_image_url = "default-director.png" %>
@@ -90,7 +90,12 @@
 
     <% @actors.each do |actor| %>
       <div class="relative w-24 h-24 bg-gray-600 rounded-full overflow-hidden group mx-auto">
-        <% actor_image_url = "https://image.tmdb.org/t/p/w500#{actor[:picture]}" || "default-actor.png" %> <!-- Use actor's picture or default -->
+       <% if @content&.director.present? %>
+        <% actor_image_url = "https://image.tmdb.org/t/p/w500#{actor[:picture]}" %> 
+        <% else %>
+        <% actor_image_url = "headshot-white.png" %> 
+              <% end %>
+
         <%= image_tag actor_image_url, alt: actor[:name], class: "w-full h-full object-cover" %>
 
         <div class="absolute inset-0 flex items-center justify-center  bg-black bg-opacity-75 opacity-0 group-hover:opacity-100 transition-opacity duration-300">
