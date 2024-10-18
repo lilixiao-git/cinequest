@@ -74,21 +74,54 @@
 </div>
 
 
-<div class="p-4 mt-8">
-  <h2 class="text-2xl font-bold mb-2 text-white">Unlock These Badges</h2>
+<div class="p-4 mt-12 mb-12">
+  <h2 class="p-4 text-2xl font-bold mb-4 text-white">Unlock These Badges</h2>
   <div class="flex flex-wrap gap-8 justify-center">
-    <%= image_tag 'badges/1.png', class: 'w-20 h-20 rounded-full badge hover:grayscale-0' %>
-    <%= image_tag 'badges/2.png', class: 'w-20 h-20 rounded-full badge hover:grayscale-0' %>
-    <%= image_tag 'badges/3.png', class: 'w-20 h-20 rounded-full badge hover:grayscale-0' %>
-    <%= image_tag 'badges/4.png', class: 'w-20 h-20 rounded-full badge hover:grayscale-0' %>
-    <%= image_tag 'badges/5.png', class: 'w-20 h-20 rounded-full badge hover:grayscale-0' %>
-    <%= image_tag 'badges/6.png', class: 'w-20 h-20 rounded-full badge hover:grayscale-0' %>
-    <%= image_tag 'badges/7.png', class: 'w-20 h-20 rounded-full badge hover:grayscale-0' %>
-    <%= image_tag 'badges/8.png', class: 'w-20 h-20 rounded-full badge hover:grayscale-0' %>
-    <%= image_tag 'badges/9.png', class: 'w-20 h-20 rounded-full badge hover:grayscale-0' %>
-    <%= image_tag 'badges/10.png', class: 'w-20 h-20 rounded-full badge hover:grayscale-0' %>
+    <div class="relative w-24 h-24 rounded-full badge-container">
+      <%= image_tag 'badges/1.png', class: 'w-full h-full rounded-full badge' %>
+      <p class="mt-2 text-center text-sm text-white">Movie Newbie</p>
+    </div>
+    <div class="relative w-24 h-24 rounded-full badge-container">
+      <%= image_tag 'badges/2.png', class: 'w-full h-full rounded-full badge' %>
+      <p class="mt-2 text-center text-sm text-white">Weekend Watcher</p>
+    </div>
+    <div class="relative w-24 h-24 rounded-full badge-container">
+      <%= image_tag 'badges/3.png', class: 'w-full h-full rounded-full badge' %>
+      <p class="mt-2 text-center text-sm text-white">Genre Explorer</p>
+    </div>
+    <div class="relative w-24 h-24 rounded-full badge-container">
+      <%= image_tag 'badges/4.png', class: 'w-full h-full rounded-full badge' %>
+      <p class="mt-2 text-center text-sm text-white">Movie Buff</p>
+    </div>
+    <div class="relative w-24 h-24 rounded-full badge-container">
+      <%= image_tag 'badges/5.png', class: 'w-full h-full rounded-full badge' %>
+      <p class="mt-2 text-center text-sm text-white">Cinephile</p>
+    </div>
+    <div class="relative w-24 h-24 rounded-full badge-container">
+      <%= image_tag 'badges/6.png', class: 'w-full h-full rounded-full badge' %>
+      <p class="mt-2 text-center text-sm text-white">Marathoner</p>
+    </div>
+    <div class="relative w-24 h-24 rounded-full badge-container">
+      <%= image_tag 'badges/7.png', class: 'w-full h-full rounded-full badge' %>
+      <p class="mt-2 text-center text-sm text-white">Movie Critic</p>
+    </div>
+    <div class="relative w-24 h-24 rounded-full badge-container">
+      <%= image_tag 'badges/8.png', class: 'w-full h-full rounded-full badge' %>
+      <p class="mt-2 text-center text-sm text-white">Director's Cut</p>
+    </div>
+    <div class="relative w-24 h-24 rounded-full badge-container">
+      <%= image_tag 'badges/9.png', class: 'w-full h-full rounded-full badge' %>
+      <p class="mt-2 text-center text-sm text-white">Cinema Historian</p>
+    </div>
+    <div class="relative w-24 h-24 rounded-full badge-container">
+      <%= image_tag 'badges/10.png', class: 'w-full h-full rounded-full badge' %>
+      <p class="mt-2 text-center text-sm text-white">Legendary Viewer</p>
+    </div>
   </div>
 </div>
+
+
+
 
 <style>
   .badge {
