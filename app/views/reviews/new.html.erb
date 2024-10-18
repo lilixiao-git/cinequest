@@ -1,7 +1,6 @@
-
 <h2>Submit a Review for <%= action_name.capitalize %></h2>
 
-<% = form_with model: [@content, Review.new], local: true do |f| %>
+<%= form_with model: [@content, Review.new], local: true do |f| %>
   <div>
     <%= f.label :rating, "Your Rating" %>
     <%= f.number_field :rating, min: 1, max: 5 %>
@@ -11,21 +10,28 @@
     <%= f.text_area :comment %>
   </div>
   <div>
-    <%= f.submit "Submit Review"%>
+    <!-- Custom Styled Button to Submit the Form -->
+    <button type="submit" class="p-[3px] relative">
+      <div class="absolute inset-0 bg-gradient-to-r from-indigo-500 to-purple-500 rounded-lg"></div>
+      <div class="px-8 py-2 bg-black rounded-[6px] relative group transition duration-200 text-white hover:bg-transparent">
+        Submit Review
+      </div>
+    </button>
   </div>
 <% end %>
 
 <h2>Reviews</h2>
 <% @content.reviews.each do |review| %>
   <div class="review">
-  <div class="review_user"><
-    <p><strong><%= review.user.username %></strong><%= image_tag review.user.avatar.variant(resize_to_fill: [50, 50], alt:"Avatar", class: "w-12 h-12 rounded-full" if review.user.avatar.attached? ? @user.avatar : 'default_avatar.png' %>
-     </p>
-     /div>
-    <p>Rating: <%= review.rating %>5</p>
-     <%= review.comment %></p>
-     <p>Reviewed on:  <%= review.created_at.strftime("%b %d, %Y") %></p>
+    <div class="review_user">
+      <p><strong><%= review.user.username %></strong>
+      <%= image_tag review.user.avatar.variant(resize_to_fill: [50, 50]), alt: "Avatar", class: "w-12 h-12 rounded-full" if review.user.avatar.attached? ? review.user.avatar : 'default_avatar.png' %></p>
+    </div>
+    <p>Rating: <%= review.rating %>/5</p>
+    <p><%= review.comment %></p>
+    <p>Reviewed on: <%= review.created_at.strftime("%b %d, %Y") %></p>
   </div>
   <hr>
 <% end %>
+
 <%= link_to 'Back to Reviews', reviews_path %>

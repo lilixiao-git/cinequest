@@ -7,18 +7,20 @@
         <%= image_tag "default_avatar.png", alt: "Default Avatar", class: "object-cover w-full h-full" %>
       <% end %>
     </div>
-    
+
     <div class="flex flex-col">
       <p class="text-md font-bold text-white"><%= review.user.username %></p>
       <p class="text-xs pt-2 text-gray-400">Published on <%= review.created_at.strftime("%B %d, %Y") %></p>
     </div>
   </div>
-  
+
   <div class="flex items-center mb-2">
     <% 5.times do |i| %>
-      <span class="<%= i < review.rating ? 'text-yellow-400' : 'text-gray-500' %> text-xl">&#9733;</span>
+      <span class="<%= i < review.rating ? 'text-transparent bg-clip-text bg-gradient-to-r from-indigo-500 to-purple-500' : 'text-gray-500' %> text-xl">
+        &#9733;
+      </span>
     <% end %>
   </div>
-  
+
   <p class="text-sm text-gray-300 break-words overflow-auto">“<%= review.comment %>”</p>
 </div>
