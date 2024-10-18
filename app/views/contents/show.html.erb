@@ -12,11 +12,11 @@
     <% else %>
       <%= image_tag "default-movie.png", alt: "Default Poster", class: "w-full h-full object-cover opacity-30" %>
     <% end %>
-    
-    <div class="absolute inset-0 bg-black opacity-70"></div>
+
+    <div class="absolute inset-0 bg-gradient-to-r from-black via-purple-950/50 to-slate-950/80"></div>
   </div>
 
-  <div class="relative lg:absolute inset-0 flex flex-col lg:flex-row items-center px-4 lg:px-16 py-2 z-0">
+  <div class="relative lg:absolute inset-0 flex flex-col lg:flex-row items-center px-4 lg:px-24 py-2 z-0">
     <div class="w-[20rem] md:w-80  md:max-h-[40rem] overflow-hidden mb-4 lg:mb-0">
       <% if @content&.poster_path.present? %>
         <% poster_size = "original" %>
@@ -28,18 +28,18 @@
     </div>
 
     <div class="flex-1 pl-4 lg:pl-8">
-      <h2 class="text-2xl lg:text-3xl font-bold text-white">
+      <h2 class="text-2xl lg:text-3xl mt-3 font-bold text-white drop-shadow-xl">
         <%= @content.title %>
       </h2>
 
-      <p class="text-sm text-gray-400 mt-1">
+      <p class="text-sm text-gray-400 mt-1 drop-shadow-xl">
         <% if @content.genres.any? %>
           <%= @content.genres.map(&:name).join(', ') %> - 
         <% end %>
         <%= @content.release_year %>
       </p>
 
-      <p class="text-gray-300 mt-4">
+      <p class="text-gray-300 mt-4 lg:pr-80 drop-shadow-xl">
         <%= @content.description %>
       </p>
 
@@ -59,7 +59,7 @@
 <div class="my-6 mb-8 p-6 bg-slate-900 rounded-md shadow-md">
   <div class="p-4 pt-6">
     <h2 class="p-4 text-2xl font-bold mb-2 text-white">Unlock These Badges</h2>
-    <div class="flex p-4 flex-wrap gap-8 justify-space-between">
+    <div class="flex p-4 flex-wrap gap-8 justify-space-between justify-center">
       <div class="w-20 h-20 bg-gray-600 rounded-full"></div>
       <div class="w-20 h-20 bg-gray-600 rounded-full"></div>
       <div class="w-20 h-20 bg-gray-600 rounded-full"></div>
