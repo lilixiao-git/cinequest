@@ -41,11 +41,10 @@ import "controllers"
       }
     });
 
-    document.addEventListener('turbo:load', function () { // Change to turbo:load
+    document.addEventListener('turbo:load', function () { 
       const stars = document.querySelectorAll('#star-rating .star');
       const ratingInput = document.getElementById('selected-rating');
       console.log('JavaScript loaded');
-      // Function to update star colors
       function updateStarColors(rating) {
         stars.forEach((star, index) => {
           if (index < rating) {
@@ -58,24 +57,22 @@ import "controllers"
         });
       }
 
-      // Add click event listeners to each star
       stars.forEach(star => {
         star.addEventListener('click', function () {
           const ratingValue = this.getAttribute('data-value');
-          ratingInput.value = ratingValue;  // Update hidden input value
-          updateStarColors(ratingValue);    // Update the star colors based on the clicked value
+          ratingInput.value = ratingValue; 
+          updateStarColors(ratingValue); 
         });
       });
 
-      // Optional: Add hover effect if needed
       stars.forEach(star => {
         star.addEventListener('mouseover', function () {
           const hoverValue = this.getAttribute('data-value');
-          updateStarColors(hoverValue); // Temporarily update stars on hover
+          updateStarColors(hoverValue);
         });
 
         star.addEventListener('mouseout', function () {
-          updateStarColors(ratingInput.value); // Restore stars based on the actual selected rating
+          updateStarColors(ratingInput.value);
         });
       });
     });

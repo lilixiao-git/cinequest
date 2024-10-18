@@ -11,7 +11,6 @@ class Content < ApplicationRecord
 
   has_one_attached :poster_image
 
-  # Methods for poster URL and attachment
   def poster_url
     return unless poster_path
     "https://image.tmdb.org/t/p/w500#{poster_path}"
@@ -26,7 +25,6 @@ class Content < ApplicationRecord
     Rails.logger.error("Failed to attach poster image for #{title}: #{e.message}")
   end
 
-  # New method to display the actors
   def display_actors
     actors.present? ? actors.split(", ").join(", ") : "Unknown Actors"
   end
