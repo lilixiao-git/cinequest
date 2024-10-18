@@ -1,7 +1,7 @@
 Rails.application.routes.draw do
   devise_for :users
   get "home/index"
-  get '/favicon.ico', to: redirect('/images/favicon.ico')
+  get "/favicon.ico", to: redirect("/images/favicon.ico")
 
   # Reveal health status on /up
   get "up" => "rails/health#show", as: :rails_health_check
@@ -23,10 +23,9 @@ Rails.application.routes.draw do
   end
 
 
-
   resources :contents do
-    resources :reviews, only: [:create, :new] 
-    resources :watchlist_items, only: [:create]
+    resources :reviews, only: [ :create, :new, :show, :destroy ]
+    resources :watchlist_items, only: [ :create ]
   end
 
 

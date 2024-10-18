@@ -58,4 +58,5 @@ class ReviewsController < ApplicationController
   def set_content
     @content = Content.find(params[:content_id])
   end
+  
 end
