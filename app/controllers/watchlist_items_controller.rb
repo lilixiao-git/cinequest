@@ -89,10 +89,7 @@ class WatchlistItemsController < ApplicationController
 
     @watchlist_item.destroy
 
-    if content.watchlist_items.empty?
-      content.destroy
-      Rails.logger.info("Content '#{content.title}' deleted as it was no longer referenced in any watchlists.")
-    end
+    Rails.logger.info("Watchlist item for content '#{content.title}' removed from user's watchlist.")
 
     redirect_to watchlist_items_url, notice: 'Watchlist item was successfully removed.'
   end
