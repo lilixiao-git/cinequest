@@ -10,7 +10,7 @@
 #
 # It's strongly recommended that you check this file into your version control system.
 
-ActiveRecord::Schema[7.2].define(version: 2024_10_17_124154) do
+ActiveRecord::Schema[7.2].define(version: 2024_10_18_132549) do
   # These are extensions that must be enabled in order to support this database
   enable_extension "plpgsql"
 
@@ -97,10 +97,14 @@ ActiveRecord::Schema[7.2].define(version: 2024_10_17_124154) do
     t.string "poster_path"
     t.datetime "created_at", null: false
     t.datetime "updated_at", null: false
+    t.string "name"
     t.string "director"
     t.text "actors"
     t.decimal "tmdb_rating"
     t.string "backdrop_path"
+    t.integer "director_id"
+    t.string "director_name"
+    t.string "director_pic"
     t.index ["tmdb_id"], name: "index_contents_on_tmdb_id", unique: true
   end
 
@@ -147,6 +151,7 @@ ActiveRecord::Schema[7.2].define(version: 2024_10_17_124154) do
     t.text "comment"
     t.datetime "created_at", null: false
     t.datetime "updated_at", null: false
+    t.integer "tmdb_movie_id"
     t.index ["content_id"], name: "index_reviews_on_content_id"
     t.index ["user_id"], name: "index_reviews_on_user_id"
   end
@@ -204,6 +209,7 @@ ActiveRecord::Schema[7.2].define(version: 2024_10_17_124154) do
     t.integer "rating"
     t.datetime "created_at", null: false
     t.datetime "updated_at", null: false
+    t.string "name"
     t.index ["content_id"], name: "index_watchlist_items_on_content_id"
     t.index ["user_id"], name: "index_watchlist_items_on_user_id"
   end

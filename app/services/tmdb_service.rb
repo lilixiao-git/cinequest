@@ -65,14 +65,51 @@ class TmdbService
 
   def fetch_top_actors(movie_id, limit = 5)
     cast = Tmdb::Movie.cast(movie_id)
-    top_actors = cast.first(limit).map { |actor| actor["name"] }
-    top_actors.presence || [ "Unknown Actors" ]
+    top_actors = cast.first(limit).map do |actor|
+      actor_pic = fetch_actor_pic(actor["id"])
+      {
+        id: actor["id"],
+        name: actor["name"],
+        picture: actor_pic
+      }
+    end
+
+    top_actors.presence || [ { id: nil, name: "Unknown Actor", picture: nil } ]
   end
 
-    def fetch_director(movie_id)
+  def fetch_actor_pic(actor_id)
+    images = Tmdb::Person.images(actor_id)
+
+    if images && images['profiles'].present?
+      profile_image = images['profiles'].first
+      profile_image ? profile_image['file_path'] : nil
+    else
+      nil
+    end
+  end
+
+
+  def fetch_director(movie_id)
     directors = Tmdb::Movie.director(movie_id)
     director = directors.find { |person| person.job == "Director" }
-    director&.name || "Unknown Director"
+
+    if director
+      director_pic = fetch_director_pic(director.id)
+      { id: director.id, name: director.name, picture: director_pic }
+    else
+      { id: nil, name: "Unknown Director", picture: nil }
+    end
+  end
+
+  def fetch_director_pic(director_id)
+    images = Tmdb::Person.images(director_id)
+
+    if images && images['profiles'].present?
+      profile_image = images['profiles'].first
+      profile_image ? profile_image['file_path'] : nil
+    else
+      nil
+    end
   end
 
   def fetch_movie_details(movie_id)

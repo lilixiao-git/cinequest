@@ -5,9 +5,11 @@ class ContentsController < ApplicationController
   end
   def show
     @content = Content.find_by(id: params[:id])
+    tmdb_service = TmdbService.new
+
+    @actors = tmdb_service.fetch_top_actors(@content.tmdb_id)
 
     if @content.nil?
-      tmdb_service = TmdbService.new
       tmdb_movie = tmdb_service.fetch_movie_by_id(params[:id])
 
       if tmdb_movie
@@ -45,7 +47,6 @@ class ContentsController < ApplicationController
       end
     end
 
-
     @reviews = @content.reviews.includes(:user).order(created_at: :desc)
 
     if @content.tmdb_id
@@ -57,6 +58,7 @@ class ContentsController < ApplicationController
       @related_movies = []
     end
   end
+
 
 
 
@@ -99,13 +101,18 @@ class ContentsController < ApplicationController
           director = tmdb_service.fetch_director(tmdb_movie.id)
           actors = tmdb_service.fetch_top_actors(tmdb_movie.id)
 
+          # Convert actors array of hashes to a comma-separated string of actor names
+          actor_names = actors.map { |actor| actor[:name] }.join(", ")
+
           @content = Content.new(
             tmdb_id: tmdb_movie.id,
             title: tmdb_movie.title,
             release_year: tmdb_movie.release_date[0..3],
             description: tmdb_movie.overview,
-            director: director,
-            actors: actors.join(', '),
+            director_id: director[:id],
+            director_name: director[:name],
+            director_pic: director[:picture],
+            actors: actor_names,  # Store as comma-separated names
             poster_path: tmdb_movie.poster_path,
             tmdb_rating: tmdb_movie.vote_average,
             content_type: "movie"
@@ -133,6 +140,8 @@ class ContentsController < ApplicationController
 
     render json: { show_url: content_path(@content) }, status: :created
   end
+
+
 
   private
 

@@ -44,7 +44,6 @@
       </p>
 
     <div class="flex mb-2 mt-4">
-      <!-- Watch & Review Button -->
       <button id="open-review-modal" class="relative inline-flex h-12 overflow-hidden rounded-full p-[1px] mr-2 focus:outline-none focus:ring-2 focus:ring-slate-400 focus:ring-offset-2 focus:ring-offset-slate-50">
         <span class="absolute inset-[-1000%] animate-[spin_2s_linear_infinite] bg-[conic-gradient(from_90deg_at_50%_50%,#E2CBFF_0%,#393BB2_50%,#E2CBFF_100%)]"></span>
         <span class="inline-flex h-full w-full cursor-pointer items-center justify-center rounded-full bg-slate-950 px-6 py-3 text-sm font-medium text-white backdrop-blur-3xl">
@@ -52,7 +51,6 @@
         </span>
       </button>
 
-      <!-- Watch Party Button -->
       <%= link_to content_path(@content.id), class: "relative inline-flex h-12 overflow-hidden rounded-full p-[1px] mr-2 focus:outline-none focus:ring-2 focus:ring-slate-400 focus:ring-offset-2 focus:ring-offset-slate-50" do %>
         <span class="absolute inset-[-1000%] animate-[spin_2s_linear_infinite] bg-[conic-gradient(from_90deg_at_50%_50%,#E2CBFF_0%,#393BB2_50%,#E2CBFF_100%)]"></span>
         <span class="inline-flex h-full w-full cursor-pointer items-center justify-center rounded-full bg-slate-950 px-4 py-2 text-sm font-medium text-white backdrop-blur-3xl">
@@ -60,11 +58,10 @@
         </span>
       <% end %>
 
-      <!-- Add to Favorites Button -->
       <%= button_to watchlist_items_path(watchlist_item: { content_id: @content.id }), method: :post, class: "relative inline-flex h-12 overflow-hidden rounded-full p-[1px] focus:outline-none focus:ring-2 focus:ring-slate-400 focus:ring-offset-2 focus:ring-offset-slate-50" do %>
         <span class="absolute inset-[-1000%] animate-[spin_2s_linear_infinite] bg-[conic-gradient(from_90deg_at_50%_50%,#E2CBFF_0%,#393BB2_50%,#E2CBFF_100%)]"></span>
         <span class="inline-flex h-full w-full cursor-pointer items-center justify-center rounded-full bg-slate-950 px-6 py-4 text-sm font-medium text-white backdrop-blur-3xl">
-          <i class="fa-regular fa-bookmark"></i> <!-- Bookmark Icon -->
+          <i class="fa-regular fa-bookmark"></i>
         </span>
       <% end %>
     </div>
@@ -74,6 +71,36 @@
 </div>
 
 <div class="my-6 mb-8 p-6 bg-slate-900 rounded-md shadow-md">
+  <h2 class="text-white text-xl font-semibold mb-4">Cast</h2>
+
+  <div class="flex gap-4 p-4 pt-6">
+    <div class="relative w-20 h-20 bg-gray-600 rounded-full overflow-hidden group">
+      <% if @content&.director_pic.present? %>
+        <% director_image_url = "https://image.tmdb.org/t/p/w500#{@content.director_pic}" %>
+      <% else %>
+        <% director_image_url = "default-director.png" %>
+      <% end %>
+      <%= image_tag director_image_url, alt: "Director", class: "w-full h-full object-cover" %>
+
+      <div class="absolute inset-0 flex items-center justify-center bg-black bg-opacity-75 opacity-0 group-hover:opacity-100 transition-opacity duration-300">
+        <span class="text-white text-sm"><%= @content.director_name %></span>
+      </div>
+    </div>
+
+    <% @actors.each do |actor| %>
+      <div class="relative w-20 h-20 bg-gray-600 rounded-full overflow-hidden group">
+        <% actor_image_url = "https://image.tmdb.org/t/p/w500#{actor[:picture]}" || "default-actor.png" %> <!-- Use actor's picture or default -->
+        <%= image_tag actor_image_url, alt: actor[:name], class: "w-full h-full object-cover" %>
+
+        <div class="absolute inset-0 flex items-center justify-center bg-black bg-opacity-75 opacity-0 group-hover:opacity-100 transition-opacity duration-300">
+          <span class="text-white text-sm"><%= actor[:name] %></span>
+        </div>
+      </div>
+    <% end %>
+
+  </div>
+</div>
+
 
 <div class="p-4 mt-12 mb-12">
   <h2 class="p-4 text-2xl font-bold mb-4 text-white">Unlock These Badges</h2>
@@ -126,12 +153,12 @@
 
 <style>
   .badge {
-    filter: grayscale(100%);  /* Initially gray */
-    transition: filter 0.3s ease-in-out;  /* Smooth transition */
+    filter: grayscale(100%);
+    transition: filter 0.3s ease-in-out;
   }
 
   .badge:hover {
-    filter: grayscale(0%);  /* Remove gray on hover */
+    filter: grayscale(0%);
   }
 </style>
 
@@ -170,10 +197,8 @@
           </div>
 
           <div class="flex justify-between">
-            <!-- Cancel Button -->
             <button id="close-review-modal" type="button" class="bg-gray-500 text-white px-4 py-2 rounded-lg shadow hover:bg-gray-600 transition duration-300">Cancel</button>
 
-            <!-- Custom Submit Button with Gradient Border -->
             <button type="submit" class="p-[3px] relative">
               <div class="absolute inset-0 bg-gradient-to-r from-indigo-500 to-purple-500 rounded-lg"></div>
               <div class="px-8 py-2 bg-black rounded-[6px] relative group transition duration-200 text-white hover:bg-transparent">
@@ -241,9 +266,8 @@
 </div>
 
 
-<!-- Star Rating Script -->
 <script>
-  document.addEventListener('DOMContentLoaded', () => {
+  document.addEventListener('turbo:load', () => {
     const stars = document.querySelectorAll('#star-rating .star');
     const ratingField = document.getElementById('selected-rating');
 
