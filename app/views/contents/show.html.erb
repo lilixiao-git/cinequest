@@ -74,30 +74,42 @@
 </div>
 
 
+<div class="p-4 mt-8">
+  <h2 class="text-2xl font-bold mb-2 text-white">Unlock These Badges</h2>
+  <div class="flex flex-wrap gap-8 justify-center">
+    <%= image_tag 'badges/1.png', class: 'w-20 h-20 rounded-full badge hover:grayscale-0' %>
+    <%= image_tag 'badges/2.png', class: 'w-20 h-20 rounded-full badge hover:grayscale-0' %>
+    <%= image_tag 'badges/3.png', class: 'w-20 h-20 rounded-full badge hover:grayscale-0' %>
+    <%= image_tag 'badges/4.png', class: 'w-20 h-20 rounded-full badge hover:grayscale-0' %>
+    <%= image_tag 'badges/5.png', class: 'w-20 h-20 rounded-full badge hover:grayscale-0' %>
+    <%= image_tag 'badges/6.png', class: 'w-20 h-20 rounded-full badge hover:grayscale-0' %>
+    <%= image_tag 'badges/7.png', class: 'w-20 h-20 rounded-full badge hover:grayscale-0' %>
+    <%= image_tag 'badges/8.png', class: 'w-20 h-20 rounded-full badge hover:grayscale-0' %>
+    <%= image_tag 'badges/9.png', class: 'w-20 h-20 rounded-full badge hover:grayscale-0' %>
+    <%= image_tag 'badges/10.png', class: 'w-20 h-20 rounded-full badge hover:grayscale-0' %>
+  </div>
+</div>
 
-<div class="my-6 mb-8 p-6 bg-slate-900 rounded-md shadow-md">
-  <div class="p-4 pt-6">
-    <h2 class="p-4 text-2xl font-bold mb-2 text-white">Unlock These Badges</h2>
-    <div class="flex p-4 flex-wrap gap-8 justify-space-between justify-center">
-      <div class="w-20 h-20 bg-gray-600 rounded-full"></div>
-      <div class="w-20 h-20 bg-gray-600 rounded-full"></div>
-      <div class="w-20 h-20 bg-gray-600 rounded-full"></div>
-      <div class="w-20 h-20 bg-gray-600 rounded-full"></div>
-      <div class="w-20 h-20 bg-gray-600 rounded-full"></div>
-      <div class="w-20 h-20 bg-gray-600 rounded-full"></div>
-      <div class="w-20 h-20 bg-gray-600 rounded-full"></div>
-      <div class="w-20 h-20 bg-gray-600 rounded-full"></div>
-      <div class="w-20 h-20 bg-gray-600 rounded-full"></div>
-          <div class="w-20 h-20 bg-gray-600 rounded-full"></div>
-      <div class="w-20 h-20 bg-gray-600 rounded-full"></div>
-      <div class="w-20 h-20 bg-gray-600 rounded-full"></div>
-      <div class="w-20 h-20 bg-gray-600 rounded-full"></div>
-      <div class="w-20 h-20 bg-gray-600 rounded-full"></div>
-      <div class="w-20 h-20 bg-gray-600 rounded-full"></div>
-      <div class="w-20 h-20 bg-gray-600 rounded-full"></div>
-      <div class="w-20 h-20 bg-gray-600 rounded-full"></div>
-      <div class="w-20 h-20 bg-gray-600 rounded-full"></div>
-    </div>
+<style>
+  .badge {
+    filter: grayscale(100%);  /* Initially gray */
+    transition: filter 0.3s ease-in-out;  /* Smooth transition */
+  }
+
+  .badge:hover {
+    filter: grayscale(0%);  /* Remove gray on hover */
+  }
+</style>
+
+
+
+    <style>
+      .bg-badge {
+        background-image: url('/path/to/badges.png');
+        background-size: cover;
+        background-repeat: no-repeat;
+      }
+    </style>
 
 
 
