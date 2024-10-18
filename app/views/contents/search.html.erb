@@ -6,29 +6,31 @@
   <% if @contents.any? %>
     <% @contents.each do |content| %>
       <% if content[:id].present? %>
-        <button type="button" class="relative rounded-lg overflow-hidden shadow-lg bg-white transition-transform duration-300 hover:scale-105" onclick="submitContent('<%= content[:id] %>')">
-          <div class="aspect-w-16 aspect-h-9">
-            <% if content[:poster_path].present? %>
-              <% poster_size = "original" %>
-              <% poster_url = "#{Tmdb::Configuration.get.images.secure_base_url}#{poster_size}#{content[:poster_path]}" %>
-              <%= image_tag poster_url, alt: content[:title], class: "w-full h-full object-cover transition-transform duration-300" %>
-            <% else %>
-              <%= image_tag "default-movie.png", alt: "Default Poster", class: "w-full h-full object-cover" %>
-            <% end %>
-          </div>
+        <button type="button" class="col-span-1 bg-gradient-to-b from-slate-800 to-slate-900 p-6 border border-gray-700 rounded-lg shadow-lg text-gray-200 transition-transform duration-300 hover:scale-105" onclick="submitContent('<%= content[:id] %>')">
+          <div class="relative rounded-lg overflow-hidden">
+            <div class="aspect-w-16 aspect-h-9">
+              <% if content[:poster_path].present? %>
+                <% poster_size = "original" %>
+                <% poster_url = "#{Tmdb::Configuration.get.images.secure_base_url}#{poster_size}#{content[:poster_path]}" %>
+                <%= image_tag poster_url, alt: content[:title], class: "w-full h-full object-cover" %>
+              <% else %>
+                <%= image_tag "default-movie.png", alt: "Default Poster", class: "w-full h-full object-cover" %>
+              <% end %>
+            </div>
 
-          <div class="absolute inset-0 bg-black bg-opacity-70 flex items-center justify-center text-white opacity-0 transition-opacity duration-300 hover:opacity-100 z-10">
-            <h3 class="text-lg font-semibold text-center">View Details</h3>
-          </div>
+            <div class="absolute inset-0 bg-black bg-opacity-70 flex items-center justify-center text-white opacity-0 transition-opacity duration-300 hover:opacity-100 z-10">
+              <h3 class="text-lg font-semibold text-center">View Details</h3>
+            </div>
 
-          <div class="p-4 relative z-20">
-            <h2 class="text-lg font-semibold text-gray-900 truncate" title="<%= content[:title] %>">
-              <%= content[:title] %>
-            </h2>
-            <p class="text-gray-600 text-sm"><%= content[:release_year] %></p>
-            <% if content[:genres].any? %>
-              <p class="text-gray-500 text-xs mt-1"><%= content[:genres].join(', ') %></p>
-            <% end %>
+            <div class="p-4 relative z-20">
+              <h2 class="text-lg font-semibold text-white truncate" title="<%= content[:title] %>">
+                <%= content[:title] %>
+              </h2>
+              <p class="text-gray-400 text-sm"><%= content[:release_year] %></p>
+              <% if content[:genres].any? %>
+                <p class="text-gray-300 text-xs mt-1"><%= content[:genres].join(', ') %></p>
+              <% end %>
+            </div>
           </div>
         </button>
       <% else %>
@@ -45,6 +47,7 @@
 <div class="mb-6 mt-6 text-center">
   <%= link_to 'Back Home', root_path, class: "inline-block bg-blue-500 text-white px-4 py-2 rounded-lg hover:bg-blue-600 transition-transform transform hover:scale-105" %>
 </div>
+
 
 <script>
 function submitContent(contentId) {
