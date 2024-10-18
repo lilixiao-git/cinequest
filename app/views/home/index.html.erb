@@ -229,6 +229,17 @@
     transform: scale(1.05);
   }
 
+.scroll-arrow {
+    display: none;
+}
+
+
+@media (min-width: 640px) {
+    .scroll-arrow {
+        display: inline-flex; 
+    }
+}
+
   #random-movies-container {
     scroll-behavior: smooth; 
     overflow-x: auto;
