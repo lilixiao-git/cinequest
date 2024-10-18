@@ -34,7 +34,7 @@
 
       <p class="text-sm text-gray-400 mt-1 drop-shadow-xl">
         <% if @content.genres.any? %>
-          <%= @content.genres.map(&:name).join(', ') %> - 
+          <%= @content.genres.map(&:name).join(', ') %> -
         <% end %>
         <%= @content.release_year %>
       </p>
@@ -43,13 +43,32 @@
         <%= @content.description %>
       </p>
 
-      <div class="flex mb-2 mt-4">
-        <button id="open-review-modal" class="bg-[#e94560] text-white px-4 py-2 mr-4 rounded shadow hover:bg-blue-600 transition duration-300">
-          Watched!
-        </button>
-        <%= link_to 'Details', content_path(@content.id), class: "inline-block mr-4 bg-blue-600 text-white px-4 py-2 rounded hover:bg-blue-700 transition-transform transform hover:scale-105" %>
-        <%= button_to 'Add to Favorites', watchlist_items_path(watchlist_item: { content_id: @content.id }), method: :post, class: "inline-block bg-green-600 text-white px-4 py-2 rounded hover:bg-green-700 transition-transform transform hover:scale-105" %>
-      </div>
+    <div class="flex mb-2 mt-4">
+      <!-- Watch & Review Button -->
+      <button id="open-review-modal" class="relative inline-flex h-12 overflow-hidden rounded-full p-[1px] mr-2 focus:outline-none focus:ring-2 focus:ring-slate-400 focus:ring-offset-2 focus:ring-offset-slate-50">
+        <span class="absolute inset-[-1000%] animate-[spin_2s_linear_infinite] bg-[conic-gradient(from_90deg_at_50%_50%,#E2CBFF_0%,#393BB2_50%,#E2CBFF_100%)]"></span>
+        <span class="inline-flex h-full w-full cursor-pointer items-center justify-center rounded-full bg-slate-950 px-6 py-3 text-sm font-medium text-white backdrop-blur-3xl">
+          Watch & Review
+        </span>
+      </button>
+
+      <!-- Watch Party Button -->
+      <%= link_to content_path(@content.id), class: "relative inline-flex h-12 overflow-hidden rounded-full p-[1px] mr-2 focus:outline-none focus:ring-2 focus:ring-slate-400 focus:ring-offset-2 focus:ring-offset-slate-50" do %>
+        <span class="absolute inset-[-1000%] animate-[spin_2s_linear_infinite] bg-[conic-gradient(from_90deg_at_50%_50%,#E2CBFF_0%,#393BB2_50%,#E2CBFF_100%)]"></span>
+        <span class="inline-flex h-full w-full cursor-pointer items-center justify-center rounded-full bg-slate-950 px-6 py-2 text-sm font-medium text-white backdrop-blur-3xl">
+          Watch Party
+        </span>
+      <% end %>
+
+      <!-- Add to Favorites Button -->
+      <%= button_to watchlist_items_path(watchlist_item: { content_id: @content.id }), method: :post, class: "relative inline-flex h-12 overflow-hidden rounded-full p-[1px] focus:outline-none focus:ring-2 focus:ring-slate-400 focus:ring-offset-2 focus:ring-offset-slate-50" do %>
+        <span class="absolute inset-[-1000%] animate-[spin_2s_linear_infinite] bg-[conic-gradient(from_90deg_at_50%_50%,#E2CBFF_0%,#393BB2_50%,#E2CBFF_100%)]"></span>
+        <span class="inline-flex h-full w-full cursor-pointer items-center justify-center rounded-full bg-slate-950 px-4 py-2 text-sm font-medium text-white backdrop-blur-3xl">
+          <i class="fa-regular fa-bookmark"></i> <!-- Bookmark Icon -->
+        </span>
+      <% end %>
+    </div>
+
     </div>
   </div>
 </div>
@@ -80,35 +99,47 @@
       <div class="w-20 h-20 bg-gray-600 rounded-full"></div>
     </div>
 
-  <div id="review-modal" class="fixed inset-0 flex items-center justify-center bg-gray-900 bg-opacity-75 z-30 hidden">
-    <div class="bg-gray-800 rounded-lg p-6 w-full max-w-md mx-4 shadow-lg">
-      <h2 class="text-2xl font-bold mb-4 text-white">Add Your Review</h2>
 
-      <%= form_with model: [@content, Review.new], local: false do |f| %>
-        <div class="mb-4">
-          <%= f.label :rating, "Rating", class: "block text-lg font-semibold text-white mb-2" %>
-          <div id="star-rating" class="flex space-x-1 mb-4">
-            <span data-value="1" class="star text-gray-400 text-3xl cursor-pointer">&#9733;</span>
-            <span data-value="2" class="star text-gray-400 text-3xl cursor-pointer">&#9733;</span>
-            <span data-value="3" class="star text-gray-400 text-3xl cursor-pointer">&#9733;</span>
-            <span data-value="4" class="star text-gray-400 text-3xl cursor-pointer">&#9733;</span>
-            <span data-value="5" class="star text-gray-400 text-3xl cursor-pointer">&#9733;</span>
+
+    <div id="review-modal" class="fixed inset-0 flex items-center justify-center bg-gray-900 bg-opacity-75 z-30 hidden">
+      <div class="bg-gray-800 rounded-lg p-6 w-full max-w-md mx-4 shadow-lg">
+        <h2 class="text-2xl font-bold mb-4 text-white">Add Your Review</h2>
+
+        <%= form_with model: [@content, Review.new], local: false do |f| %>
+          <div class="mb-4">
+            <%= f.label :rating, "Rating", class: "block text-lg font-semibold text-white mb-2" %>
+            <div id="star-rating" class="flex space-x-1 mb-4">
+              <span data-value="1" class="star text-gray-400 text-3xl cursor-pointer">&#9733;</span>
+              <span data-value="2" class="star text-gray-400 text-3xl cursor-pointer">&#9733;</span>
+              <span data-value="3" class="star text-gray-400 text-3xl cursor-pointer">&#9733;</span>
+              <span data-value="4" class="star text-gray-400 text-3xl cursor-pointer">&#9733;</span>
+              <span data-value="5" class="star text-gray-400 text-3xl cursor-pointer">&#9733;</span>
+            </div>
+            <%= f.hidden_field :rating, id: "selected-rating", value: 0 %>
           </div>
-          <%= f.hidden_field :rating, id: "selected-rating", value: 0 %>
-        </div>
 
-        <div class="mb-4">
-          <%= f.label :comment, "Your Review", class: "block text-lg font-semibold text-white" %>
-          <%= f.text_area :comment, rows: 4, class: "w-full p-2 border border-gray-600 rounded-lg focus:outline-none focus:ring-2 focus:ring-[#e94560] bg-gray-700 text-white" %>
-        </div>
+          <div class="mb-4">
+            <%= f.label :comment, "Your Review", class: "block text-lg font-semibold text-white" %>
+            <%= f.text_area :comment, rows: 4, class: "w-full p-2 border border-gray-600 rounded-lg focus:outline-none focus:ring-2 focus:ring-[#e94560] bg-gray-700 text-white" %>
+          </div>
 
-        <div class="flex justify-between">
-          <button id="close-review-modal" type="button" class="bg-gray-500 text-white px-4 py-2 rounded-lg shadow hover:bg-gray-600 transition duration-300">Cancel</button>
-          <%= f.submit "Submit Review", class: "bg-[#e94560] text-white px-4 py-2 rounded-lg shadow hover:bg-blue-600 transition duration-300" %>
-        </div>
-      <% end %>
+          <div class="flex justify-between">
+            <!-- Cancel Button -->
+            <button id="close-review-modal" type="button" class="bg-gray-500 text-white px-4 py-2 rounded-lg shadow hover:bg-gray-600 transition duration-300">Cancel</button>
+
+            <!-- Custom Submit Button with Gradient Border -->
+            <button type="submit" class="p-[3px] relative">
+              <div class="absolute inset-0 bg-gradient-to-r from-indigo-500 to-purple-500 rounded-lg"></div>
+              <div class="px-8 py-2 bg-black rounded-[6px] relative group transition duration-200 text-white hover:bg-transparent">
+                Submit Review
+              </div>
+            </button>
+          </div>
+        <% end %>
+      </div>
     </div>
-  </div>
+
+
 
   <div class="mt-8 p-4">
     <h2 class="text-2xl font-bold mb-6 text-white">Reviews</h2>
@@ -162,38 +193,50 @@
   </div>
 </div>
 </div>
+
+
+<!-- Star Rating Script -->
 <script>
-  document.addEventListener("DOMContentLoaded", function() {
-    const openModalButton = document.getElementById('open-review-modal');
-    const closeModalButton = document.getElementById('close-review-modal');
-    const reviewModal = document.getElementById('review-modal');
-
-    openModalButton.addEventListener('click', () => {
-      reviewModal.classList.remove('hidden');
-    });
-
-    closeModalButton.addEventListener('click', () => {
-      reviewModal.classList.add('hidden');
-    });
-
-    const stars = document.querySelectorAll('.star');
-    const selectedRating = document.getElementById('selected-rating');
+  document.addEventListener('DOMContentLoaded', () => {
+    const stars = document.querySelectorAll('#star-rating .star');
+    const ratingField = document.getElementById('selected-rating');
 
     stars.forEach(star => {
-      star.addEventListener('click', () => {
-        const rating = star.getAttribute('data-value');
-        selectedRating.value = rating;
+      star.addEventListener('mouseover', highlightStars);
+      star.addEventListener('click', selectStar);
+      star.addEventListener('mouseout', resetStars);
+    });
 
-        stars.forEach(s => {
-          s.classList.remove('text-yellow-400');
-          s.classList.add('text-gray-400');
-        });
-
-        for (let i = 0; i < rating; i++) {
-          stars[i].classList.remove('text-gray-400');
-          stars[i].classList.add('text-yellow-400');
+    function highlightStars(e) {
+      const rating = e.target.getAttribute('data-value');
+      resetStars();
+      stars.forEach((star, index) => {
+        if (index < rating) {
+          star.classList.remove('text-gray-400');
+          star.classList.add('text-transparent', 'bg-clip-text', 'bg-gradient-to-r', 'from-indigo-500', 'to-purple-500');
         }
       });
-    });
+    }
+
+    function selectStar(e) {
+      const rating = e.target.getAttribute('data-value');
+      ratingField.value = rating;
+      stars.forEach((star, index) => {
+        star.classList.remove('text-gray-400');
+        star.classList.add(index < rating ? 'text-transparent' : 'text-gray-400');
+        star.classList.add('bg-clip-text', 'bg-gradient-to-r', 'from-indigo-500', 'to-purple-500');
+      });
+    }
+
+    function resetStars() {
+      const selectedRating = ratingField.value;
+      stars.forEach((star, index) => {
+        star.classList.remove('text-transparent', 'bg-clip-text', 'bg-gradient-to-r', 'from-indigo-500', 'to-purple-500');
+        star.classList.add(index < selectedRating ? 'text-transparent' : 'text-gray-400');
+        if (index < selectedRating) {
+          star.classList.add('bg-clip-text', 'bg-gradient-to-r', 'from-indigo-500', 'to-purple-500');
+        }
+      });
+    }
   });
 </script>
