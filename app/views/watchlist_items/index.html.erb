@@ -32,8 +32,8 @@
 
     <div class="col-span-3 grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-6">
       <% @watchlist_items.each do |item| %>
-        <div class="relative p-[2px] rounded-lg hover:bg-[conic-gradient(from_90deg_at_50%_50%,#E2CBFF_0%,#393BB2_50%,#E2CBFF_100%)] transition duration-300">
-          <div class="bg-gray-800 p-4 border border-transparent rounded-lg shadow-lg hover:shadow-xl">
+        <div class="relative p-[2px] h-full rounded-lg hover:bg-[conic-gradient(from_90deg_at_50%_50%,#E2CBFF_0%,#393BB2_50%,#E2CBFF_100%)] transition duration-300">
+          <div class="bg-gray-800 h-full p-4 border border-transparent rounded-lg shadow-lg hover:shadow-xl">
             <% if item.content.poster_path.present? %>
               <% poster_size = "w500" %>
               <% poster_url = "#{Tmdb::Configuration.get.images.secure_base_url}#{poster_size}#{item.content.poster_path}" %>
