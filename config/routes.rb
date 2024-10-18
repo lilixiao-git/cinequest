@@ -24,8 +24,9 @@ Rails.application.routes.draw do
 
 
 
-  resources :contents, only: [ :index, :show ] do
-    resources :reviews, only: [ :create ]
+  resources :contents do
+    resources :reviews, only: [:create, :new] 
+    resources :watchlist_items, only: [:create]
   end
 
 

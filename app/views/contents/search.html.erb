@@ -6,7 +6,7 @@
   <% if @contents.any? %>
     <% @contents.each do |content| %>
       <% if content[:id].present? %>
-        <%= link_to content_path(content[:id]), class: "relative rounded-lg overflow-hidden shadow-lg bg-white transition-transform duration-300 hover:scale-105" do %>
+        <button type="button" class="relative rounded-lg overflow-hidden shadow-lg bg-white transition-transform duration-300 hover:scale-105" onclick="submitContent('<%= content[:id] %>')">
           <div class="aspect-w-16 aspect-h-9">
             <% if content[:poster_path].present? %>
               <% poster_size = "original" %>
@@ -30,7 +30,7 @@
               <p class="text-gray-500 text-xs mt-1"><%= content[:genres].join(', ') %></p>
             <% end %>
           </div>
-        <% end %>
+        </button>
       <% else %>
         <div class="relative rounded-lg overflow-hidden shadow-lg bg-white">
           <p class="p-4 text-center text-gray-600">No ID for this content</p>
@@ -45,6 +45,30 @@
 <div class="mb-6 mt-6 text-center">
   <%= link_to 'Back Home', root_path, class: "inline-block bg-blue-500 text-white px-4 py-2 rounded-lg hover:bg-blue-600 transition-transform transform hover:scale-105" %>
 </div>
+
+<script>
+function submitContent(contentId) {
+  fetch('<%= contents_path %>', {
+    method: 'POST',
+    headers: {
+      'Content-Type': 'application/json',
+      'X-CSRF-Token': document.querySelector('meta[name="csrf-token"]').getAttribute('content')
+    },
+    body: JSON.stringify({ content: { tmdb_id: contentId } })
+  })
+  .then(response => response.json())
+  .then(data => {
+    if (data.show_url) {
+      window.location.href = data.show_url; 
+    } else if (data.error) {
+      alert('Error: ' + data.error);
+    }
+  })
+  .catch(error => {
+    console.error('Error:', error);
+  });
+}
+</script>
 
 <style>
   @media (min-width: 1536px) {

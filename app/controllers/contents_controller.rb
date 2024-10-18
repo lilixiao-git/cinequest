@@ -6,7 +6,6 @@ class ContentsController < ApplicationController
   def show
     @content = Content.find_by(id: params[:id])
 
-    # If @content is nil, try to fetch it from TMDb
     if @content.nil?
       tmdb_service = TmdbService.new
       tmdb_movie = tmdb_service.fetch_movie_by_id(params[:id])
@@ -46,13 +45,12 @@ class ContentsController < ApplicationController
       end
     end
 
-    # At this point, we are sure @content is not nil
+
     @reviews = @content.reviews.includes(:user).order(created_at: :desc)
 
-    # Fetch backdrops for the movie
     if @content.tmdb_id
       backdrops = Tmdb::Movie.backdrops(@content.tmdb_id)
-      @backdrop_path = backdrops.sample&.file_path # Get the file path of the first backdrop
+      @backdrop_path = backdrops.sample&.file_path
       @related_movies = Tmdb::Movie.similar(@content.tmdb_id).results
     else
       @backdrop_path = nil
@@ -85,5 +83,60 @@ class ContentsController < ApplicationController
     if @contents.empty?
       flash[:alert] = "No movies found for your query."
     end
+  end
+
+  def create
+    Rails.logger.info("Params: #{params.inspect}")
+
+    @content = Content.find_by(tmdb_id: content_params[:tmdb_id])
+
+    unless @content
+      tmdb_service = TmdbService.new
+      begin
+        tmdb_movie = tmdb_service.fetch_movie_by_id(content_params[:tmdb_id])
+
+        if tmdb_movie
+          director = tmdb_service.fetch_director(tmdb_movie.id)
+          actors = tmdb_service.fetch_top_actors(tmdb_movie.id)
+
+          @content = Content.new(
+            tmdb_id: tmdb_movie.id,
+            title: tmdb_movie.title,
+            release_year: tmdb_movie.release_date[0..3],
+            description: tmdb_movie.overview,
+            director: director,
+            actors: actors.join(', '),
+            poster_path: tmdb_movie.poster_path,
+            tmdb_rating: tmdb_movie.vote_average,
+            content_type: "movie"
+          )
+
+          tmdb_movie.genres.each do |genre|
+            genre_record = Genre.find_or_create_by(name: genre.name)
+            @content.genres << genre_record
+          end
+
+          if @content.save
+            Rails.logger.info("New content saved: #{@content.inspect}")
+          else
+            Rails.logger.error("Failed to save content: #{@content.errors.full_messages}")
+            render json: { error: 'Failed to save content.' }, status: :unprocessable_entity and return
+          end
+        else
+          render json: { error: 'Movie not found.' }, status: :not_found and return
+        end
+      rescue Tmdb::Error => e
+        Rails.logger.error("TMDB API Error: #{e.message}")
+        render json: { error: "Failed to retrieve movie from TMDB." }, status: :bad_gateway and return
+      end
+    end
+
+    render json: { show_url: content_path(@content) }, status: :created
+  end
+
+  private
+
+  def content_params
+    params.require(:content).permit(:tmdb_id, :title, :release_year, :description, :director, :actors, :poster_path, :tmdb_rating, :content_type)
   end
 end

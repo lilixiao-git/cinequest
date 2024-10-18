@@ -29,6 +29,7 @@ class WatchlistItemsController < ApplicationController
           actors = tmdb_service.fetch_top_actors(tmdb_movie.id)
 
           @content = Content.new(
+            tmdb_id: tmdb_movie.id,
             title: tmdb_movie.title,
             release_year: tmdb_movie.release_date[0..3],
             description: tmdb_movie.overview,
@@ -89,7 +90,7 @@ class WatchlistItemsController < ApplicationController
     @watchlist_item.destroy
 
     if content.watchlist_items.empty?
-      content.destroy  
+      content.destroy
       Rails.logger.info("Content '#{content.title}' deleted as it was no longer referenced in any watchlists.")
     end
 
