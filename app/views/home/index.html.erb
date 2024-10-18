@@ -108,7 +108,7 @@
     <% @random_movies.each do |movie| %>
       <%= link_to content_path(movie.id), class: "relative group flex flex-col h-full rounded-lg overflow-hidden shadow-lg transition-transform duration-300 dark:shadow-xl" do %>
 
-        <div class="lg:h-[38rem]">
+        <div class="lg:h-[24rem] 2xl:h-[38rem]">
           <% if movie.poster_path.present? %>
             <% poster_url = "https://image.tmdb.org/t/p/original#{movie.poster_path}" %>
             <%= image_tag poster_url, alt: movie.title, class: "w-full h-full object-cover transition-transform duration-300 group-hover:scale-110" %>
