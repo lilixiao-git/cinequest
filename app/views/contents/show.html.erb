@@ -39,7 +39,7 @@
         <%= @content.release_year %>
       </p>
 
-      <p class="text-gray-300 mt-4 xl:pr-80 drop-shadow-xl">
+      <p class="text-gray-300 mt-4 xl:pr-54 drop-shadow-xl">
         <%= @content.description %>
       </p>
 
@@ -70,11 +70,12 @@
   </div>
 </div>
 
-<div class="my-6 mb-8 p-6 bg-slate-900 rounded-md shadow-md">
-  <h2 class="text-white text-xl font-semibold mb-4">Cast</h2>
+<div class="my-6 mb-8 p-8 bg-slate-900 rounded-md shadow-md">
+  <h2 class="text-white text-2xl font-bold mb-4 p-4">Cast</h2>
+ 
 
   <div class="flex gap-4 p-4 pt-6">
-    <div class="relative w-20 h-20 bg-gray-600 rounded-full overflow-hidden group">
+    <div class="relative w-24 h-24 bg-gray-600 rounded-full overflow-hidden group mx-auto">
       <% if @content&.director_pic.present? %>
         <% director_image_url = "https://image.tmdb.org/t/p/w500#{@content.director_pic}" %>
       <% else %>
@@ -88,22 +89,21 @@
     </div>
 
     <% @actors.each do |actor| %>
-      <div class="relative w-20 h-20 bg-gray-600 rounded-full overflow-hidden group">
+      <div class="relative w-24 h-24 bg-gray-600 rounded-full overflow-hidden group mx-auto">
         <% actor_image_url = "https://image.tmdb.org/t/p/w500#{actor[:picture]}" || "default-actor.png" %> <!-- Use actor's picture or default -->
         <%= image_tag actor_image_url, alt: actor[:name], class: "w-full h-full object-cover" %>
 
-        <div class="absolute inset-0 flex items-center justify-center bg-black bg-opacity-75 opacity-0 group-hover:opacity-100 transition-opacity duration-300">
-          <span class="text-white text-sm"><%= actor[:name] %></span>
+        <div class="absolute inset-0 flex items-center justify-center  bg-black bg-opacity-75 opacity-0 group-hover:opacity-100 transition-opacity duration-300">
+          <span class="text-white text-sm text-center"><%= actor[:name] %></span>
         </div>
       </div>
     <% end %>
 
   </div>
-</div>
 
 
 <div class="p-4 mt-12 mb-12">
-  <h2 class="p-4 text-2xl font-bold mb-4 text-white">Unlock These Badges</h2>
+  <h2 class="text-2xl font-bold mb-6 text-white">Unlock These Badges</h2>
   <div class="flex flex-wrap gap-8 justify-center">
     <div class="relative w-24 h-24 rounded-full badge-container">
       <%= image_tag 'badges/1.png', class: 'w-full h-full rounded-full badge' %>
