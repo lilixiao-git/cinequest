@@ -1,4 +1,4 @@
-<div class="w-96 min-h-48 p-4 bg-gray-100 rounded-lg shadow-lg" id="review_<%= review.id %>">
+<div class="w-96 min-h-48 p-4 bg-gray-800 rounded-lg shadow-lg border border-gray-700" id="review_<%= review.id %>">
   <div class="flex items-center mb-2">
     <!-- User avatar -->
     <div class="w-10 h-10 rounded-full overflow-hidden mr-4">
@@ -11,19 +11,17 @@
     
     <!-- Username and Date -->
     <div class="flex flex-col">
-      <p class="text-md font-bold"><%= review.user.username %></p>
-      <p class="text-xs text-gray-500">Published on <%= review.created_at.strftime("%B %d, %Y") %></p>
+      <p class="text-md font-bold text-white"><%= review.user.username %></p>
+      <p class="text-xs pt-2 text-gray-400">Published on <%= review.created_at.strftime("%B %d, %Y") %></p>
     </div>
   </div>
   
   <!-- Star rating -->
   <div class="flex items-center mb-2">
     <% 5.times do |i| %>
-      <span class="<%= i < review.rating ? 'text-yellow-400' : 'text-gray-400' %> text-xl">&#9733;</span>
+      <span class="<%= i < review.rating ? 'text-yellow-400' : 'text-gray-500' %> text-xl">&#9733;</span>
     <% end %>
   </div>
   
-  <p class="text-sm text-gray-600 break-words overflow-auto">“<%= review.comment %>”</p>
+  <p class="text-sm text-gray-300 break-words overflow-auto">“<%= review.comment %>”</p>
 </div>
-
-

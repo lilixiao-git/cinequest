@@ -5,6 +5,7 @@ module.exports = {
     './app/javascript/**/*.{js,jsx,ts,tsx}',
     './app/views/**/*.html.erb',
   ],
+  darkMode: 'selector',
 
   purge: [
     './app/views/**/*.html.erb',
