@@ -42,18 +42,20 @@
             <a href="/" class="text-white hover:text-blue-300 transition duration-300">Home</a>
             <a href="<%= new_user_session_path %>" class="text-white hover:text-blue-300 transition duration-300">CinePick</a>
             <a href="<%= new_user_session_path %>" class="text-white hover:text-blue-300 transition duration-300">CineTune™</a>
-            <a href="<%= new_user_session_path %>" class="text-white hover:text-blue-300 transition duration-300">Sign In</a> 
-              </div>
+            </div>
+              <a href="<%= new_user_session_path %>" class="text-white hover:text-blue-300 transition duration-300">Sign In</a>
             <% end %>
           </div>
-
-          <div class="md:hidden flex items-center">
+        
+        <% if user_signed_in? %>
+          <div class="md:hidden ">
             <button id="mobile-menu-btn" class="text-white focus:outline-none">
               <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg">
                 <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 6h16M4 12h16M4 18h16"></path>
               </svg>
             </button>
-          </div>
+          </div>            <% end %>
+
         </div>
       </div>
 
