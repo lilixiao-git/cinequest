@@ -18,7 +18,7 @@
 
 <body class="bg-gray-900 text-white flex flex-col min-h-screen">
   <header>
-    <nav class="fixed w-full z-30 backdrop-blur-[2px] bg-gradient-to-r from-purple-950/30 to-blue-950/80 bg-opacity-50 shadow-lg border-b border-blue-500/30">
+    <nav class="fixed w-full z-50 backdrop-blur-[2px] bg-gradient-to-r from-purple-950/30 to-blue-950/80 bg-opacity-50 shadow-lg border-b border-blue-500/30">
       <div class="max-w-8xl mx-auto px-4 sm:px-6 lg:px-8">
         <div class="flex justify-between items-center h-16">
           <div class="flex-shrink-0">
@@ -52,9 +52,9 @@
         </div>
       </div>
 
-      <div id="mobile-menu" class="md:hidden hidden px-2 pb-3 space-y-1">
+      <div id="mobile-menu" class="md:hidden hidden px-2 pb-3 space-y-1 text-right">
         <a href="/" class="block px-3 py-2 text-white hover:text-blue-300 transition duration-300">Home</a>
-        <a href="/watchlist_items" class="block px-3 py-2 text-white hover:text-blue-300 transition duration-300">My Watchlist</a>
+        <a href="/watchlist_items" class="block px-3 py-2 text-white hover:text-blue-300 transition duration-300">CinePick</a>
         <a href="/cinetune" class="block px-3 py-2 text-white hover:text-blue-300 transition duration-300">CineTune™</a>
         <% if user_signed_in? %>
           <a href="/users/edit" class="block px-3 py-2 text-white hover:text-blue-300 transition duration-300">My Account</a>
