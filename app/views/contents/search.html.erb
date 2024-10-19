@@ -98,3 +98,26 @@
 
 </style>
 
+<script>
+function submitContent(contentId) {
+  fetch('<%= contents_path %>', {
+    method: 'POST',
+    headers: {
+      'Content-Type': 'application/json',
+      'X-CSRF-Token': document.querySelector('meta[name="csrf-token"]').getAttribute('content')
+    },
+    body: JSON.stringify({ content: { tmdb_id: contentId } })
+  })
+  .then(response => response.json())
+  .then(data => {
+    if (data.show_url) {
+      window.location.href = data.show_url; 
+    } else if (data.error) {
+      alert('Error: ' + data.error);
+    }
+  })
+  .catch(error => {
+    console.error('Error:', error);
+  });
+}
+</script>
