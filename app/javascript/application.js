@@ -142,3 +142,19 @@ import "controllers"
         });
     });
     
+    document.addEventListener("scroll", () => {
+      const searchBar = document.querySelector(".fixed-search-bar");
+      const buttonText = document.getElementById('search-text');
+      const searchButton = document.getElementById('search-button');
+    
+      if (window.scrollY > 30) {
+        searchBar.classList.add("scrolled");
+        buttonText.innerHTML = '<img src="/assets/magnifying-glass-svgrepo-com.svg" alt="Search" class="h-5 w-5 invert" />';
+        searchButton.classList.add("circular"); // Add circular class here
+      } else {
+        searchBar.classList.remove("scrolled");
+        buttonText.innerHTML = 'Search';
+        searchButton.classList.remove("circular"); // Remove circular class here
+      }
+    });
+    
