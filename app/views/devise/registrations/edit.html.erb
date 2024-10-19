@@ -1,5 +1,5 @@
 
-<div class="max-w-[32rem] md:max-w-[38rem] lg:max-w-[58rem] xl:max-w-[68rem] 2xl:max-w-[108rem] mt-8 mx-auto bg-gradient-to-b from-slate-800 to-slate-900 p-6 border border-gray-700 rounded-lg shadow-lg text-gray-200">
+<div class="max-w-[32rem] md:max-w-[38rem] lg:max-w-[58rem] xl:max-w-[68rem] 2xl:max-w-[108rem] my-8 mx-auto bg-gradient-to-b from-slate-800 to-slate-900 p-6 border border-gray-700 rounded-lg shadow-lg text-gray-200">
   <h2 class="text-2xl font-bold text-white mb-6">Edit <%= resource_name.to_s.humanize %></h2>
 
   <%= form_for(resource, as: resource_name, url: registration_path(resource_name), html: { method: :put }) do |f| %>
@@ -71,13 +71,10 @@
 
 
 
-<h3 class="mt-10 text-2xl font-bold text-white">Cancel my account</h3>
-<!-- Container for Unhappy text and buttons -->
+<h3 class="mt-10 text-2xl font-bold text-white">Unhappy with your account?</h3>
 <div class="mt-2 flex justify-between items-center">
-  <!-- Left side: Unhappy text and Cancel my account button -->
   <div class="flex items-center space-x-4">
 
-    <!-- Cancel my account button -->
     <%= link_to registration_path(:user),
         data: { confirm: "Are you sure?" },
         method: :delete,
@@ -90,7 +87,6 @@
     <% end %>
   </div>
 
-  <!-- Right side: Back button -->
   <div>
     <a href="javascript:history.back()" class="relative inline-flex h-12 overflow-hidden rounded-full p-[1px] focus:outline-none focus:ring-2 focus:ring-slate-400 focus:ring-offset-2 focus:ring-offset-slate-50">
       <span class="absolute inset-[-1000%] animate-[spin_2s_linear_infinite] bg-[conic-gradient(from_90deg_at_50%_50%,#E2CBFF_0%,#393BB2_50%,#E2CBFF_100%)]"></span>

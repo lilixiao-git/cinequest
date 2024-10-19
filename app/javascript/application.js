@@ -77,8 +77,8 @@ import "controllers"
       });
     });
 
-    document.addEventListener("DOMContentLoaded", function() {
-        const randomContainer = document.getElementById('random-movies-container');
+    document.addEventListener("turbo:load", function() {
+      const randomContainer = document.getElementById('random-movies-container');
         const popularContainer = document.getElementById('popular-movies-container');
         const upcomingContainer = document.getElementById('upcoming-movies-container');
         const scrollAmount = 1200; // Adjust this value as needed
