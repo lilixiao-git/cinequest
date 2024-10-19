@@ -75,7 +75,7 @@
  
 
   <div class="flex gap-4 p-4 pt-6">
-    <div class="relative w-24 h-24 bg-gray-600 rounded-full overflow-hidden group mx-auto">
+    <div class="relative w-24 h-24 bg-gray-600 rounded-full overflow-hidden group ml-auto mr-36">
       <% if @content&.director.present? %>
         <% director_image_url = "https://image.tmdb.org/t/p/w500#{@content.director_pic}" %>
       <% else %>
@@ -235,7 +235,7 @@
       <% if @related_movies.empty? %>
         <p class="text-gray-400">No related movies found.</p>
       <% else %>
-        <div class="mt-8 overflow-x-clip">
+        <div class="mt-8 overflow-x-auto hide-scrollbar">
           <div id="related-movies-container" class="flex space-x-6 mb-3">
             <% @related_movies.each do |related_movie| %>
               <%= link_to content_path(related_movie['id']), class: "relative group flex-shrink-0 flex flex-col h-full rounded-lg overflow-hidden shadow-lg transition-transform duration-300" do %>
@@ -270,7 +270,15 @@
 </div>
 </div>
 
-
+<style>
+  .hide-scrollbar {
+    scrollbar-width: none;
+  }
+  
+  .hide-scrollbar::-webkit-scrollbar {
+    display: none; 
+  }
+</style>
 <script>
   document.addEventListener('turbo:load', () => {
     const stars = document.querySelectorAll('#star-rating .star');
