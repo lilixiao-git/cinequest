@@ -149,7 +149,7 @@ import "controllers"
     
       if (window.scrollY > 30) {
         searchBar.classList.add("scrolled");
-        buttonText.innerHTML = '<img src="/assets/magnifying-glass-svgrepo-com.svg" alt="Search" class="h-5 w-5 invert" />';
+        buttonText.innerHTML = '<img src="assets/magnifying-glass-svgrepo-com.svg" alt="Search" class="h-5 w-5 invert" />';
         searchButton.classList.add("circular"); // Add circular class here
       } else {
         searchBar.classList.remove("scrolled");
