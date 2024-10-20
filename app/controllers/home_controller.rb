@@ -5,11 +5,10 @@ class HomeController < ApplicationController
     popular_movies_response = Tmdb::Movie.popular
     Rails.logger.debug("Popular Movies Response: #{popular_movies_response.inspect}")
 
-    # Check if the response is valid before calling fetch_new_movies
     if popular_movies_response&.results.present?
       @popular_movies = fetch_new_movies(popular_movies_response.results, 25)
     else
-      @popular_movies = [] # Handle no results
+      @popular_movies = []
       Rails.logger.warn("No popular movies found.")
     end
 
@@ -19,7 +18,7 @@ class HomeController < ApplicationController
     if upcoming_movies_response&.results.present?
       @upcoming_movies = fetch_new_movies(upcoming_movies_response.results, 25)
     else
-      @upcoming_movies = [] # Handle no results
+      @upcoming_movies = []
       Rails.logger.warn("No upcoming movies found.")
     end
   end
@@ -30,13 +29,12 @@ class HomeController < ApplicationController
   private
 
   def fetch_new_movies(movies, limit)
-    return [] if movies.blank? # Return an empty array if no movies are found
+    return [] if movies.blank?
 
-    # Ensure movies is an array
     return [] unless movies.is_a?(Array)
 
     movies.map do |movie_data|
-      Rails.logger.debug("Movie Data: #{movie_data.inspect}") # Log movie data structure
+      Rails.logger.debug("Movie Data: #{movie_data.inspect}")
 
       movie = Content.find_or_initialize_by(tmdb_id: movie_data.id) do |m|
         m.title = movie_data.title
@@ -44,9 +42,9 @@ class HomeController < ApplicationController
         m.poster_path = movie_data.poster_path
         m.overview = movie_data.overview
       end
-      movie.save if movie.new_record? # Save if it's a new record
+      movie.save if movie.new_record?
       movie
-    end.first(limit) # Return only the specified limit of movies
+    end.first(limit)
   end
 
 

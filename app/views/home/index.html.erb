@@ -164,7 +164,7 @@
           <h3 class="relative text-lg font-semibold text-white transform translate-y-4 transition-transform duration-300 group-hover:translate-y-0 z-10"><%= movie.title.presence || "Untitled" %></h3>
           <p class="relative text-sm text-gray-300 dark:text-gray-400 transform translate-y-4 transition-transform duration-300 group-hover:translate-y-0 z-10"><%= movie.release_year.presence || "Unknown Year" %></p>
           <p class="relative text-sm text-gray-300 dark:text-gray-400 transform translate-y-4 transition-transform duration-300 group-hover:translate-y-0 z-10">
-            <%= movie.genres.any? ? movie.genres.map(&:name).join(', ') : "Unknown Genre" %>
+            <%= movie.genres.any? ? movie.genres.map(&:name).join(', ') : "Unknown Genre" %> 
           </p>
         </div>
       <% end %>
