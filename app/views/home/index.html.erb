@@ -5,10 +5,11 @@
     Your browser does not support the video tag.
   </video>
 
-  <div class="absolute inset-0 bg-gradient-to-r from-purple/100 via-blue/20 to-transparent z-10"></div>
+  <div class="absolute inset-0 bg-gradient-to-r from-slate-950/40 via-slate-900/10 to-slate-950/40 z-10"></div>
+  <div class="absolute inset-0 bg-gradient-to-b from-purple-950/35 to-slate-950 z-10"></div>
 
   <div class="relative z-20 text-center mx-auto">
-    <h1 class="glowing-title-hero text-4xl lg:text-5xl font-bold drop-shadow	">Discover. Watch. Connect.</h1>
+    <h1 class="glowing-title-hero text-4xl lg:text-5xl font-bold drop-shadow">Discover. Watch. Connect.</h1>
     <p class="mt-4 text-lg text-gray-300">Find your next favourite movies and shows with our AI-powered affinity score!</p>
     <% unless user_signed_in? %>
       <a href="/users/sign_up">
@@ -259,12 +260,13 @@
     background: linear-gradient(to right, #FFFBFF, #393BB2); 
     -webkit-background-clip: text;
     -webkit-text-fill-color: transparent; 
-    text-shadow: 0 0 4px rgba(226, 203, 255, 0.3),
-                 0 0 8px rgba(57, 59, 178, 0.1);
+    text-shadow: 0 0 4px rgba(226, 203, 255, 0.2),
+                 0 0 8px rgba(57, 59, 178, 0.6),
+                 0 0 12px rgba(256, 256, 256, 0.2);
   }
 
   .glowing-subtitle {
-    background: linear-gradient(to right, #FFFBFF, #393BB2);
+    background: linear-gradient(to right, #393BB2,  #FFFBFF);
     -webkit-background-clip: text;
     -webkit-text-fill-color: transparent;
     text-shadow: 0 0 4px rgba(226, 203, 255, 0.4),
