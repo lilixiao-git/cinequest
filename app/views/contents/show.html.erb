@@ -73,6 +73,7 @@
 <div class="my-6 mb-8 p-8 bg-slate-900 rounded-md shadow-md">
   <h2 class="text-white text-2xl font-bold p-4">Cast</h2>
 
+
 <div class="flex gap-4 p-4 pt-6">
   <% if @content.directors.any? %>
     <% director = @content.directors.first %> 
@@ -89,9 +90,11 @@
 
     <% @actors.each do |actor| %>
       <div class="relative w-24 h-24 bg-gray-600 rounded-full overflow-hidden group mx-auto">
+
         <%= image_tag actor.picture_url, alt: actor.name, class: "w-full h-full object-cover" %>
         <div class="absolute inset-0 flex items-center justify-center bg-black bg-opacity-75 opacity-0 group-hover:opacity-100 transition-opacity duration-300">
           <span class="text-white text-sm text-center"><%= actor.name %></span>
+
         </div>
       </div>
     <% end %>
@@ -268,9 +271,9 @@
   .hide-scrollbar {
     scrollbar-width: none;
   }
-  
+
   .hide-scrollbar::-webkit-scrollbar {
-    display: none; 
+    display: none;
   }
 </style>
 <script>
