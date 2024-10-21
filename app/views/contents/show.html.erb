@@ -74,37 +74,34 @@
   <h2 class="text-white text-2xl font-bold p-4">Cast</h2>
 
 
-  <div class="flex gap-4 p-4 pt-6">
-    <div class="relative w-24 h-24 bg-gray-600 rounded-full overflow-hidden group ml-auto mr-36">
-      <% if @content&.director.present? %>
-        <% director_image_url = "https://image.tmdb.org/t/p/w500#{@content.director_pic}" %>
-      <% else %>
-        <% director_image_url = "default-director.png" %>
-      <% end %>
-      <%= image_tag director_image_url, alt: "Director", class: "w-full h-full object-cover" %>
-
+<div class="flex gap-4 p-4 pt-6">
+  <% if @content.directors.any? %>
+    <% director = @content.directors.first %> 
+    <div class="relative w-24 h-24 bg-gray-600 rounded-full overflow-hidden group mx-auto mr-32">
+      <%= image_tag director.picture_url, alt: "Director", class: "w-full h-full object-cover" if director %>
       <div class="absolute inset-0 flex items-center justify-center bg-black bg-opacity-75 opacity-0 group-hover:opacity-100 transition-opacity duration-300">
-        <span class="text-white text-sm"><%= @content.director_name %></span>
+        <span class="text-white text-center"><%= director.name if director %></span>
       </div>
     </div>
+  <% else %>
+    <p>No director available</p>
+  <% end %>
+
 
     <% @actors.each do |actor| %>
       <div class="relative w-24 h-24 bg-gray-600 rounded-full overflow-hidden group mx-auto">
-       <% if @content&.director.present? %>
-        <% actor_image_url = "https://image.tmdb.org/t/p/w500#{actor[:picture]}" %>
-        <% else %>
-        <% actor_image_url = "headshot-white.png" %>
-              <% end %>
 
-        <%= image_tag actor_image_url, alt: actor[:name], class: "w-full h-full object-cover" %>
+        <%= image_tag actor.picture_url, alt: actor.name, class: "w-full h-full object-cover" %>
+        <div class="absolute inset-0 flex items-center justify-center bg-black bg-opacity-75 opacity-0 group-hover:opacity-100 transition-opacity duration-300">
+          <span class="text-white text-sm text-center"><%= actor.name %></span>
 
-        <div class="absolute inset-0 flex items-center justify-center  bg-black bg-opacity-75 opacity-0 group-hover:opacity-100 transition-opacity duration-300">
-          <span class="text-white text-sm text-center"><%= actor[:name] %></span>
         </div>
       </div>
     <% end %>
-
   </div>
+
+
+
 
 
 <div class="p-4 mt-12 mb-12">

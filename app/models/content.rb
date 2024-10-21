@@ -4,11 +4,21 @@ class Content < ApplicationRecord
   has_many :genres, through: :content_genres
   has_many :reviews, dependent: :destroy
 
+  has_many :actors_contents, dependent: :destroy
+  has_many :actors, through: :actors_contents
+
+  has_many :directors_contents, dependent: :destroy
+  has_many :directors, through: :directors_contents
+
+
+
+  has_many :watched_contents
+  has_many :users, through: :watched_contents
+
   validates :tmdb_id, uniqueness: true, allow_nil: true
   validates :title, presence: true
   validates :content_type, presence: true, inclusion: { in: %w[movie show anime] }
   validates :release_year, numericality: { only_integer: true }, allow_nil: true
-
   has_one_attached :poster_image
 
   def poster_url
@@ -26,6 +36,6 @@ class Content < ApplicationRecord
   end
 
   def display_actors
-    actors.present? ? actors.split(", ").join(", ") : "Unknown Actors"
+    actors.any? ? actors.pluck(:name).join(", ") : "Unknown Actors"
   end
 end

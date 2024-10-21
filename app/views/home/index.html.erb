@@ -86,31 +86,46 @@
 <span class="scroll-arrow left-arrow inline-flex items-center justify-center h-12 w-12 rounded-full border border-white bg-slate-900">
   &lt;
 </span>
-<span class="scroll-arrow right-arrow inline-flex items-center justify-center h-12 w-12 rounded-full border border-white bg-slate-900">
+
+
+<span class="scroll-arrow right-arrow inline-flex items-center justify-center h-12 w-12 rounded-full z-20 border border-white bg-slate-900">
   &gt;
 </span>
-  <div id="random-movies-container" class="flex overflow-x-auto gap-8 mt-4 pb-4 hide-scrollbar">
+
+
+
+<div id="random-movies-container" class="flex overflow-x-auto gap-8 mt-4 pb-4 hide-scrollbar">
+  <% if @random_movies.present? %>
     <% @random_movies.each do |movie| %>
-      <%= link_to content_path(movie.id), class: "relative group flex-none rounded-lg overflow-hidden shadow-lg transition-transform duration-300 dark:shadow-xl" do %>
-        <div class="w-60 md:w-80 h-[24rem] lg:h-[28rem] 2xl:h-[29rem]">
-          <% if movie.poster_path.present? %>
-            <% poster_url = "https://image.tmdb.org/t/p/original#{movie.poster_path}" %>
-            <%= image_tag poster_url, alt: movie.title, class: "w-full h-full object-cover transition-transform duration-300 group-hover:scale-110" %>
-          <% else %>
-            <%= image_tag "default-movie.png", alt: "Default Poster", class: "w-full h-full object-cover" %>
-          <% end %>
-        </div>
-        <div class="absolute inset-0 flex flex-col justify-end p-4 bg-black bg-opacity-50 dark:bg-opacity-70 opacity-0 transition-opacity duration-300 group-hover:opacity-100">
+      <% if movie.id.present? %>
+        <%= link_to content_path(movie.id), class: "relative group flex-none rounded-lg overflow-hidden shadow-lg transition-transform duration-300 dark:shadow-xl" do %>
+          <div class="w-60 md:w-80 h-[24rem] lg:h-[28rem] 2xl:h-[29rem]">
+            <% if movie.poster_path.present? %>
+              <% poster_url = "https://image.tmdb.org/t/p/original#{movie.poster_path}" %>
+              <%= image_tag poster_url, alt: movie.title, class: "w-full h-full object-cover transition-transform duration-300 group-hover:scale-110" %>
+            <% else %>
+              <%= image_tag "default-movie.png", alt: "Default Poster", class: "w-full h-full object-cover" %>
+            <% end %>
+          </div>
+           <div class="absolute inset-0 flex flex-col justify-end p-4 bg-black bg-opacity-50 dark:bg-opacity-70 opacity-0 transition-opacity duration-300 group-hover:opacity-100">
+
           <div class="absolute inset-0 bg-gradient-to-t from-[rgba(111,0,255,0.6)] via-[rgba(51,51,255,0.5)] to-[rgba(51,204,255,0)] opacity-0 group-hover:opacity-100 transition-opacity duration-300"></div>
-          <h3 class="relative text-lg font-semibold text-white transform translate-y-4 transition-transform duration-300 group-hover:translate-y-0 z-10"><%= movie.title %></h3>
-          <p class="relative text-sm text-gray-300 dark:text-gray-400 transform translate-y-4 transition-transform duration-300 group-hover:translate-y-0 z-10"><%= movie.release_year.present? ? movie.release_year : "Unknown Year" %></p>
+          <h3 class="relative text-lg font-semibold text-white transform translate-y-4 transition-transform duration-300 group-hover:translate-y-0 z-10"><%= movie.title.presence || "Untitled" %></h3>
+          <p class="relative text-sm text-gray-300 dark:text-gray-400 transform translate-y-4 transition-transform duration-300 group-hover:translate-y-0 z-10"><%= movie.release_year.presence || "Unknown Year" %></p>
           <p class="relative text-sm text-gray-300 dark:text-gray-400 transform translate-y-4 transition-transform duration-300 group-hover:translate-y-0 z-10">
-            <%= movie.genres.any? ? movie.genres.map(&:name).join(', ') : "Unknown Genre" %>
-          </p>
-        </div>
+              <%= movie.genres.any? ? movie.genres.map(&:name).join(', ') : "Unknown Genre" %>
+            </p>
+          </div>
+        <% end %>
       <% end %>
     <% end %>
-  </div>
+
+  <% else %>
+    <p>No random movies available at the moment.</p>  <!-- Optional message -->
+  <% end %>
+
+</div>
+
 </div>
 
 <h2 class="text-2xl font-bold text-white mt-12">The Current Buzz</h2>
@@ -124,6 +139,7 @@
   </span>
   <div class="flex overflow-x-auto gap-8 mt-4 pb-4 hide-scrollbar" id="popular-movies-container">
     <% @popular_movies.each do |movie| %>
+  <% if movie.id.present? %>
       <%= link_to content_path(movie.id), class: "relative group flex-none rounded-lg overflow-hidden shadow-lg transition-transform duration-300 dark:shadow-xl" do %>
         <div class="w-60 md:w-80 h-[24rem] lg:h-[28rem] 2xl:h-[29rem]">
 
@@ -145,7 +161,9 @@
           </p>
         </div>
       <% end %>
+    <% else %>
     <% end %>
+  <% end %>
   </div>
 </div>
 
@@ -183,7 +201,6 @@
         </div>
       <% end %>
     <% else %>
-      <!-- Skip movies with missing IDs -->
     <% end %>
   <% end %>
 </div>

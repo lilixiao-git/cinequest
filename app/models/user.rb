@@ -11,6 +11,10 @@ class User < ApplicationRecord
   has_many :discussions, dependent: :destroy
   has_many :comments, dependent: :destroy
   has_many :user_challenges, dependent: :destroy
+  has_many :user_badges
+  has_many :badges, through: :user_badges
+  has_many :watched_contents, dependent: :destroy
+  has_many :contents, through: :watched_contents
 
   has_one_attached :avatar
 
@@ -19,4 +23,16 @@ class User < ApplicationRecord
 
   validates :username, presence: true, uniqueness: true
   validates :name, presence: true
+
+  def watched_genre_count(genre_id)
+    watched_contents.joins(contents: :content_genres).where(content_genres: { genre_id: genre_id }).count
+  end
+
+  def watched_actor_count(actor_id)
+    watched_contents.joins(contents: :contents_actors).where(contents_actors: { actor_id: actor_id }).count
+  end
+
+  def watched_director_count(director_id)
+    watched_contents.joins(contents: :contents_directors).where(contents_directors: { director_id: director_id }).count
+  end
 end
