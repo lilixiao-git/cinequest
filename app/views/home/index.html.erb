@@ -1,13 +1,10 @@
 <div class="relative flex items-center justify-center px-8 py-16 h-[38rem] 2xl:h-[54rem] overflow-hidden">
-
   <video autoplay muted loop class="absolute inset-0 w-full h-full object-cover z-0">
     <source src="<%= asset_path('Cinequest Banner.webm') %>" type="video/webm">
     Your browser does not support the video tag.
   </video>
-
   <div class="absolute inset-0 bg-gradient-to-r from-slate-950/40 via-slate-900/10 to-slate-950/40 z-10"></div>
   <div class="absolute inset-0 bg-gradient-to-b from-purple-950/35 to-slate-950 z-10"></div>
-
   <div class="relative z-20 text-center mx-auto">
     <h1 class="glowing-title-hero text-4xl lg:text-5xl font-bold drop-shadow">Discover. Watch. Connect.</h1>
     <p class="mt-4 text-lg text-gray-300">Find your next favourite movies and shows with our AI-powered affinity score!</p>
@@ -21,35 +18,25 @@
     <% end %>
   </div>
 </div>
-
-
-
 <div class="relative px-8 py-12 pb-16 bg-gradient-to-b from-slate-950/60 to-blue-950/30">
   <h1 class="glowing-title text-4xl font-bold text-center my-12 mx-auto">
     Ready to Discover Your Next Favourite Film? <br>
   </h1>
-
   <form action="<%= search_contents_path %>" method="get" class="flex justify-center space-x-4">
     <div class="relative inline-block w-1/2 sm:w-1/2">
       <input type="text" name="query" placeholder="Search for movies or shows..."
              class="w-full py-3 px-6 border rounded-full bg-slate-950 shadow-lg fixed-search-bar text-white focus:outline-none focus:ring-0"/>
       <div class="absolute inset-0 rounded-lg p-[2px] bg-[conic-gradient(from_90deg_at_50%_50%,#E2CBFF_0%,#393BB2_50%,#E2CBFF_100%)] opacity-0 focus-within:opacity-100 transition-opacity duration-300 pointer-events-none"></div>
     </div>
-
     <button type="submit" class="relative inline-flex h-12 overflow-hidden rounded-full p-[1px] focus:outline-none focus:ring-2 focus:ring-slate-400 focus:ring-offset-2 focus:ring-offset-slate-50">
       <span class="absolute inset-[-1000%] animate-[spin_2s_linear_infinite] bg-[conic-gradient(from_90deg_at_50%_50%,#E2CBFF_0%,#393BB2_50%,#E2CBFF_100%)]"></span>
       <span class="inline-flex h-full w-full cursor-pointer items-center justify-center rounded-full bg-slate-950 px-8 py-1 text-sm font-medium text-white backdrop-blur-3xl">Search</span>
     </button>
   </form>
 </div>
-
-
-
-
 <div class="p-4 bg-gradient-to-b from-blue-950/30 to-slate-950/50 ">
   <h2 class="glowing-title p-4 text-4xl lg:text-4xl font-bold text-center text-white mx-auto">Unlock Achievements!</h2>
       <p class="text-lg text-gray-300 text-center mb-12">Battle your friends and collect as many badges as you can from your favourite actors and directors.</p>
-
   <div class="flex flex-wrap gap-8 justify-center mb-20">
     <div class="relative w-24 h-24 rounded-full badge-container">
       <%= image_tag 'badges/1.png', class: 'w-full h-full rounded-full badge' %>
@@ -93,30 +80,19 @@
     </div>
   </div>
 </div>
-
-
-
-
-
-
 <div class="px-8 py-16 bg-gradient-to-b from-slate-950/50 to-gray-900">
   <h2 class="text-2xl font-bold text-white">Our Top Picks</h2>
 <div class="relative">
 <span class="scroll-arrow left-arrow inline-flex items-center justify-center h-12 w-12 rounded-full border border-white bg-slate-900">
   &lt;
 </span>
-
 <span class="scroll-arrow right-arrow inline-flex items-center justify-center h-12 w-12 rounded-full border border-white bg-slate-900">
   &gt;
 </span>
-
-
-
   <div id="random-movies-container" class="flex overflow-x-auto gap-8 mt-4 pb-4 hide-scrollbar">
     <% @random_movies.each do |movie| %>
       <%= link_to content_path(movie.id), class: "relative group flex-none rounded-lg overflow-hidden shadow-lg transition-transform duration-300 dark:shadow-xl" do %>
-
-        <div class="w-60 md:w-80 h-[24rem] lg:h-[28rem] 2xl:h-[29rem]">          
+        <div class="w-60 md:w-80 h-[24rem] lg:h-[28rem] 2xl:h-[29rem]">
           <% if movie.poster_path.present? %>
             <% poster_url = "https://image.tmdb.org/t/p/original#{movie.poster_path}" %>
             <%= image_tag poster_url, alt: movie.title, class: "w-full h-full object-cover transition-transform duration-300 group-hover:scale-110" %>
@@ -124,7 +100,6 @@
             <%= image_tag "default-movie.png", alt: "Default Poster", class: "w-full h-full object-cover" %>
           <% end %>
         </div>
-
         <div class="absolute inset-0 flex flex-col justify-end p-4 bg-black bg-opacity-50 dark:bg-opacity-70 opacity-0 transition-opacity duration-300 group-hover:opacity-100">
           <div class="absolute inset-0 bg-gradient-to-t from-[rgba(111,0,255,0.6)] via-[rgba(51,51,255,0.5)] to-[rgba(51,204,255,0)] opacity-0 group-hover:opacity-100 transition-opacity duration-300"></div>
           <h3 class="relative text-lg font-semibold text-white transform translate-y-4 transition-transform duration-300 group-hover:translate-y-0 z-10"><%= movie.title %></h3>
@@ -138,8 +113,6 @@
   </div>
 </div>
 
-
-
 <h2 class="text-2xl font-bold text-white mt-12">The Current Buzz</h2>
 <div class="relative">
   <span class="scroll-arrow left-arrow inline-flex items-center justify-center h-12 w-12 rounded-full border border-white bg-slate-900">
@@ -149,11 +122,11 @@
   <span class="scroll-arrow right-arrow inline-flex items-center justify-center h-12 w-12 rounded-full border border-white bg-slate-900">
     &gt;
   </span>
-
   <div class="flex overflow-x-auto gap-8 mt-4 pb-4 hide-scrollbar" id="popular-movies-container">
     <% @popular_movies.each do |movie| %>
       <%= link_to content_path(movie.id), class: "relative group flex-none rounded-lg overflow-hidden shadow-lg transition-transform duration-300 dark:shadow-xl" do %>
-        <div class="w-60 md:w-80 h-[24rem] lg:h-[28rem] 2xl:h-[29rem]">          
+        <div class="w-60 md:w-80 h-[24rem] lg:h-[28rem] 2xl:h-[29rem]">
+
           <% if movie.poster_path.present? %>
             <% poster_url = "https://image.tmdb.org/t/p/original#{movie.poster_path}" %>
             <%= image_tag poster_url, alt: "#{movie.title} poster", class: "w-full h-full object-cover transition-transform duration-300 group-hover:scale-110" %>
@@ -166,13 +139,16 @@
           <h3 class="relative text-lg font-semibold text-white transform translate-y-4 transition-transform duration-300 group-hover:translate-y-0 z-10"><%= movie.title.presence || "Untitled" %></h3>
           <p class="relative text-sm text-gray-300 dark:text-gray-400 transform translate-y-4 transition-transform duration-300 group-hover:translate-y-0 z-10"><%= movie.release_year.presence || "Unknown Year" %></p>
           <p class="relative text-sm text-gray-300 dark:text-gray-400 transform translate-y-4 transition-transform duration-300 group-hover:translate-y-0 z-10">
-            <%= movie.genres.any? ? movie.genres.map(&:name).join(', ') : "Unknown Genre" %> 
+
+            <%= movie.genres.any? ? movie.genres.map(&:name).join(', ') : "Unknown Genre" %>
+
           </p>
         </div>
       <% end %>
     <% end %>
   </div>
 </div>
+
 
 <h2 class="text-2xl font-bold text-white mt-12">In Theaters Soon</h2>
 <div class="relative">
@@ -203,6 +179,7 @@
           <p class="relative text-sm text-gray-300 dark:text-gray-400 transform translate-y-4 transition-transform duration-300 group-hover:translate-y-0 z-10">
             <%= movie.genres.any? ? movie.genres.map(&:name).join(', ') : "Unknown Genre" %> 
           </p>
+
         </div>
       <% end %>
     <% else %>
@@ -211,28 +188,21 @@
   <% end %>
 </div>
 
-
-
 </div>
-
 <style>
   .hover\:scale-105:hover {
     transform: scale(1.05);
   }
-
 .scroll-arrow {
     display: none;
 }
-
-
 @media (min-width: 640px) {
     .scroll-arrow {
-        display: inline-flex; 
+        display: inline-flex;
     }
 }
-
   #random-movies-container {
-    scroll-behavior: smooth; 
+    scroll-behavior: smooth;
     overflow-x: auto;
     white-space: nowrap;
   }
@@ -248,92 +218,79 @@
   z-index: 30;
   transition: all 0.1s ease;
 }
-
 .scroll-arrow:hover {
   background-color: rgba(0, 0, 0, 0.8);
     opacity: 1;
-
 }
-
 .left-arrow {
-  left: 1rem; 
+  left: 1rem;
 }
-
 .right-arrow {
   right: 1rem;
 }
-
   .badge {
-    filter: grayscale(100%);  
-    transition: filter 0.3s ease-in-out;  
+    filter: grayscale(100%);
+    transition: filter 0.3s ease-in-out;
   }
-
   .badge-container {
     position: relative;
     display: inline-block;
-    transition: transform 0.3s ease;  
+    transition: transform 0.3s ease;
   }
-
   .badge-container::before {
     content: '';
     position: absolute;
     inset: 0;
-    z-index: -1;  
-    border-radius: 50%; 
+    z-index: -1;
+    border-radius: 50%;
     background: conic-gradient(from 90deg at 50% 50%, #E2CBFF 0%, #393BB2 50%, #E2CBFF 100%);
-    opacity: 0; 
-    transition: opacity 0.3s ease-in-out, transform 0.3s ease-in-out;  
-    padding: 2px; 
+    opacity: 0;
+    transition: opacity 0.3s ease-in-out, transform 0.3s ease-in-out;
+    padding: 2px;
   }
-
   .badge-container:hover .badge {
-    filter: grayscale(0%);  
+    filter: grayscale(0%);
   }
-
   .badge-container:hover::before {
-    opacity: 1; 
-    transform: scale(1.1); 
+    opacity: 1;
+    transform: scale(1.1);
   }
-
   .badge-container p {
-    margin-top: 0.5rem; 
+    margin-top: 0.5rem;
     text-align: center;
     color: white;
   }
   .hide-scrollbar {
     scrollbar-width: none;
   }
-  
-  .hide-scrollbar::-webkit-scrollbar {
-    display: none; 
-  }
 
+  .hide-scrollbar::-webkit-scrollbar {
+    display: none;
+  }
   .flex {
-    scroll-behavior: smooth; 
+    scroll-behavior: smooth;
   }
 .badge-container:hover {
   transform: scale(1.05);
-  transition: transform 0.3s ease; 
+  transition: transform 0.3s ease;
 }
   .glowing-title {
     width: fit-content;
-    background: linear-gradient(to right, #FFFBFF, #393BB2); 
+    background: linear-gradient(to right, #FFFBFF, #393BB2);
     -webkit-background-clip: text;
-    -webkit-text-fill-color: transparent; 
+    -webkit-text-fill-color: transparent;
     text-shadow: 0 0 4px rgba(226, 203, 255, 0.3),
                  0 0 8px rgba(57, 59, 178, 0.1);
   }
-
   .glowing-title-hero {
-    
-    background: linear-gradient(to right, #FFFBFF, #393BB2); 
+
+    background: linear-gradient(to right, #FFFBFF, #393BB2);
     -webkit-background-clip: text;
-    -webkit-text-fill-color: transparent; 
+    -webkit-text-fill-color: transparent;
     text-shadow: 0 0 4px rgba(226, 203, 255, 0.2),
                  0 0 8px rgba(57, 59, 178, 0.6),
                  0 0 12px rgba(256, 256, 256, 0.2);
   }
-
   .glowing-subtitle {
     background: linear-gradient(to right, #393BB2,  #FFFBFF);
     -webkit-background-clip: text;
@@ -341,5 +298,4 @@
     text-shadow: 0 0 4px rgba(226, 203, 255, 0.4),
                  0 0 6px rgba(57, 59, 178, 0.2);
   }
-
 </style>
