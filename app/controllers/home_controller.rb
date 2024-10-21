@@ -1,8 +1,12 @@
 class HomeController < ApplicationController
   def index
-    @random_movies = fetch_random_movies(30)
+    @random_movies = Content.includes(:genres).order("RANDOM()").limit(30)
     @popular_movies = fetch_movies_from_tmdb(Tmdb::Movie.popular, 45) || []
     @upcoming_movies = fetch_movies_from_tmdb(Tmdb::Movie.upcoming, 100) || []
+    Rails.logger.info("Random Movies with Genres: #{@random_movies.map { |m| [ m.title, m.genres.pluck(:name) ] }}")
+    @random_movies.each do |movie|
+      puts "#{movie.title}: #{movie.genres.map(&:name).join(', ')}"
+    end
 
     random_movie_ids = @random_movies.map(&:id)
 
@@ -11,9 +15,8 @@ class HomeController < ApplicationController
 
   private
 
-
   def fetch_random_movies(sample_size = 30)
-    Content.order("RANDOM()").limit(sample_size)
+    Content.includes(:genres).order("RANDOM()").limit(sample_size)
   rescue StandardError => e
     Rails.logger.error("Error fetching random movies: #{e.message}")
     []

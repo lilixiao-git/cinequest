@@ -29,14 +29,18 @@ def seed_movie(movie_data, base_url, tmdb_service)
 
   detailed_movie_data = tmdb_service.fetch_movies([ movie_data.id ]).first
 
-  # Assign genres from detailed movie data
-  if detailed_movie_data.genres.present?
-    genres = detailed_movie_data.genres.map do |genre_data|
-      Genre.find_or_create_by(tmdb_id: genre_data[:id]) do |g|
-        g.name = genre_data[:name]
+  detailed_movie = Tmdb::Movie.detail(movie_data.id)
+
+  if detailed_movie.genres.present?
+    genres = detailed_movie.genres.map do |genre|
+      Genre.find_or_create_by(tmdb_id: genre.id) do |g|
+        g.name = genre.name
       end
     end
-    content.genres = genres  # Assign the genres to the content
+    puts "Mapped genres for #{detailed_movie.title}: #{genres.map(&:name).join(', ')}"
+    content.genres = genres
+  else
+    puts "No genres found for #{detailed_movie.title}: #{detailed_movie.genres.inspect}"
   end
 
   director_data = detailed_movie_data.director
@@ -73,13 +77,13 @@ def seed_movie(movie_data, base_url, tmdb_service)
     end
   end
 
+
   if content.save
-    puts "Created/Updated: #{content.title} with Directors: #{content.directors.map(&:name).join(', ') || 'Unknown'}"
+    puts "Created/Updated: #{content.title} with Directors: #{content.directors.map(&:name).join(', ')} with Genres: #{content.genres.map(&:name).join(', ')}"
   else
     puts "Failed to save content: #{content.errors.full_messages.join(', ')}"
   end
 end
-
 
 
 total_movies_to_seed = 350
@@ -101,6 +105,5 @@ while movies_seeded < total_movies_to_seed
 end
 
 puts "Seeding complete! Total movies seeded: #{movies_seeded}"
-
 
 puts "Updated existing movies with director and actor images."
