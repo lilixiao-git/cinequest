@@ -37,8 +37,10 @@ Rails.application.routes.draw do
   resources :leaderboards, only: [ :index ]
   resources :watch_parties
   resources :user_watch_parties, only: [ :create ]
-  resources :discussions
-  resources :comments, only: [ :create ]
+  resources :discussions do
+    resources :comments, only: [ :create ]
+  end
+
   resources :challenges, only: [ :index, :show ]
   resources :user_challenges, only: [ :index ]
 end

@@ -1,30 +1,24 @@
 class HomeController < ApplicationController
   def index
-    @random_movies = Content.includes(:genres).order("RANDOM()").limit(25)
-
-    popular_movies_response = Tmdb::Movie.popular
-    Rails.logger.debug("Popular Movies Response: #{popular_movies_response.inspect}")
-
-    if popular_movies_response&.results.present?
-      @popular_movies = fetch_new_movies(popular_movies_response.results, 25)
-    else
-      @popular_movies = []
-      Rails.logger.warn("No popular movies found.")
-    end
-
-    upcoming_movies_response = Tmdb::Movie.upcoming
-    Rails.logger.debug("Upcoming Movies Response: #{upcoming_movies_response.inspect}")
-
-    if upcoming_movies_response&.results.present?
-      @upcoming_movies = fetch_new_movies(upcoming_movies_response.results, 25)
-    else
-      @upcoming_movies = []
-      Rails.logger.warn("No upcoming movies found.")
+    @random_movies = Content.includes(:genres).order("RANDOM()").limit(35)
+    tmdb_service = TmdbService.new
+    @popular_movies = fetch_movies_from_tmdb(Tmdb::Movie.popular, 35)
+    @upcoming_movies = fetch_movies_from_tmdb(Tmdb::Movie.upcoming, 100)
+  end
+  private
+  def fetch_movies_from_tmdb(tmdb_response, limit)
+    return [] unless tmdb_response&.results.present?
+    tmdb_response.results.first(limit).map do |tmdb_movie|
+      movie = Content.find_or_initialize_by(tmdb_id: tmdb_movie.id)
+      movie.title = tmdb_movie.title
+      movie.release_year = tmdb_movie.release_date[0..3] if tmdb_movie.release_date.present?
+      movie.description = tmdb_movie.overview
+      movie.poster_path = tmdb_movie.poster_path
+      movie.tmdb_rating = tmdb_movie.vote_average
+      movie.save if movie.new_record?
+      movie
     end
   end
-
-
-
 
   private
 
