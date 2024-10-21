@@ -30,6 +30,7 @@
 
         <% if user_signed_in? %>
         <div class="hidden md:flex space-x-8">
+
           <a href="/" class="text-white hover:text-purple-200 transition duration-300">Home</a>
           <a href="/watchlist_items" class="text-white hover:text-purple-200 transition duration-300">CinePick</a>
           <a href="/cinetune" class="text-white hover:text-purple-200 transition duration-300">CineTune™</a>
@@ -44,10 +45,12 @@
             <a href="/" class="text-white hover:text-purple-200 transition duration-300">Home</a>
             <a href="<%= new_user_session_path %>" class="text-white hover:text-purple-200 transition duration-300">CinePick</a>
             <a href="<%= new_user_session_path %>" class="text-white hover:text-purple-200 transition duration-300">CineTune™</a>
+
           </div>
           <a href="<%= new_user_session_path %>" class="text-white hover:text-blue-200 transition duration-300">Sign In</a>
           <% end %>
         </div>
+
 
         <% if user_signed_in? %>
         <div class="md:hidden">
@@ -57,6 +60,7 @@
             </svg>
           </button>
         </div>
+
         <% end %>
 
       </div>

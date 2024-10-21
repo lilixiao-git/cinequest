@@ -80,9 +80,9 @@ class TmdbService
   def fetch_actor_pic(actor_id)
     images = Tmdb::Person.images(actor_id)
 
-    if images && images['profiles'].present?
-      profile_image = images['profiles'].first
-      profile_image ? profile_image['file_path'] : nil
+    if images && images["profiles"].present?
+      profile_image = images["profiles"].first
+      profile_image ? profile_image["file_path"] : nil
     else
       nil
     end
@@ -104,9 +104,9 @@ class TmdbService
   def fetch_director_pic(director_id)
     images = Tmdb::Person.images(director_id)
 
-    if images && images['profiles'].present?
-      profile_image = images['profiles'].first
-      profile_image ? profile_image['file_path'] : nil
+    if images && images["profiles"].present?
+      profile_image = images["profiles"].first
+      profile_image ? profile_image["file_path"] : nil
     else
       nil
     end
@@ -122,5 +122,17 @@ class TmdbService
 
   def fetch_movie_by_id(movie_id)
     Tmdb::Movie.detail(movie_id)
+  end
+
+
+  def fetch_movie_details_with_cast_and_crew(movie_id)
+    movie = fetch_movie_by_id(movie_id)
+    director = fetch_director(movie_id)
+    actors = fetch_top_actors(movie_id)
+    OpenStruct.new(
+      movie: movie,
+      director: director,
+      actors: actors
+    )
   end
 end
