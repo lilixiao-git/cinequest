@@ -81,19 +81,19 @@ import "controllers"
       const randomContainer = document.getElementById('random-movies-container');
         const popularContainer = document.getElementById('popular-movies-container');
         const upcomingContainer = document.getElementById('upcoming-movies-container');
-        const scrollAmount = 1200; // Adjust this value as needed
+        const scrollAmount = 1200; 
     
         function smoothScrollTo(container, target) {
             const start = container.scrollLeft;
             const change = target - start;
-            const duration = 500; // Duration of the animation in ms
+            const duration = 500;
             let startTime = null;
     
             function animateScroll(timestamp) {
                 if (!startTime) startTime = timestamp;
                 const elapsed = timestamp - startTime;
                 const progress = Math.min(elapsed / duration, 1);
-                const easeInOut = progress < 0.5 ? 2 * progress * progress : -1 + (4 - 2 * progress) * progress; // Easing function
+                const easeInOut = progress < 0.5 ? 2 * progress * progress : -1 + (4 - 2 * progress) * progress; 
     
                 container.scrollLeft = start + change * easeInOut;
     
@@ -150,11 +150,11 @@ import "controllers"
       if (window.scrollY > 30) {
         searchBar.classList.add("scrolled");
         buttonText.innerHTML = `<img src="${document.getElementById('search-button').dataset.magnifier}" alt="Search" class="h-5 w-5 invert" />`;
-        searchButton.classList.add("circular"); // Add circular class here
+        searchButton.classList.add("circular");
       } else {
         searchBar.classList.remove("scrolled");
         buttonText.innerHTML = 'Search';
-        searchButton.classList.remove("circular"); // Remove circular class here
+        searchButton.classList.remove("circular");
       }
     });
     

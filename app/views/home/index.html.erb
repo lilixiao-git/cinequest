@@ -1,26 +1,26 @@
-<div class="relative flex items-center justify-start px-8 py-16 h-[38rem] 2xl:h-[54rem] overflow-hidden">
+<div class="relative flex items-center justify-center px-8 py-16 h-[38rem] 2xl:h-[54rem] overflow-hidden">
 
   <video autoplay muted loop class="absolute inset-0 w-full h-full object-cover z-0">
     <source src="<%= asset_path('Cinequest Banner.webm') %>" type="video/webm">
     Your browser does not support the video tag.
   </video>
 
-  <div class="absolute inset-0 bg-gradient-to-r from-black/100 via-black/20 to-transparent z-10"></div>
   <div class="absolute inset-0 bg-gradient-to-r from-purple/100 via-blue/20 to-transparent z-10"></div>
 
-  <div class="relative z-20 max-w-2xl text-left md:ml-6 lg:ml-16">
-    <h1 class="glowing-title text-4xl lg:text-5xl font-bold">Get Personalised Movies Recommendations</h1>
+  <div class="relative z-20 text-center mx-auto">
+    <h1 class="glowing-title-hero text-4xl lg:text-5xl font-bold drop-shadow	">Discover. Watch. Connect.</h1>
     <p class="mt-4 pr-16 md:pr-[18rem] lg:pr-0 text-lg text-gray-300">Find your next favourite movies and shows with our AI-powered affinity score!</p>
-      <% unless user_signed_in? %>
-        <a href="/users/sign_up">
-          <button class="relative inline-flex h-12 overflow-hidden rounded-full p-[1px] mt-10 focus:outline-none focus:ring-2 focus:ring-slate-400 focus:ring-offset-2 focus:ring-offset-slate-50">
-            <span class="absolute inset-[-1000%] animate-[spin_2s_linear_infinite] bg-[conic-gradient(from_90deg_at_50%_50%,#E2CBFF_0%,#393BB2_50%,#E2CBFF_100%)]"></span>
-            <span class="inline-flex h-full w-full cursor-pointer items-center justify-center rounded-full bg-slate-950 px-10 py-3 text-sm font-medium text-white backdrop-blur-3xl">Sign up</span>
-          </button>
-        </a>
-      <% end %>
+    <% unless user_signed_in? %>
+      <a href="/users/sign_up">
+        <button class="relative inline-flex h-12 overflow-hidden rounded-full p-[1px] mt-10 focus:outline-none focus:ring-2 focus:ring-slate-400 focus:ring-offset-2 focus:ring-offset-slate-50">
+          <span class="absolute inset-[-1000%] animate-[spin_2s_linear_infinite] bg-[conic-gradient(from_90deg_at_50%_50%,#E2CBFF_0%,#393BB2_50%,#E2CBFF_100%)]"></span>
+          <span class="inline-flex h-full w-full cursor-pointer items-center justify-center rounded-full bg-slate-950 px-10 py-3 text-sm font-medium text-white backdrop-blur-3xl">Sign up</span>
+        </button>
+      </a>
+    <% end %>
   </div>
 </div>
+
 
 
 <div class="relative px-8 py-12 pb-16 bg-gradient-to-b from-slate-950/60 to-blue-950/30">
@@ -138,73 +138,7 @@
 </div>
 
 
-<!--  <h2 class="text-2xl font-bold text-white mt-12">The Current Buzz</h2>
-<div class="relative">
-  <span class="scroll-arrow left-arrow inline-flex items-center justify-center h-12 w-12 rounded-full border border-white bg-slate-900">
-    &lt;
-  </span>
 
-  <span class="scroll-arrow right-arrow inline-flex items-center justify-center h-12 w-12 rounded-full border border-white bg-slate-900">
-    &gt;
-  </span>
-
-  <div class="flex overflow-x-auto gap-8 mt-4 pb-4 hide-scrollbar" id="popular-movies-container">
-    <% @popular_movies.each do |movie| %>
-      <%= link_to content_path(movie.id), class: "relative group flex-none rounded-lg overflow-hidden shadow-lg transition-transform duration-300 dark:shadow-xl" do %>
-        <div class="w-60 md:w-80 h-[24rem] lg:h-[28rem] 2xl:h-[29rem]">          
-          <% if movie.poster_path.present? %>
-            <% poster_url = "https://image.tmdb.org/t/p/original#{movie.poster_path}" %>
-            <%= image_tag poster_url, alt: "#{movie.title} poster", class: "w-full h-full object-cover transition-transform duration-300 group-hover:scale-110" %>
-          <% else %>
-            <%= image_tag 'fallback_poster.jpg', alt: 'No poster available', class: "w-full h-full object-cover" %>
-          <% end %>
-        </div>
-        <div class="absolute inset-0 flex flex-col justify-end p-4 bg-black bg-opacity-50 dark:bg-opacity-70 opacity-0 transition-opacity duration-300 group-hover:opacity-100">
-          <div class="absolute inset-0 bg-gradient-to-t from-[rgba(111,0,255,0.6)] via-[rgba(51,51,255,0.5)] to-[rgba(51,204,255,0)] opacity-0 group-hover:opacity-100 transition-opacity duration-300"></div>
-          <h3 class="relative text-lg font-semibold text-white transform translate-y-4 transition-transform duration-300 group-hover:translate-y-0 z-10"><%= movie.title.presence || "Untitled" %></h3>
-          <p class="relative text-sm text-gray-300 dark:text-gray-400 transform translate-y-4 transition-transform duration-300 group-hover:translate-y-0 z-10"><%= movie.release_year.presence || "Unknown Year" %></p>
-          <p class="relative text-sm text-gray-300 dark:text-gray-400 transform translate-y-4 transition-transform duration-300 group-hover:translate-y-0 z-10">
-            <%= movie.genres.any? ? movie.genres.map(&:name).join(', ') : "Unknown Genre" %> 
-          </p>
-        </div>
-      <% end %>
-    <% end %>
-  </div>
-</div>
-
-<h2 class="text-2xl font-bold text-white mt-12">In Theaters Soon</h2>
-<div class="relative">
-  <span class="scroll-arrow left-arrow inline-flex items-center justify-center h-12 w-12 rounded-full border border-white bg-slate-900">
-    &lt;
-  </span>
-
-  <span class="scroll-arrow right-arrow inline-flex items-center justify-center h-12 w-12 rounded-full border border-white bg-slate-900">
-    &gt;
-  </span>
-
- <div class="flex overflow-x-auto gap-8 mt-4 pb-4 hide-scrollbar" id="upcoming-movies-container">
-    <% @upcoming_movies.reject { |upcoming| @popular_movies.map(&:id).include?(upcoming.id) || @random_movies.map(&:id).include?(upcoming.id) }.each do |movie| %>
-      <%= link_to content_path(movie.id), class: "relative group flex-none rounded-lg overflow-hidden shadow-lg transition-transform duration-300 dark:shadow-xl" do %>
-        <div class="w-60 md:w-80 h-[24rem] lg:h-[28rem] 2xl:h-[29rem]">          
-          <% if movie.poster_path.present? %>
-            <% poster_url = "https://image.tmdb.org/t/p/original#{movie.poster_path}" %>
-            <%= image_tag poster_url, alt: "#{movie.title} poster", class: "w-full h-full object-cover transition-transform duration-300 group-hover:scale-110" %>
-          <% else %>
-            <%= image_tag 'fallback_poster.jpg', alt: 'No poster available', class: "w-full h-full object-cover" %>
-          <% end %>
-        </div>
-        <div class="absolute inset-0 flex flex-col justify-end p-4 bg-black bg-opacity-50 dark:bg-opacity-70 opacity-0 transition-opacity duration-300 group-hover:opacity-100">
-          <div class="absolute inset-0 bg-gradient-to-t from-[rgba(111,0,255,0.6)] via-[rgba(51,51,255,0.5)] to-[rgba(51,204,255,0)] opacity-0 group-hover:opacity-100 transition-opacity duration-300"></div>
-          <h3 class="relative text-lg font-semibold text-white transform translate-y-4 transition-transform duration-300 group-hover:translate-y-0 z-10"><%= movie.title.presence || "Untitled" %></h3>
-          <p class="relative text-sm text-gray-300 dark:text-gray-400 transform translate-y-4 transition-transform duration-300 group-hover:translate-y-0 z-10"><%= movie.release_year.presence || "Unknown Year" %></p>
-          <p class="relative text-sm text-gray-300 dark:text-gray-400 transform translate-y-4 transition-transform duration-300 group-hover:translate-y-0 z-10">
-            <%= movie.genres.any? ? movie.genres.map(&:name).join(', ') : "Unknown Genre" %>
-          </p>
-        </div>
-      <% end %>
-    <% end %>
-  </div>
-</div> -->
 
 
 
@@ -319,6 +253,16 @@
     text-shadow: 0 0 4px rgba(226, 203, 255, 0.3),
                  0 0 8px rgba(57, 59, 178, 0.1);
   }
+
+  .glowing-title-hero {
+    
+    background: linear-gradient(to right, #FFFBFF, #393BB2); 
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent; 
+    text-shadow: 0 0 4px rgba(226, 203, 255, 0.3),
+                 0 0 8px rgba(57, 59, 178, 0.1);
+  }
+
   .glowing-subtitle {
     background: linear-gradient(to right, #FFFBFF, #393BB2);
     -webkit-background-clip: text;
