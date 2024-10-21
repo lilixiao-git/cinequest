@@ -1,60 +1,88 @@
 require 'open-uri'
 
-# Clear previous data
+ActorsContent.delete_all
+DirectorsContent.delete_all
+Badge.delete_all
+Actor.delete_all
+Director.delete_all
+ContentGenre.destroy_all
+WatchedContent.destroy_all
+Genre.delete_all
+Review.delete_all
+Content.delete_all
 WatchlistItem.destroy_all
-Content.destroy_all
-Genre.destroy_all
 
-# Initialize TMDB service
 tmdb_service = TmdbService.new
 config = Tmdb::Configuration.get
 base_url = config.images.base_url
 
-# Seed movies from TMDB
-def seed_movie(movie_data, base_url)
+def seed_movie(movie_data, base_url, tmdb_service)
   return unless movie_data
 
-  content = Content.find_or_initialize_by(tmdb_id: movie_data.id)
-  content.title = movie_data.title
-  content.description = movie_data.overview
-  content.release_year = movie_data.release_date&.split('-')&.first
-  content.content_type = 'movie'
-  content.poster_path = movie_data.poster_path
+  content = Content.find_or_initialize_by(tmdb_id: movie_data.id) do |c|
+    c.title = movie_data.title
+    c.description = movie_data.overview
+    c.release_year = movie_data.release_date&.split('-')&.first
+    c.content_type = 'movie'
+    c.poster_path = movie_data.poster_path
+  end
 
-  directors = Tmdb::Movie.director(movie_data.id)
-  director_name = directors.first&.name || 'Unknown Director'
-  top_actors = TmdbService.new.fetch_top_actors(movie_data.id)
+  detailed_movie_data = tmdb_service.fetch_movies([ movie_data.id ]).first
 
-  movie_ratings = Tmdb::Movie.detail(movie_data.id)
-  tmdb_rating = movie_ratings['vote_average']
+  # Assign genres from detailed movie data
+  if detailed_movie_data.genres.present?
+    genres = detailed_movie_data.genres.map do |genre_data|
+      Genre.find_or_create_by(tmdb_id: genre_data[:id]) do |g|
+        g.name = genre_data[:name]
+      end
+    end
+    content.genres = genres  # Assign the genres to the content
+  end
 
-  content.director = director_name
-  content.actors = top_actors.join(', ') || 'Unknown Actors'
-  content.tmdb_rating = tmdb_rating
-
-  if content.save
-    puts "Created/Updated: #{content.title}"
-    puts "Director: #{content.director}"
-
-    # Fetch movie details including genres
-    movie_details = Tmdb::Movie.detail(movie_data.id)
-    genres = movie_details['genres'] # This gives you an array of genre hashes
-
-    genres.each do |genre|
-      genre_record = Genre.find_or_create_by(name: genre['name'])
-      content.genres << genre_record unless content.genres.include?(genre_record)
+  director_data = detailed_movie_data.director
+  if director_data && director_data[:id]
+    director = Director.find_or_initialize_by(name: director_data[:name]) do |d|
+      d.picture = director_data[:picture]
     end
 
-    if content.poster_path
-      poster_url = "#{base_url}w500#{content.poster_path}"
+    director.save unless director.persisted?  # Ensure the director is saved
+
+    content.directors << director unless content.directors.include?(director)
+  else
+    puts "No director found for movie: #{content.title}"
+  end
+
+  top_actors = detailed_movie_data.actors
+  top_actors.each do |actor_data|
+    actor = Actor.find_or_initialize_by(name: actor_data[:name]) do |a|
+      a.picture = tmdb_service.fetch_actor_pic(actor_data[:id])
+    end
+
+    actor.save unless actor.persisted?  # Ensure the actor is saved
+
+    content.actors << actor unless content.actors.include?(actor)
+  end
+
+  if content.poster_path
+    poster_url = "#{base_url}w500#{content.poster_path}"
+    begin
       content.poster_image.attach(io: URI.open(poster_url), filename: "#{content.title.parameterize}.jpg")
       puts "Attached poster for: #{content.title}"
+    rescue => e
+      puts "Failed to attach poster for #{content.title}: #{e.message}"
     end
+  end
+
+  if content.save
+    puts "Created/Updated: #{content.title} with Directors: #{content.directors.map(&:name).join(', ') || 'Unknown'}"
+  else
+    puts "Failed to save content: #{content.errors.full_messages.join(', ')}"
   end
 end
 
-# Seed the top 250 movies
-total_movies_to_seed = 250
+
+
+total_movies_to_seed = 350
 movies_seeded = 0
 page_number = 1
 
@@ -64,7 +92,7 @@ while movies_seeded < total_movies_to_seed
   break if popular_movies_data.empty?
 
   popular_movies_data.each do |movie_data|
-    seed_movie(movie_data, base_url)
+    seed_movie(movie_data, base_url, tmdb_service)
     movies_seeded += 1
     break if movies_seeded >= total_movies_to_seed
   end
@@ -73,3 +101,6 @@ while movies_seeded < total_movies_to_seed
 end
 
 puts "Seeding complete! Total movies seeded: #{movies_seeded}"
+
+
+puts "Updated existing movies with director and actor images."

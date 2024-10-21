@@ -2,14 +2,12 @@ require "themoviedb-api"
 require "open-uri"
 
 class TmdbService
-  def fetch_random_movies
-  end
+  attr_reader :genres
 
   def initialize
     @genres = fetch_all_genres
     puts "Fetched Genres: #{@genres.inspect}"  # Debug output
   end
-
 
   def fetch_all_genres
     Tmdb::Genre.movie_list.map { |g| [ g.id, g.name ] }.to_h
@@ -18,8 +16,10 @@ class TmdbService
   def fetch_popular_movies(page_number = 1)
     movies_data = Tmdb::Movie.popular(page: page_number).results
     movies_data.map do |movie|
+      puts "Movie ID: #{movie.id}, Genre IDs: #{movie.genre_ids.inspect}"  # Debug output
+
       genres = map_genres(movie.genre_ids)
-      puts "Movie ID: #{movie.id}, Genres: #{genres.inspect}"  # Debug output
+      puts "Mapped Genres: #{genres.inspect}"  # Check mapped genres
 
       OpenStruct.new(
         id: movie.id,
@@ -34,7 +34,6 @@ class TmdbService
     end
   end
 
-
   def map_genres(genre_ids)
     genre_ids.map { |id| @genres[id] || "Unknown Genre" }
   end
@@ -43,74 +42,93 @@ class TmdbService
     Tmdb::Movie.latest
   end
 
-  def fetch_movies(movie_ids)
-    movie_ids.map do |id|
-      response = Tmdb::Movie.detail(id)
-      director = fetch_director(id)
+def fetch_movies(movie_ids)
+  movie_ids.map do |id|
+    response = Tmdb::Movie.detail(id)
+    director = fetch_director(id)
+    top_actors = fetch_top_actors(id)
 
-      top_actors = fetch_top_actors(id)
+    OpenStruct.new(
+      id: response.id,
+      title: response.title,
+      overview: response.overview,
+      poster_path: response.poster_path,
+      genre_ids: response.genres.map(&:id),
+      director: director, # Return the whole director hash
+      actors: top_actors # Return the array of actors
+    )
+  end
+end
 
-      OpenStruct.new(
-        id: response.id,
-        title: response.title,
-        overview: response.overview,
-        poster_path: response.poster_path,
-        genre_ids: response.genres.map(&:id),
-        director: director || "Unknown Director",
-        actors: top_actors.join(", ") || "Unknown Actors"
 
-      )
-    end
+def fetch_top_actors(movie_id, limit = 6)
+  cast = Tmdb::Movie.cast(movie_id)
+  top_actors = cast.first(limit).map do |actor|
+    actor_pic = fetch_actor_pic(actor["id"]) || default_actor_picture
+    {
+      id: actor["id"],
+      name: actor["name"],
+      picture: actor_pic
+    }
   end
 
-  def fetch_top_actors(movie_id, limit = 5)
-    cast = Tmdb::Movie.cast(movie_id)
-    top_actors = cast.first(limit).map do |actor|
-      actor_pic = fetch_actor_pic(actor["id"])
-      {
-        id: actor["id"],
-        name: actor["name"],
-        picture: actor_pic
-      }
-    end
+  top_actors.presence || [ { id: nil, name: "Unknown Actor", picture: nil } ]
+end
 
-    top_actors.presence || [ { id: nil, name: "Unknown Actor", picture: nil } ]
-  end
 
-  def fetch_actor_pic(actor_id)
+def fetch_actor_pic(actor_id)
+  begin
     images = Tmdb::Person.images(actor_id)
 
     if images && images["profiles"].present?
       profile_image = images["profiles"].first
-      profile_image ? profile_image["file_path"] : nil
+      profile_image ? "https://image.tmdb.org/t/p/w500#{profile_image['file_path']}" : nil
     else
       nil
     end
+  rescue Tmdb::Error => e
+    puts "Error fetching actor picture: #{e.message}"
+    nil
   end
+end
 
 
-  def fetch_director(movie_id)
-    directors = Tmdb::Movie.director(movie_id)
-    director = directors.find { |person| person.job == "Director" }
 
-    if director
-      director_pic = fetch_director_pic(director.id)
-      { id: director.id, name: director.name, picture: director_pic }
-    else
-      { id: nil, name: "Unknown Director", picture: nil }
-    end
+
+def fetch_director(movie_id)
+  directors = Tmdb::Movie.director(movie_id)
+  director = directors.find { |person| person.job == "Director" }
+
+  if director
+    director_pic = fetch_director_pic(director.id) || default_director_picture
+    puts "Fetched Director: #{director.name}, Picture URL: #{director_pic}" # Debug output
+    { id: director.id, name: director.name, picture: director_pic }
+  else
+    { id: nil, name: "Unknown Director", picture: default_director_picture }
   end
+end
 
-  def fetch_director_pic(director_id)
+
+
+
+
+def fetch_director_pic(director_id)
+  begin
     images = Tmdb::Person.images(director_id)
 
     if images && images["profiles"].present?
       profile_image = images["profiles"].first
-      profile_image ? profile_image["file_path"] : nil
+      profile_image ? "https://image.tmdb.org/t/p/w500#{profile_image['file_path']}" : nil
     else
       nil
     end
+  rescue Tmdb::Error => e
+    puts "Error fetching director picture: #{e.message}"
+    nil
   end
+end
+
+
 
   def fetch_movie_details(movie_id)
     Tmdb::Movie.detail(movie_id)
@@ -135,4 +153,15 @@ class TmdbService
       actors: actors
     )
   end
+
+
+private
+
+def default_director_picture
+  ActionController::Base.helpers.asset_path("default-director.png")
+end
+
+def default_actor_picture
+  ActionController::Base.helpers.asset_path("headshot-white.png")
+end
 end

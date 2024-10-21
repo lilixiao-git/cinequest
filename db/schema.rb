@@ -10,7 +10,7 @@
 #
 # It's strongly recommended that you check this file into your version control system.
 
-ActiveRecord::Schema[7.2].define(version: 2024_10_18_132549) do
+ActiveRecord::Schema[7.2].define(version: 2024_10_21_163436) do
   # These are extensions that must be enabled in order to support this database
   enable_extension "plpgsql"
 
@@ -42,12 +42,27 @@ ActiveRecord::Schema[7.2].define(version: 2024_10_18_132549) do
     t.index ["blob_id", "variation_digest"], name: "index_active_storage_variant_records_uniqueness", unique: true
   end
 
+  create_table "actors", force: :cascade do |t|
+    t.string "name"
+    t.datetime "created_at", null: false
+    t.datetime "updated_at", null: false
+    t.integer "watch_count"
+    t.string "picture"
+  end
+
+  create_table "actors_contents", id: false, force: :cascade do |t|
+    t.bigint "content_id", null: false
+    t.bigint "actor_id", null: false
+  end
+
   create_table "badges", force: :cascade do |t|
     t.string "name"
     t.text "description"
     t.string "icon"
     t.datetime "created_at", null: false
     t.datetime "updated_at", null: false
+    t.string "badge_type"
+    t.integer "reference_id"
   end
 
   create_table "challenges", force: :cascade do |t|
@@ -107,6 +122,19 @@ ActiveRecord::Schema[7.2].define(version: 2024_10_18_132549) do
     t.index ["tmdb_id"], name: "index_contents_on_tmdb_id", unique: true
   end
 
+  create_table "directors", force: :cascade do |t|
+    t.string "name"
+    t.datetime "created_at", null: false
+    t.datetime "updated_at", null: false
+    t.integer "watch_count"
+    t.string "picture"
+  end
+
+  create_table "directors_contents", id: false, force: :cascade do |t|
+    t.bigint "content_id", null: false
+    t.bigint "director_id", null: false
+  end
+
   create_table "discussions", force: :cascade do |t|
     t.bigint "content_id"
     t.bigint "user_id"
@@ -131,6 +159,7 @@ ActiveRecord::Schema[7.2].define(version: 2024_10_18_132549) do
     t.string "name"
     t.datetime "created_at", null: false
     t.datetime "updated_at", null: false
+    t.integer "watch_count"
     t.index ["name"], name: "index_genres_on_name", unique: true
   end
 
@@ -200,6 +229,15 @@ ActiveRecord::Schema[7.2].define(version: 2024_10_18_132549) do
     t.datetime "updated_at", null: false
   end
 
+  create_table "watched_contents", force: :cascade do |t|
+    t.bigint "user_id", null: false
+    t.bigint "content_id", null: false
+    t.datetime "created_at", null: false
+    t.datetime "updated_at", null: false
+    t.index ["content_id"], name: "index_watched_contents_on_content_id"
+    t.index ["user_id"], name: "index_watched_contents_on_user_id"
+  end
+
   create_table "watchlist_items", force: :cascade do |t|
     t.bigint "user_id"
     t.bigint "content_id"
@@ -229,6 +267,8 @@ ActiveRecord::Schema[7.2].define(version: 2024_10_18_132549) do
   add_foreign_key "user_badges", "users"
   add_foreign_key "user_challenges", "challenges"
   add_foreign_key "user_challenges", "users"
+  add_foreign_key "watched_contents", "contents"
+  add_foreign_key "watched_contents", "users"
   add_foreign_key "watchlist_items", "contents"
   add_foreign_key "watchlist_items", "users"
 end

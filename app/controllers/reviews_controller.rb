@@ -20,12 +20,21 @@ class ReviewsController < ApplicationController
     @review.user = current_user
 
     if @review.save
+      WatchedContent.find_or_create_by(user: current_user, content: @content)
+      update_counters(@content)
+
+      # Award badges for genres, actors, and directors
+      UserBadge.check_and_award_badges(current_user, @content)
+
       respond_to do |format|
         format.html { redirect_to @content, notice: "Review was successfully created." }
-        format.js   # This will look for create.js.erb
+        format.js
       end
     else
-      render :new, status: :unprocessable_entity
+      respond_to do |format|
+        format.html { render :new, status: :unprocessable_entity }
+        format.js { render json: { errors: @review.errors.full_messages }, status: :unprocessable_entity }
+      end
     end
   end
 
@@ -48,7 +57,7 @@ class ReviewsController < ApplicationController
   private
 
   def review_params
-    params.require(:review).permit(:user_id, :content_id, :rating, :comment)
+    params.require(:review).permit(:content_id, :rating, :comment)
   end
 
   def set_review
@@ -58,5 +67,24 @@ class ReviewsController < ApplicationController
   def set_content
     @content = Content.find(params[:content_id])
   end
-  
+
+  def update_counters(content)
+    content.actors.each do |actor|
+      puts "Before increment: #{actor.watch_count}"
+      actor.increment!(:watch_count)
+      puts "After increment: #{actor.watch_count}"
+    end
+
+    content.directors.each do |director|
+      puts "Before increment: #{director.watch_count}"
+      director.increment!(:watch_count)
+      puts "After increment: #{director.watch_count}"
+    end
+
+    content.genres.each do |genre|
+      puts "Before increment: #{genre.watch_count}"
+      genre.increment!(:watch_count)
+      puts "After increment: #{genre.watch_count}"
+    end
+  end
 end
