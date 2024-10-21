@@ -36,14 +36,7 @@ class HomeController < ApplicationController
     movies.map do |movie_data|
       Rails.logger.debug("Movie Data: #{movie_data.inspect}")
 
-      movie = Content.find_or_initialize_by(tmdb_id: movie_data.id) do |m|
-        m.title = movie_data.title
-        m.release_date = movie_data.release_date
-        m.poster_path = movie_data.poster_path
-        m.overview = movie_data.overview
-      end
-      movie.save if movie.new_record?
-      movie
+      movie = Content.find_or_initialize_by(tmdb_id: movie_data.id)
     end.first(limit)
   end
 
