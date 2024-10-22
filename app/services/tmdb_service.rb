@@ -129,6 +129,28 @@ def fetch_director_pic(director_id)
 end
 
 
+def fetch_movie_videos(movie_id)
+  url = URI("https://api.themoviedb.org/3/movie/#{movie_id}/videos?language=en-US")
+  api_key = ENV["TMDB_API_KEY"]
+
+  http = Net::HTTP.new(url.host, url.port)
+  http.use_ssl = true
+
+  request = Net::HTTP::Get.new(url)
+  request["accept"] = "application/json"
+  request["Authorization"] = "Bearer #{api_key}"
+
+  response = http.request(request)
+
+  if response.is_a?(Net::HTTPSuccess)
+    videos = JSON.parse(response.body)
+    videos["results"]
+  else
+    puts "Error fetching videos: #{response.message}"
+    []
+  end
+end
+
 
   def fetch_movie_details(movie_id)
     Tmdb::Movie.detail(movie_id)
