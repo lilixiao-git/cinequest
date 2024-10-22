@@ -9,13 +9,17 @@ class ContentsController < ApplicationController
   # GET /contents/:id
   def show
     @content = Content.find_by(id: params[:id])
-    @watchlist_item = WatchlistItem.find_by(user_id: current_user.id, content_id: @content.id) if user_signed_in?
 
     if @content.nil?
       @content = fetch_and_create_content_from_tmdb(params[:id])
       return render json: { error: "Content not found." }, status: :not_found if @content.nil?
     else
       fetch_missing_associations(@content)
+    end
+
+    if user_signed_in?
+      # Check if @content is still nil before accessing its id
+      @watchlist_item = WatchlistItem.find_by(user_id: current_user.id, content_id: @content.id)
     end
 
     @reviews = @content.reviews.includes(:user).order(created_at: :desc)
@@ -29,7 +33,6 @@ class ContentsController < ApplicationController
 
     watched_contents = WatchedContent.where(user: current_user).includes(content: [ :actors, :directors ])
 
-
     @actors.each do |actor|
       @watched_films_count[actor.id] = watched_contents.joins(content: :actors)
                                                        .where(actors: { id: actor.id })
@@ -42,6 +45,7 @@ class ContentsController < ApplicationController
                                                           .count
     end
   end
+
 
 
   # POST /contents
