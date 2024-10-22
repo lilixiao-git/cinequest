@@ -1,0 +1,8 @@
+<% if @content %>
+  <%= turbo_stream.replace "icon-#{@content.id}" do %>
+    <i class="fa-regular fa-bookmark" id="icon-<%= @content.id %>"></i>
+  <% end %>
+<% else %>
+  <% Rails.logger.error("Content is nil for the destroyed watchlist item.") %>
+  <!-- Optionally, handle the case when @content is nil, such as showing a message or rendering a different state -->
+<% end %>

@@ -17,6 +17,21 @@ class WatchlistItemsController < ApplicationController
     Rails.logger.info("Params: #{params.inspect}")
 
     @content = Content.find_by(id: watchlist_item_params[:content_id])
+    existing_item = current_user.watchlist_items.find_by(content: @content)
+
+    if existing_item
+      existing_item.destroy
+
+      respond_to do |format|
+        format.turbo_stream do
+          render turbo_stream: turbo_stream.replace("icon-#{@content.id}",
+            inline: "<i class='fa-regular fa-bookmark' id='icon-#{@content.id}'></i>"
+          )
+        end
+        format.html { redirect_to watchlist_items_path, notice: "Watchlist item removed." }
+      end
+      return
+    end
 
     unless @content
       tmdb_service = TmdbService.new
@@ -68,13 +83,13 @@ class WatchlistItemsController < ApplicationController
     )
 
     if @watchlist_item.save
-      Rails.logger.info("Watchlist item created: #{@watchlist_item.inspect}") # Add this line
+      Rails.logger.info("Watchlist item created: #{@watchlist_item.inspect}")
       respond_to do |format|
-        format.turbo_stream   # This will look for create.turbo_stream.erb
+        format.turbo_stream
         format.html { redirect_to watchlist_items_path, notice: "Content successfully added to watchlist." }
       end
     else
-      Rails.logger.error("Failed to create watchlist item: #{@watchlist_item.errors.full_messages.join(', ')}") # Add this line
+      Rails.logger.error("Failed to create watchlist item: #{@watchlist_item.errors.full_messages.join(', ')}")
       respond_to do |format|
         format.turbo_stream { render turbo_stream: turbo_stream.append("watchlist-items", partial: "watchlist_items/item", locals: { watchlist_item: @watchlist_item }) }
         format.html { redirect_back fallback_location: root_path, alert: "Failed to add to watchlist." }
@@ -91,14 +106,23 @@ class WatchlistItemsController < ApplicationController
   end
 
   def destroy
-    content = @watchlist_item.content
+    existing_item = WatchlistItem.find(params[:id])
+    @content = existing_item.content
 
-    @watchlist_item.destroy
+    existing_item.destroy
 
-    Rails.logger.info("Watchlist item for content '#{content.title}' removed from user's watchlist.")
-
-    redirect_to watchlist_items_url, notice: "Watchlist item was successfully removed."
+    respond_to do |format|
+      format.turbo_stream do
+        render turbo_stream: turbo_stream.remove("watchlist-item-#{existing_item.id}")
+      end
+      format.html { redirect_to watchlist_items_url, notice: "Watchlist item was successfully removed." }
+    end
   end
+
+
+
+
+
 
   private
 

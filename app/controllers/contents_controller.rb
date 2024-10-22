@@ -9,6 +9,7 @@ class ContentsController < ApplicationController
   # GET /contents/:id
   def show
     @content = Content.find_by(id: params[:id])
+    @watchlist_item = WatchlistItem.find_by(user_id: current_user.id, content_id: @content.id) if user_signed_in?
 
     if @content.nil?
       # If content is not found locally, fetch it from TMDB and create a new record
