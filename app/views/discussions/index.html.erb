@@ -1,18 +1,19 @@
-<div class="relative flex items-center justify-center px-8 py-16 h-[24rem] overflow-hidden bg-cover bg-center" style="background-image: url(<%= asset_path('community_banner.jpg') %>);">
+<div class="relative flex items-center justify-center px-8 py-16 h-[26rem] overflow-hidden bg-cover bg-center" style="background-image: url(<%= asset_path('community_banner.jpg') %>);">
   <div class="absolute inset-0 bg-gradient-to-b from-slate-900/70 to-gray-900/40 z-10"></div>
   <div class="relative z-20 text-center mx-auto">
-    <h1 class="text-5xl font-bold text-white">A community of makers that learn and grow together</h1>
-    <p class="mt-4 text-lg text-gray-300">Join discussions with fellow cinephiles. Share, learn, and grow!</p>
+    <!-- Apply glowing title hero style -->
+    <h1 class="glowing-title-hero text-5xl font-bold">A Community of Creators Sharing Stories and Insights</h1>
+    <p class="glowing-subtitle mt-4 text-lg">Join vibrant discussions with fellow cinephiles. Share your passion, learn, and grow!</p>
   </div>
 </div>
-
 
 <!-- Main Discussion Board -->
 <div class="container mx-auto px-8 py-12 lg:flex lg:space-x-8">
   <!-- Leftside - Discussion Boards -->
   <div class="w-full lg:w-2/3">
     <div class="flex justify-between items-center mb-8">
-      <h2 class="text-3xl text-white font-bold">Discussions Boards</h2>
+      <!-- Apply the glowing title style -->
+      <h2 class="glowing-title text-3xl font-bold">Discussions Boards</h2>
 
       <%= link_to new_discussion_path, class: "relative inline-flex h-12 overflow-hidden rounded-full p-[1px] focus:outline-none focus:ring-2 focus:ring-slate-400 focus:ring-offset-2 focus:ring-offset-slate-50" do %>
         <span class="absolute inset-[-1000%] animate-[spin_2s_linear_infinite] bg-[conic-gradient(from_90deg_at_50%_50%,#E2CBFF_0%,#393BB2_50%,#E2CBFF_100%)]"></span>
@@ -28,7 +29,7 @@
         <div class="bg-gray-800 p-6 rounded-lg shadow-lg relative">
           <div class="flex items-center justify-between">
             <h3 class="text-2xl text-white font-semibold">
-              <%= link_to discussion.title, discussion_path(discussion), class: 'hover:text-purple-400' %>
+              <%= link_to discussion.title, discussion_path(discussion), class: 'text-white hover:text-purple-200 transition duration-300' %>
             </h3>
             <span class="text-gray-400 text-sm">
               <%= discussion.comments.count %> Comments
@@ -40,7 +41,7 @@
           <div class="mt-4 flex items-center space-x-2 text-gray-400 text-sm">
             <span>Started by <%= discussion.user.username %></span>
             <span>&middot;</span>
-            <span><%= discussion.created_at.strftime("%B %d, %Y") %></span>
+            <span><%= discussion.created_at.strftime("%B %d, %Y at %I:%M %p") %></span>
           </div>
 
           <!-- Avatars of Users Involved -->
