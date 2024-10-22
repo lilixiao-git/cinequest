@@ -18,6 +18,11 @@ class User < ApplicationRecord
   has_many :messages
   has_many :discussion_users
   has_many :discussions, through: :discussion_users
+  has_many :user_watch_party_participants
+  has_many :created_watch_parties, class_name: "WatchParty", foreign_key: "user_id"
+  # This defines the relationship with watch parties the user has joined
+  has_many :user_watch_party_participants, dependent: :destroy
+  has_many :joined_watch_parties, through: :user_watch_party_participants, source: :watch_party
 
   has_one_attached :avatar
 

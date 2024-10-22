@@ -90,6 +90,17 @@ class WatchPartiesController < ApplicationController
     end
   end
 
+
+  # Assuming the user is joining the watch party
+  def join
+    @watch_party = WatchParty.find(params[:id])
+    unless @watch_party.participants.include?(current_user)
+      @watch_party.participants << current_user
+    end
+    redirect_to @watch_party, notice: "You've successfully joined the Watch Party!"
+  end
+
+
   private
 
   def watch_party_params

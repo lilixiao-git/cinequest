@@ -45,8 +45,13 @@ Rails.application.routes.draw do
   resources :challenges, only: [ :index, :show ]
   resources :user_challenges, only: [ :index ]
 
+  # config/routes.rb
   resources :watch_parties do
+    member do
+      post 'join'
+    end
     resources :messages, only: [:create]
   end
-  
+
+
   end
