@@ -88,7 +88,7 @@ def seed_movie(movie_data, base_url, tmdb_service)
 end
 
 
-total_movies_to_seed = 550
+total_movies_to_seed = 13550
 movies_seeded = 0
 page_number = 1
 
