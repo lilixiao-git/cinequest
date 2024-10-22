@@ -27,8 +27,8 @@
   <% end %>
 
   <% if @content.tmdb_rating.present? %>
-    <div class="absolute bottom-[-1.5rem] right-[-1.5rem] w-16 h-16 bg-gradient-to-r from-purple-900 to-blue-900
-  border-purple-600/30 text-white rounded-2xl flex items-center justify-center shadow-lg text-lg font-bold">
+    <div class="absolute bottom-[-1rem] right-[-1rem] w-12 h-12 bg-gradient-to-r from-purple-900 to-blue-900
+  border-purple-600/30 text-white rounded-xl flex items-center justify-center shadow-lg text-lg font-bold">
       <span class="drop-shadow-md">
         <% if @content.tmdb_rating.present? %>
         <%= @content.tmdb_rating.round(1) %>
@@ -73,12 +73,20 @@
         </span>
       <% end %>
 
-      <%= button_to watchlist_items_path(watchlist_item: { content_id: @content.id }), method: :post, class: "relative inline-flex h-12 overflow-hidden rounded-full p-[1px] focus:outline-none focus:ring-2 focus:ring-slate-400 focus:ring-offset-2 focus:ring-offset-slate-50" do %>
-        <span class="absolute inset-[-1000%] animate-[spin_2s_linear_infinite] bg-[conic-gradient(from_90deg_at_50%_50%,#E2CBFF_0%,#393BB2_50%,#E2CBFF_100%)]"></span>
-        <span class="inline-flex h-full w-full cursor-pointer items-center justify-center rounded-full bg-slate-950 px-6 py-4 text-sm font-medium text-white backdrop-blur-3xl">
-          <i class="fa-regular fa-bookmark"></i>
-        </span>
-      <% end %>
+      <%= button_to watchlist_items_path(watchlist_item: { content_id: @content.id }), method: :post, data: { turbo: true }, class: "relative inline-flex h-12 overflow-hidden rounded-full p-[1px] focus:outline-none focus:ring-2 focus:ring-slate-400 focus:ring-offset-2 focus:ring-offset-slate-50", id: "toggle-watchlist-#{@content.id}" do %>
+  <span class="absolute inset-[-1000%] animate-[spin_2s_linear_infinite] bg-[conic-gradient(from_90deg_at_50%_50%,#E2CBFF_0%,#393BB2_50%,#E2CBFF_100%)]"></span>
+  <span class="inline-flex h-full w-full cursor-pointer items-center justify-center rounded-full bg-slate-950 px-6 py-4 text-sm font-medium text-white backdrop-blur-3xl">
+    <i class="fa-regular fa-bookmark" id="icon-<%= @content.id %>"></i>
+  </span>
+<% end %>
+
+
+
+
+
+
+
+
     </div>
 
     </div>

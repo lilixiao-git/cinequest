@@ -1,12 +1,11 @@
 class WatchlistItemsController < ApplicationController
-  before_action :set_watchlist_item, only: [:show, :edit, :update, :destroy]
+  before_action :set_watchlist_item, only: [ :show, :edit, :update, :destroy ]
 
   def index
     @watchlist_items = current_user.watchlist_items.includes(:content)
   end
 
   def show
-
   end
 
 
@@ -34,7 +33,7 @@ class WatchlistItemsController < ApplicationController
             release_year: tmdb_movie.release_date[0..3],
             description: tmdb_movie.overview,
             director: director,
-            actors: actors.join(', '),
+            actors: actors.join(", "),
             poster_path: tmdb_movie.poster_path,
             tmdb_rating: tmdb_movie.vote_average,
             content_type: "movie"
@@ -49,7 +48,7 @@ class WatchlistItemsController < ApplicationController
             Rails.logger.info("New content saved: #{@content.inspect}")
           else
             Rails.logger.error("Failed to save content: #{@content.errors.full_messages}")
-            redirect_back fallback_location: root_path, alert: 'Failed to save content.' and return
+            redirect_back fallback_location: root_path, alert: "Failed to save content." and return
           end
         else
           flash[:alert] = "Movie not found."
@@ -65,20 +64,27 @@ class WatchlistItemsController < ApplicationController
     @watchlist_item = WatchlistItem.new(
       user: current_user,
       content: @content,
-      status: 'pending'
+      status: "pending"
     )
 
     if @watchlist_item.save
-      redirect_to watchlist_items_path, notice: 'Content successfully added to watchlist.'
+      Rails.logger.info("Watchlist item created: #{@watchlist_item.inspect}") # Add this line
+      respond_to do |format|
+        format.turbo_stream   # This will look for create.turbo_stream.erb
+        format.html { redirect_to watchlist_items_path, notice: "Content successfully added to watchlist." }
+      end
     else
-      Rails.logger.error(@watchlist_item.errors.full_messages)
-      redirect_back fallback_location: root_path, alert: 'Failed to add to watchlist.'
+      Rails.logger.error("Failed to create watchlist item: #{@watchlist_item.errors.full_messages.join(', ')}") # Add this line
+      respond_to do |format|
+        format.turbo_stream { render turbo_stream: turbo_stream.append("watchlist-items", partial: "watchlist_items/item", locals: { watchlist_item: @watchlist_item }) }
+        format.html { redirect_back fallback_location: root_path, alert: "Failed to add to watchlist." }
+      end
     end
   end
 
   def update
     if @watchlist_item.update(watchlist_item_params)
-      redirect_to @watchlist_item, notice: 'Watchlist item was successfully updated.'
+      redirect_to @watchlist_item, notice: "Watchlist item was successfully updated."
     else
       render :edit
     end
@@ -91,7 +97,7 @@ class WatchlistItemsController < ApplicationController
 
     Rails.logger.info("Watchlist item for content '#{content.title}' removed from user's watchlist.")
 
-    redirect_to watchlist_items_url, notice: 'Watchlist item was successfully removed.'
+    redirect_to watchlist_items_url, notice: "Watchlist item was successfully removed."
   end
 
   private

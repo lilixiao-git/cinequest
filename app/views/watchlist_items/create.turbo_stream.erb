@@ -1,0 +1,11 @@
+<% if @watchlist_item.persisted? %>
+  <%= turbo_stream.replace "icon-#{@content.id}" do %>
+    <i class="fa-solid fa-bookmark" id="icon-<%= @content.id %>"></i>
+  <% end %>
+  <script>
+    console.log("Watchlist item added:", <%= @watchlist_item.to_json %>);
+    console.log("Icon for content ID replaced:", "<%= @content.id %>");
+  </script>
+<% else %>
+  <%= turbo_stream.append "watchlist-items", partial: "watchlist_items/item", locals: { watchlist_item: @watchlist_item } %>
+<% end %>
