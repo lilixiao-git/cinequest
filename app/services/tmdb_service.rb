@@ -61,7 +61,7 @@ def fetch_movies(movie_ids)
 end
 
 
-def fetch_top_actors(movie_id, limit = 6)
+def fetch_top_actors(movie_id, limit = 8)
   cast = Tmdb::Movie.cast(movie_id)
   top_actors = cast.first(limit).map do |actor|
     actor_pic = fetch_actor_pic(actor["id"]) || default_actor_picture

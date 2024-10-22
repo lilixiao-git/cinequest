@@ -41,6 +41,9 @@ Rails.application.routes.draw do
   resources :discussions do
     resources :comments, only: [ :create ]
   end
+  get "genres/:id/movies", to: "genres#movies", as: "movies_by_genre"
+  get "directors/:id/movies", to: "directors#movies", as: "movies_by_director"
+  get "actors/:id/movies", to: "actors#movies", as: "movies_by_actor"
 
   resources :challenges, only: [ :index, :show ]
   resources :user_challenges, only: [ :index ]

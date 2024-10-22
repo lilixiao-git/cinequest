@@ -1,0 +1,22 @@
+<h2 class="text-2xl font-bold text-white mt-12 mx-12">Movies in <%= @genre.name %></h2>
+
+<div class="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-3 lg:grid-cols-4 gap-8 my-6 mx-12">
+  <% @movies.each do |movie| %>
+    <%= link_to content_path(movie.id), class: "relative group flex-none rounded-lg overflow-hidden shadow-lg transition-transform duration-300 dark:shadow-xl" do %>
+      <div class="w-full h-[24rem] lg:h-[28rem] 2xl:h-[29rem]">
+        <%= image_tag "#{Tmdb::Configuration.get.images.base_url}w500#{movie.poster_path}", alt: "#{movie.title}", class: "w-full h-full object-cover transition-transform duration-300 group-hover:scale-110" %>
+      </div>
+      <div class="absolute inset-0 flex flex-col justify-end p-4 bg-black bg-opacity-50 dark:bg-opacity-70 opacity-0 transition-opacity duration-300 group-hover:opacity-100">
+        <div class="absolute inset-0 bg-gradient-to-t from-[rgba(111,0,255,0.6)] via-[rgba(51,51,255,0.5)] to-[rgba(51,204,255,0)] opacity-0 group-hover:opacity-100 transition-opacity duration-300"></div>
+        
+        <h3 class="relative text-lg font-semibold  text-white transform translate-y-6 transition-transform duration-300 group-hover:translate-y-0 z-10">
+          <%= movie.title.presence || "Unknown Movie" %>
+        </h3>
+        
+        <p class="relative text-md text-gray-200  transform translate-y-6 transition-transform duration-300 group-hover:translate-y-0 z-10">
+          <%= movie.description.truncate(550) %>
+        </p>
+      </div>
+    <% end %>
+  <% end %>
+</div>

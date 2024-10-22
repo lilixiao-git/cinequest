@@ -1,9 +1,25 @@
 class WatchlistItemsController < ApplicationController
-  before_action :set_watchlist_item, only: [ :show, :edit, :update, :destroy ]
-
   def index
-    @watchlist_items = current_user.watchlist_items.includes(:content)
+    @watchlist_items = current_user.watchlist_items.includes(content: [ :actors, :directors ])
+@genres = Genre.where(name: [ "Action", "Animation", "Science Fiction", "Comedy", "Drama", "Documentary", "Adventure", "Fantasy", "Horror" ])
+
+@directors = Director.joins(:directors_contents)
+                     .joins(:contents)
+                     .where("contents.tmdb_rating >= ?", 8.2)
+                     .group("directors.id")
+                     .order("RANDOM()")
+                     .limit(20)
+
+@actors = Actor.joins(:actors_contents)
+               .joins(:contents)
+               .where("contents.tmdb_rating >= ?", 8.2)
+               .group("actors.id")
+               .order("RANDOM()")
+               .limit(20)
   end
+
+
+
 
   def show
   end

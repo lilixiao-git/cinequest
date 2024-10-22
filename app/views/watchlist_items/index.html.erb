@@ -30,51 +30,132 @@
       </div>
     </div>
 
-   <div class="col-span-3 grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-6">
-  <% @watchlist_items.each do |item| %>
-    <div id="watchlist-item-<%= item.id %>" class="relative p-[2px] h-full rounded-lg hover:bg-[conic-gradient(from_90deg_at_50%_50%,#E2CBFF_0%,#393BB2_50%,#E2CBFF_100%)] transition duration-300">
-      <div class="bg-gray-800 h-full p-4 border border-transparent rounded-lg shadow-lg hover:shadow-xl">
-        <% if item.content.poster_path.present? %>
-          <% poster_size = "w500" %>
-          <% poster_url = "#{Tmdb::Configuration.get.images.secure_base_url}#{poster_size}#{item.content.poster_path}" %>
-          <img src="<%= poster_url %>" alt="<%= item.content.title %> Poster" class="bg-gray-300 w-full h-72 rounded-lg mb-4 object-cover">
-        <% else %>
-          <div class="bg-gray-300 h-40 rounded-lg mb-4"></div>
-        <% end %>
+    <div class="col-span-3 grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-6">
+      <% @watchlist_items.each do |item| %>
+        <div id="watchlist-item-<%= item.id %>" class="relative p-[2px] h-full rounded-lg hover:bg-[conic-gradient(from_90deg_at_50%_50%,#E2CBFF_0%,#393BB2_50%,#E2CBFF_100%)] transition duration-300">
+          <div class="bg-gray-800 h-full p-4 border border-transparent rounded-lg shadow-lg hover:shadow-xl">
+            <% if item.content.poster_path.present? %>
+              <% poster_size = "w500" %>
+              <% poster_url = "#{Tmdb::Configuration.get.images.secure_base_url}#{poster_size}#{item.content.poster_path}" %>
+              <img src="<%= poster_url %>" alt="<%= item.content.title %> Poster" class="bg-gray-300 w-full h-72 rounded-lg mb-4 object-cover">
+            <% else %>
+              <div class="bg-gray-300 h-40 rounded-lg mb-4"></div>
+            <% end %>
 
-        <h4 class="text-lg font-semibold text-white mb-2"><%= item.content.title %></h4>
-        <p class="text-gray-400 mb-2"><%= item.content.genres.map(&:name).join(', ') %> • <%= item.content.release_year %></p>
+            <h4 class="text-lg font-semibold text-white mb-2"><%= item.content.title %></h4>
+            <p class="text-gray-400 mb-2"><%= item.content.genres.map(&:name).join(', ') %> • <%= item.content.release_year %></p>
 
-        <div class="flex items-center space-x-2 mb-4">
-          <span class="text-purple-400">⭐</span>
-          <span class="text-white"><%= item.content.tmdb_rating.round(1) || "N/A" %></span>
+            <div class="flex items-center space-x-2 mb-4">
+              <span class="text-purple-400">⭐</span>
+              <span class="text-white"><%= item.content.tmdb_rating.round(1) || "N/A" %></span>
+            </div>
+
+            <div class="flex space-x-2 justify-between">
+              <button 
+                data-content-id="<%= item.content.id %>" 
+                class="open-review-modal relative inline-flex h-12 overflow-hidden rounded-full p-[1px] mr-2 focus:outline-none focus:ring-2 focus:ring-slate-400 focus:ring-offset-2 focus:ring-offset-slate-50">
+                <span class="absolute inset-[-1000%] animate-[spin_2s_linear_infinite] bg-[conic-gradient(from_90deg_at_50%_50%,#E2CBFF_0%,#393BB2_50%,#E2CBFF_100%)]"></span>
+                <span class="inline-flex h-full w-full cursor-pointer items-center justify-center rounded-full bg-slate-950 px-6 py-3 text-sm font-medium text-white backdrop-blur-3xl">
+                  Watch & Review
+                </span>
+              </button>
+
+              <%= button_to watchlist_item_path(item), method: :delete, data: { turbo_confirm: 'Are you sure?' }, class: "relative inline-flex h-12 overflow-hidden rounded-full p-[1px] mr-2 focus:outline-none focus:ring-2 focus:ring-slate-400 focus:ring-offset-2 focus:ring-offset-slate-50" do %>
+                <span class="absolute inset-[-1000%] animate-[spin_2s_linear_infinite] bg-[conic-gradient(from_90deg_at_50%_50%,#E2CBFF_0%,#393BB2_50%,#E2CBFF_100%)]"></span>
+                <span class="inline-flex h-full w-full cursor-pointer items-center justify-center rounded-full bg-slate-950 px-6 py-3 text-sm font-medium text-white backdrop-blur-3xl">
+                  Remove
+                </span>
+              <% end %>
+            </div>
+          </div>
         </div>
-
-        <div class="flex space-x-2 justify-between">
-          <button 
-            data-content-id="<%= item.content.id %>" 
-            class="open-review-modal relative inline-flex h-12 overflow-hidden rounded-full p-[1px] mr-2 focus:outline-none focus:ring-2 focus:ring-slate-400 focus:ring-offset-2 focus:ring-offset-slate-50">
-            <span class="absolute inset-[-1000%] animate-[spin_2s_linear_infinite] bg-[conic-gradient(from_90deg_at_50%_50%,#E2CBFF_0%,#393BB2_50%,#E2CBFF_100%)]"></span>
-            <span class="inline-flex h-full w-full cursor-pointer items-center justify-center rounded-full bg-slate-950 px-6 py-3 text-sm font-medium text-white backdrop-blur-3xl">
-              Watch & Review
-            </span>
-          </button>
-
-          <%= button_to watchlist_item_path(item), method: :delete, data: { turbo_confirm: 'Are you sure?' }, class: "relative inline-flex h-12 overflow-hidden rounded-full p-[1px] mr-2 focus:outline-none focus:ring-2 focus:ring-slate-400 focus:ring-offset-2 focus:ring-offset-slate-50" do %>
-            <span class="absolute inset-[-1000%] animate-[spin_2s_linear_infinite] bg-[conic-gradient(from_90deg_at_50%_50%,#E2CBFF_0%,#393BB2_50%,#E2CBFF_100%)]"></span>
-            <span class="inline-flex h-full w-full cursor-pointer items-center justify-center rounded-full bg-slate-950 px-6 py-3 text-sm font-medium text-white backdrop-blur-3xl">
-              Remove
-            </span>
-          <% end %>
-        </div>
-      </div>
+      <% end %>
     </div>
-  <% end %>
-</div>
+  </div>
 
+<h2 class="text-2xl font-bold text-white mt-12">Genres</h2>
+<div class="relative">
+  <span class="scroll-arrow left-arrow inline-flex items-center justify-center h-12 w-12 rounded-full border border-white bg-slate-900">
+    &lt;
+  </span>
+
+  <span class="scroll-arrow right-arrow inline-flex items-center justify-center h-12 w-12 rounded-full border border-white bg-slate-900">
+    &gt;
+  </span>
+
+  <div class="flex overflow-x-auto gap-8 mt-4 pb-4 hide-scrollbar" id="genres-container">
+    <% @genres.each do |genre| %>
+      <%= link_to movies_by_genre_path(genre.id), class: "relative group flex-none rounded-lg overflow-hidden shadow-lg transition-transform duration-300 dark:shadow-xl" do %>
+        <div class="w-60 md:w-80 h-[24rem] lg:h-[28rem] 2xl:h-[29rem]">
+          <%= image_tag 'genre_image_placeholder.jpg', alt: "#{genre.name} genre", class: "w-full h-full object-cover transition-transform duration-300 group-hover:scale-110" %>
+        </div>
+        <div class="absolute inset-0 flex flex-col justify-end p-4 bg-black bg-opacity-50 dark:bg-opacity-70 opacity-0 transition-opacity duration-300 group-hover:opacity-100">
+          <div class="absolute inset-0 bg-gradient-to-t from-[rgba(111,0,255,0.6)] via-[rgba(51,51,255,0.5)] to-[rgba(51,204,255,0)] opacity-0 group-hover:opacity-100 transition-opacity duration-300"></div>
+          <h3 class="relative text-lg font-semibold whitespace-pre-wrap text-white transform translate-y-4 transition-transform duration-300 group-hover:translate-y-0 z-10"><%= genre.name.presence || "Unknown Genre" %></h3>
+        </div>
+      <% end %>
+    <% end %>
   </div>
 </div>
 
+<h2 class="text-2xl font-bold text-white mt-12">Directors</h2>
+<div class="relative">
+  <span class="scroll-arrow left-arrow inline-flex items-center justify-center h-12 w-12 rounded-full border border-white bg-slate-900">
+    &lt;
+  </span>
+
+  <span class="scroll-arrow right-arrow inline-flex items-center justify-center h-12 w-12 rounded-full border border-white bg-slate-900">
+    &gt;
+  </span>
+
+  <div class="flex overflow-x-auto gap-8 mt-4 pb-4 hide-scrollbar" id="directors-container">
+    <% @directors.each do |director| %>
+      <% if director.picture_url.present? %>
+        <%= link_to movies_by_director_path(director.id), class: "relative group flex-none rounded-lg overflow-hidden shadow-lg transition-transform duration-300 dark:shadow-xl" do %>
+          <div class="w-60 md:w-80 h-[24rem] lg:h-[28rem] 2xl:h-[29rem]">
+            <%= image_tag director.picture_url, alt: "#{director.name} portrait", class: "w-full h-full object-cover transition-transform duration-300 group-hover:scale-110" %>
+          </div>
+          <div class="absolute inset-0 flex flex-col justify-end p-4 bg-black bg-opacity-50 dark:bg-opacity-70 opacity-0 transition-opacity duration-300 group-hover:opacity-100">
+            <div class="absolute inset-0 bg-gradient-to-t from-[rgba(111,0,255,0.6)] via-[rgba(51,51,255,0.5)] to-[rgba(51,204,255,0)] opacity-0 group-hover:opacity-100 transition-opacity duration-300"></div>
+            <h3 class="relative text-lg font-semibold whitespace-pre-wrap text-white transform translate-y-4 transition-transform duration-300 group-hover:translate-y-0 z-10"><%= director.name.presence || "Unknown Director" %></h3>
+          </div>
+        <% end %>
+      <% end %>
+    <% end %>
+  </div>
+</div>
+
+
+<h2 class="text-2xl font-bold text-white mt-12">Actors</h2>
+<div class="relative">
+  <span class="scroll-arrow left-arrow inline-flex items-center justify-center h-12 w-12 rounded-full border border-white bg-slate-900">
+    &lt;
+  </span>
+
+  <span class="scroll-arrow right-arrow inline-flex items-center justify-center h-12 w-12 rounded-full border border-white bg-slate-900">
+    &gt;
+  </span>
+
+  <div class="flex overflow-x-auto gap-8 mt-4 pb-4 hide-scrollbar" id="actors-container">
+    <% @actors.each do |actor| %>
+      <% if actor.picture_url.present? %>
+        <%= link_to movies_by_actor_path(actor.id), class: "relative group flex-none rounded-lg overflow-hidden shadow-lg transition-transform duration-300 dark:shadow-xl" do %>
+          <div class="w-60 md:w-80 h-[24rem] lg:h-[28rem] 2xl:h-[29rem]">
+            <%= image_tag actor.picture_url, alt: "#{actor.name} portrait", class: "w-full h-full object-cover transition-transform duration-300 group-hover:scale-110" %>
+          </div>
+          <div class="absolute inset-0 flex flex-col justify-end p-4 bg-black bg-opacity-50 dark:bg-opacity-70 opacity-0 transition-opacity duration-300 group-hover:opacity-100">
+            <div class="absolute inset-0 bg-gradient-to-t from-[rgba(111,0,255,0.6)] via-[rgba(51,51,255,0.5)] to-[rgba(51,204,255,0)] opacity-0 group-hover:opacity-100 transition-opacity duration-300"></div>
+            <h3 class="relative text-lg font-semibold whitespace-pre-wrap text-white transform translate-y-4 transition-transform duration-300 group-hover:translate-y-0 z-10"><%= actor.name.presence || "Unknown Actor" %></h3>
+          </div>
+        <% end %>
+      <% end %>
+    <% end %>
+  </div>
+</div>
+
+
+
+</div>
 
 <div id="review-modal" class="fixed inset-0 flex items-center justify-center bg-gray-900 bg-opacity-75 z-30 hidden">
   <div class="bg-gray-800 rounded-lg p-6 w-full max-w-md mx-4 shadow-lg">
@@ -90,47 +171,58 @@
           <span data-value="4" class="star text-gray-400 text-3xl cursor-pointer">&#9733;</span>
           <span data-value="5" class="star text-gray-400 text-3xl cursor-pointer">&#9733;</span>
         </div>
-        <%= f.hidden_field :rating, id: "selected-rating", value: 0 %>
       </div>
 
       <div class="mb-4">
-        <%= f.label :comment, "Your Review", class: "block text-lg font-semibold text-white" %>
-        <%= f.text_area :comment, rows: 4, class: "w-full p-2 border border-gray-600 rounded-lg focus:outline-none focus:ring-2 focus:ring-[#e94560] bg-gray-700 text-white" %>
+        <%= f.label :content, "Your Review", class: "block text-lg font-semibold text-white mb-2" %>
+        <%= f.text_area :content, class: "w-full p-2 bg-gray-700 text-white rounded-lg", placeholder: "Write your review here...", rows: 4 %>
       </div>
 
-      <div class="flex justify-between">
-        <button id="close-review-modal" type="button" class="bg-gray-500 text-white px-4 py-2 rounded-lg shadow hover:bg-gray-600 transition duration-300">Cancel</button>
-
-        <button type="submit" class="p-[3px] relative">
-          <div class="absolute inset-0 bg-gradient-to-r from-indigo-500 to-purple-500 rounded-lg"></div>
-          <div class="px-8 py-2 bg-black rounded-[6px] relative group transition duration-200 text-white hover:bg-transparent">
-            Submit Review
-          </div>
-        </button>
+      <div class="flex justify-end">
+        <%= f.submit "Submit Review", class: "bg-blue-600 hover:bg-blue-700 text-white font-semibold py-2 px-4 rounded-lg" %>
+        <button id="close-review-modal" class="ml-2 bg-red-600 hover:bg-red-700 text-white font-semibold py-2 px-4 rounded-lg">Close</button>
       </div>
     <% end %>
   </div>
 </div>
 
-<script>
-document.addEventListener('turbo:load', () => { 
-  const reviewModal = document.getElementById('review-modal');
-  const openReviewButtons = document.querySelectorAll('.open-review-modal');
-  const closeReviewButton = document.getElementById('close-review-modal');
-  const reviewForm = document.getElementById('review-form');
 
-  openReviewButtons.forEach(button => {
-    button.addEventListener('click', () => {
-      const contentId = button.getAttribute('data-content-id');
-      reviewForm.action = `<%= content_reviews_path(content_id: '__CONTENT_ID__') %>`.replace('__CONTENT_ID__', contentId);
-      reviewModal.classList.remove('hidden');
-    });
-  });
-
-  closeReviewButton.addEventListener('click', () => {
-    reviewModal.classList.add('hidden');
-  });
-});
-</script>
-
-
+<style>
+  .scroll-arrow {
+  display: none;
+}
+@media (min-width: 640px) {
+  .scroll-arrow {
+    display: inline-flex;
+  }
+}
+.hide-scrollbar {
+  -ms-overflow-style: none; /* IE and Edge */
+  scrollbar-width: none; /* Firefox */
+}
+.hide-scrollbar::-webkit-scrollbar {
+  display: none; /* Safari and Chrome */
+}
+.scroll-arrow {
+  position: absolute;
+  top: 50%;
+  transform: translateY(-50%);
+  color: white;
+  padding: 1rem;
+  border-radius: 50%;
+  opacity: 0.6;
+  cursor: pointer;
+  z-index: 30;
+  transition: all 0.1s ease;
+}
+.scroll-arrow:hover {
+  background-color: rgba(0, 0, 0, 0.8);
+  opacity: 1;
+}
+.left-arrow {
+  left: 1rem;
+}
+.right-arrow {
+  right: 1rem;
+}
+</style>
