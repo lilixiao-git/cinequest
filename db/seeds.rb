@@ -12,6 +12,7 @@ Genre.delete_all
 Review.delete_all
 Content.delete_all
 
+
 tmdb_service = TmdbService.new
 config = Tmdb::Configuration.get
 base_url = config.images.base_url
