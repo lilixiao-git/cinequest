@@ -5,6 +5,7 @@ class DiscussionsController < ApplicationController
 
   def index
     @discussions = Discussion.all.order(created_at: :desc)
+    @discussions = Discussion.includes(:comments, :users).all
     @new_discussions = Discussion.order(created_at: :desc).limit(3)
     @popular_discussions = Discussion.joins(:comments).group('discussions.id').order('count(comments.id) DESC').limit(3)
   end
