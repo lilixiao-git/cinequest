@@ -17,15 +17,29 @@
   </div>
 
   <div class="relative lg:absolute inset-0 flex flex-col lg:flex-row items-center px-4 lg:px-24 py-2 z-0">
-    <div class="w-[20rem] md:w-80  md:max-h-[40rem] overflow-hidden mb-4 lg:mb-0">
-      <% if @content&.poster_path.present? %>
-        <% poster_size = "original" %>
-        <% poster_url = "#{Tmdb::Configuration.get.images.secure_base_url}#{poster_size}#{@content.poster_path}" %>
-        <%= image_tag poster_url, alt: @content.title, class: "w-full h-auto max-h-full object-cover rounded-lg shadow-lg" %>
+<div class="w-[20rem] md:w-80 md:max-h-[40rem] mb-4 lg:mb-0 relative">
+  <% if @content&.poster_path.present? %>
+    <% poster_size = "original" %>
+    <% poster_url = "#{Tmdb::Configuration.get.images.secure_base_url}#{poster_size}#{@content.poster_path}" %>
+    <%= image_tag poster_url, alt: @content.title, class: "w-full h-auto max-h-full object-cover rounded-lg shadow-lg" %>
+  <% else %>
+    <%= image_tag "default-movie.png", alt: "Default Poster", class: "w-full h-auto max-h-full object-cover rounded-lg shadow-lg" %>
+  <% end %>
+
+  <% if @content.tmdb_rating.present? %>
+    <div class="absolute bottom-[-1.5rem] right-[-1.5rem] w-16 h-16 bg-gradient-to-r from-purple-900 to-blue-900
+  border-purple-600/30 text-white rounded-2xl flex items-center justify-center shadow-lg text-lg font-bold">
+      <span class="drop-shadow-md">
+        <% if @content.tmdb_rating.present? %>
+        <%= @content.tmdb_rating.round(1) %>
       <% else %>
-        <%= image_tag "default-movie.png", alt: "Default Poster", class: "w-full h-auto max-h-full object-cover rounded-lg shadow-lg" %>
+        N/A
       <% end %>
+      </span>
     </div>
+  <% end %>
+</div>
+
 
     <div class="flex-1 pl-4 xl:pl-8">
       <h2 class="text-2xl lg:text-3xl mt-3 font-bold text-white drop-shadow-xl">
@@ -39,7 +53,9 @@
         <%= @content.release_year %>
       </p>
 
-      <p class="text-gray-300 mt-4 xl:pr-54 drop-shadow-xl">
+
+
+      <p class="text-gray-300 mt-2 xl:pr-54 drop-shadow-xl">
         <%= @content.description %>
       </p>
 
