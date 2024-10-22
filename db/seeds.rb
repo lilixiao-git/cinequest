@@ -1,5 +1,6 @@
 require 'open-uri'
 
+WatchlistItem.destroy_all
 ActorsContent.delete_all
 DirectorsContent.delete_all
 Badge.delete_all
@@ -10,7 +11,6 @@ WatchedContent.destroy_all
 Genre.delete_all
 Review.delete_all
 Content.delete_all
-WatchlistItem.destroy_all
 
 tmdb_service = TmdbService.new
 config = Tmdb::Configuration.get
@@ -25,6 +25,7 @@ def seed_movie(movie_data, base_url, tmdb_service)
     c.release_year = movie_data.release_date&.split('-')&.first
     c.content_type = 'movie'
     c.poster_path = movie_data.poster_path
+    c.tmdb_rating = movie_data.vote_average
   end
 
   detailed_movie_data = tmdb_service.fetch_movies([ movie_data.id ]).first
@@ -86,7 +87,7 @@ def seed_movie(movie_data, base_url, tmdb_service)
 end
 
 
-total_movies_to_seed = 2000
+total_movies_to_seed = 550
 movies_seeded = 0
 page_number = 1
 

@@ -47,7 +47,7 @@
             <p class="text-gray-400 mb-2"><%= item.content.genres.map(&:name).join(', ') %> • <%= item.content.release_year %></p>
 
             <div class="flex items-center space-x-2 mb-4">
-              <span class="text-yellow-500">⭐</span>
+              <span class="text-purple-400">⭐</span>
               <span class="text-white"><%= item.content.tmdb_rating.round(1) || "N/A" %></span>
             </div>
 
