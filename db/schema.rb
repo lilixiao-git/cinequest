@@ -63,6 +63,7 @@ ActiveRecord::Schema[7.2].define(version: 2024_10_22_145911) do
     t.string "icon"
     t.datetime "created_at", null: false
     t.datetime "updated_at", null: false
+    t.integer "director_id"
     t.string "badge_type"
     t.integer "reference_id"
   end
@@ -92,9 +93,7 @@ ActiveRecord::Schema[7.2].define(version: 2024_10_22_145911) do
     t.text "body"
     t.datetime "created_at", null: false
     t.datetime "updated_at", null: false
-    t.integer "parent_id"
     t.index ["discussion_id"], name: "index_comments_on_discussion_id"
-    t.index ["parent_id"], name: "index_comments_on_parent_id"
     t.index ["user_id"], name: "index_comments_on_user_id"
   end
 
@@ -116,6 +115,7 @@ ActiveRecord::Schema[7.2].define(version: 2024_10_22_145911) do
     t.string "poster_path"
     t.datetime "created_at", null: false
     t.datetime "updated_at", null: false
+    t.string "name"
     t.string "director"
     t.text "actors"
     t.decimal "tmdb_rating"
@@ -133,6 +133,7 @@ ActiveRecord::Schema[7.2].define(version: 2024_10_22_145911) do
     t.datetime "updated_at", null: false
     t.integer "watch_count"
     t.string "picture"
+    t.index ["name"], name: "index_directors_on_name", unique: true
   end
 
   create_table "directors_contents", id: false, force: :cascade do |t|
@@ -200,15 +201,6 @@ ActiveRecord::Schema[7.2].define(version: 2024_10_22_145911) do
     t.index ["watch_party_id"], name: "index_messages_on_watch_party_id"
   end
 
-  create_table "questions", force: :cascade do |t|
-    t.text "user_question"
-    t.text "ai_answer"
-    t.datetime "created_at", null: false
-    t.datetime "updated_at", null: false
-    t.bigint "user_id", null: false
-    t.index ["user_id"], name: "index_questions_on_user_id"
-  end
-
   create_table "reviews", force: :cascade do |t|
     t.bigint "user_id"
     t.bigint "content_id"
@@ -216,6 +208,7 @@ ActiveRecord::Schema[7.2].define(version: 2024_10_22_145911) do
     t.text "comment"
     t.datetime "created_at", null: false
     t.datetime "updated_at", null: false
+    t.integer "tmdb_movie_id"
     t.index ["content_id"], name: "index_reviews_on_content_id"
     t.index ["user_id"], name: "index_reviews_on_user_id"
   end
@@ -290,6 +283,7 @@ ActiveRecord::Schema[7.2].define(version: 2024_10_22_145911) do
     t.integer "rating"
     t.datetime "created_at", null: false
     t.datetime "updated_at", null: false
+    t.string "name"
     t.index ["content_id"], name: "index_watchlist_items_on_content_id"
     t.index ["user_id"], name: "index_watchlist_items_on_user_id"
   end
@@ -314,7 +308,6 @@ ActiveRecord::Schema[7.2].define(version: 2024_10_22_145911) do
   add_foreign_key "leaderboards", "users"
   add_foreign_key "messages", "users"
   add_foreign_key "messages", "watch_parties"
-  add_foreign_key "questions", "users"
   add_foreign_key "reviews", "contents"
   add_foreign_key "reviews", "users"
   add_foreign_key "user_badges", "badges"
