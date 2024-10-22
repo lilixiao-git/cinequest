@@ -1,0 +1,8 @@
+<form id="message-form" action="/watch_parties/<%= @watch_party.id %>/messages" accept-charset="UTF-8" method="post" data-turbo="true">
+  <input type="hidden" name="authenticity_token" value="<%= form_authenticity_token %>" autocomplete="off">
+  <div class="mt-4">
+    <textarea placeholder="Type your message here..." rows="2" class="w-full p-3 rounded-lg bg-gray-800 text-white focus:outline-none focus:ring focus:ring-indigo-500" id="chat-input" name="message[body]"></textarea>
+    <input type="submit" name="commit" value="Send" class="hidden" data-disable-with="Sending...">
+  </div>
+</form>
+

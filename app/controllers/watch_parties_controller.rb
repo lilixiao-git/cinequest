@@ -78,17 +78,31 @@ class WatchPartiesController < ApplicationController
     head :ok
   end
 
-  # Handle chat messages
-  def chat
-    @message = @watch_party.messages.build(message_params)
-    @message.user = current_user
-    if @message.save
-      redirect_to watch_party_path(@watch_party), notice: "Message sent!"
-    else
-      @messages = @watch_party.messages.includes(:user)
-      render :show, status: :unprocessable_entity
-    end
+# Handle chat messages
+# Handle chat messages
+def chat
+  @message = @watch_party.messages.build(message_params)
+  @message.user = current_user
+  if @message.save
+    # Broadcast the new message to all connected clients
+    ActionCable.server.broadcast "watch_party_#{@watch_party.id}", {
+      user_avatar: @message.user.avatar.attached? ? url_for(@message.user.avatar) : "default_avatar.png",
+      user_name: @message.user.username,
+      timestamp: @message.created_at.strftime("%Y-%m-%d %H:%M:%S"), # Adjust timestamp format as needed
+      body: @message.body
+    }
+    # Respond with JSON to avoid a page refresh
+    render json: {
+      user_avatar: @message.user.avatar.attached? ? url_for(@message.user.avatar) : "default_avatar.png",
+      user_name: @message.user.username,
+      timestamp: @message.created_at.strftime("%Y-%m-%d %H:%M:%S"), # Adjust timestamp format as needed
+      body: @message.body
+    }, status: :created
+  else
+    render json: { errors: @message.errors.full_messages }, status: :unprocessable_entity
   end
+end
+
 
 
   # Assuming the user is joining the watch party

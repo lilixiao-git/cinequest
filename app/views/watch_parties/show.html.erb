@@ -1,96 +1,53 @@
-
-<div class="relative flex items-center justify-center px-8 py-16 h-[50rem] overflow-hidden bg-cover bg-center">
+<div class="relative flex items-center justify-center px-8 py-4 h-[40rem] overflow-hidden bg-cover bg-center">
   <!-- Background Gradient -->
   <div class="absolute inset-0 bg-gradient-to-b from-slate-900/70 to-gray-900/40 z-10"></div>
 
-  <!-- Responsive YouTube Embedded Video Player -->
-  <div class="relative z-20 text-center w-full h-full" style="padding-bottom: 56.25%; position: relative; height: 0; overflow: hidden;">
-    <iframe
-      src="https://www.youtube.com/embed/q_MaCi7i180"
-      title="YouTube video player"
-      frameborder="0"
-      allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share"
-      allowfullscreen
-      style="position: absolute; top: 0; left: 0; width: 100%; height: 100%;">
+  <div class="flex w-full h-full">
+    <!-- Video Section (2/3) -->
+    <div class="w-2/3 h-full mx-4">
+      <div class="relative z-20 text-center w-full h-full">
+        <iframe 
+          id="video-player" 
+          class="h-[38rem] w-full object-cover rounded-lg"
+          src="<%= @video_source %>" 
+          frameborder="0" 
+          allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture" 
+          allowfullscreen>
+        </iframe>
+      </div>
+    </div>
 
-    </iframe>
-  </div>
+ <div class="w-1/3 h-full z-20 mx-4">
+  <div class="bg-gray-800 p-4 rounded-lg shadow-lg h-full">
+    <h2 class="text-3xl text-white font-bold text-center">Live Chat</h2>
+
+    <div id="chat-box" class="bg-gray-900 p-4 mt-4 rounded-lg h-[26rem] overflow-y-auto">
+  <% @watch_party.messages.each do |message| %>
+    <%= render 'messages/message', message: message %>
+  <% end %>
 </div>
 
 
+    <%= render 'message_form', watch_party: @watch_party %>
+  </div>
+</div>
 
-<!-- Watch Party Details Section -->
+  </div>
+</div>
+
 <div class="container items-center justify-center mx-auto px-8 py-8">
-  <h2 class="text-4xl text-white font-bold mb-4 items-center justify-center"><%= @watch_party.name %></h2>
-  <p class="text-gray-300 text-lg mb-4"><%= @watch_party.description %></p>
-  <p class="text-gray-300 text-lg mb-6">
-    Hosted by: <strong class="text-purple-400"><%= @watch_party.user.username %></strong>
-  </p>
-
-  <!-- Participants Section -->
-  <h3 class="text-2xl text-white font-bold mb-4">Participants</h3>
-  <div id="participants-list" class="flex flex-wrap gap-4 mb-8">
-    <% @watch_party.participants.each do |participant| %>
-      <div class="flex items-center space-x-3 bg-gray-800 p-4 rounded-lg shadow-lg">
-        <!-- User Avatar -->
-        <div class="flex-shrink-0">
-          <% if participant.avatar.attached? %>
-            <%= image_tag participant.avatar.variant(resize_to_fill: [40, 40]), alt: participant.username, class: "rounded-full w-10 h-10 shadow-lg" %>
-          <% else %>
-            <%= image_tag 'default_avatar.png', alt: participant.username, class: "rounded-full w-10 h-10 shadow-lg" %>
-          <% end %>
-        </div>
-        <!-- Participant Name -->
-        <strong class="text-white text-lg"><%= participant.username %></strong>
-      </div>
-    <% end %>
-  </div>
-
-  <div class="container mx-auto px-0 py-12 lg:flex lg:space-x-4">
-
-  <!-- Chat Section -->
-  <div class="w-full lg:w-3/3">
-    <div class="bg-gray-800 p-4 rounded-lg shadow-lg mb-8">
-      <h2 class="text-3xl text-white font-bold text-center">Live Chat</h2>
-
-      <!-- Chat Box -->
-      <div id="chat-box" class="bg-gray-900 p-4 mt-4 rounded-lg h-[300px] overflow-y-auto">
-        <% @watch_party.messages.each do |message| %>
-          <div class="flex items-start space-x-3 mb-4">
-            <!-- User Avatar -->
-            <div class="flex-shrink-0">
-              <% if message.user.avatar.attached? %>
-                <%= image_tag message.user.avatar.variant(resize_to_fill: [40, 40]), alt: message.user.username, class: "rounded-full w-10 h-10" %>
-              <% else %>
-                <%= image_tag 'default_avatar.png', alt: message.user.username, class: "rounded-full w-10 h-10" %>
-              <% end %>
-            </div>
-
-            <!-- Message Content -->
-            <div class="flex-1">
-              <div class="flex items-center space-x-2">
-                <strong class="text-white"><%= message.user.username %></strong>
-                <span class="text-gray-500 text-sm"><%= message.created_at.strftime("%B %d, %Y at %I:%M %p") %></span>
-              </div>
-              <p class="text-gray-300 mt-1"><%= message.body %></p>
-            </div>
-          </div>
-        <% end %>
-      </div>
-
-      <!-- Chat Input Form -->
-      <%= form_with model: [@watch_party, Message.new], local: true, id: "message-form" do |f| %>
-        <div class="mt-4">
-          <%= f.text_area :body, placeholder: "Type your message here...", rows: 2, class: "w-full p-3 rounded-lg bg-gray-800 text-white focus:outline-none focus:ring focus:ring-indigo-500", id: "chat-input" %>
-        </div>
-      <% end %>
+  <div class="flex justify-between items-start mb-4">
+    <!-- Left Side: Title, Description, Host Username -->
+    <div class="flex flex-col">
+      <h2 class="text-4xl text-white font-bold"><%= @watch_party.name %></h2>
+      <p class="text-gray-300 text-lg mb-2"><%= @watch_party.description %></p>
+      <p class="text-gray-300 text-lg">
+        Hosted by: <strong class="text-purple-400"><%= @watch_party.user.username %></strong>
+      </p>
     </div>
-  </div>
 
-
-    <!-- Right Side Section (Invite Link and Join Button) -->
-    <div class="lg:w-1/3 space-y-4">
-      <!-- Generate Invite Link Button -->
+    <!-- Right Side: Buttons -->
+    <div class="flex justify-end space-x-4">
       <button
         id="copy-link-button"
         class="relative inline-flex h-12 overflow-hidden rounded-full p-[1px] focus:outline-none focus:ring-2 focus:ring-slate-400 focus:ring-offset-2 focus:ring-offset-slate-50">
@@ -100,75 +57,66 @@
         </span>
       </button>
 
-      <!-- leave Button (only if not a participant) -->
       <%= link_to watch_parties_path, class: "relative inline-flex h-12 overflow-hidden rounded-full p-[1px] focus:outline-none focus:ring-2 focus:ring-slate-400 focus:ring-offset-2 focus:ring-offset-slate-50" do %>
-              <span class="absolute inset-[-1000%] animate-[spin_2s_linear_infinite] bg-[conic-gradient(from_90deg_at_50%_50%,#E2CBFF_0%,#393BB2_50%,#E2CBFF_100%)]"></span>
-              <span class="inline-flex h-full w-full cursor-pointer items-center justify-center rounded-full bg-slate-950 px-4 py-1 text-sm font-medium text-white backdrop-blur-3xl">
-                Leave Watch Party
-              </span>
-            <% end %>
+        <span class="absolute inset-[-1000%] animate-[spin_2s_linear_infinite] bg-[conic-gradient(from_90deg_at_50%_50%,#E2CBFF_0%,#393BB2_50%,#E2CBFF_100%)]"></span>
+        <span class="inline-flex h-full w-full cursor-pointer items-center justify-center rounded-full bg-slate-950 px-4 py-1 text-sm font-medium text-white backdrop-blur-3xl">
+          Leave Watch Party
+        </span>
+      <% end %>
     </div>
-
   </div>
+
+  <!-- Participants Section -->
+  <h3 class="text-2xl text-white font-bold mb-2">Participants: <span class="font-medium text-md text-blue-300"><%= @watch_party.participants.count %></span></h3>
+
+  <div id="participants-list" class="flex flex-wrap gap-4">
+    <% @watch_party.participants.each do |participant| %>
+      <div class="flex items-center space-x-3 bg-gray-800 p-4 rounded-lg shadow-lg">
+        <div class="flex-shrink-0">
+          <% if participant.avatar.attached? %>
+            <%= image_tag participant.avatar.variant(resize_to_fill: [40, 40]), alt: participant.username, class: "rounded-full w-10 h-10 shadow-lg" %>
+          <% else %>
+            <%= image_tag 'default_avatar.png', alt: participant.username, class: "rounded-full w-10 h-10 shadow-lg" %>
+          <% end %>
+        </div>
+        <strong class="text-white text-lg"><%= participant.username %></strong>
+      </div>
+    <% end %>
+  </div>
+</div>
+
+<div id="error_explanation"></div>
+<div id="chat-box">
+  <!-- Existing messages will be rendered here -->
 </div>
 
 
 <script>
-  document.addEventListener('turbo:load', () => {
-    const chatInput = document.getElementById('chat-input');
-    const form = document.getElementById('message-form');
-    const chatBox = document.getElementById('chat-box');
+document.addEventListener('turbo:load', () => {
+  const chatInput = document.getElementById('chat-input');
+  const form = document.getElementById('message-form');
 
-    // Handle form submission via Enter key
-    chatInput.addEventListener('keypress', (event) => {
-      if (event.key === 'Enter' && !event.shiftKey) {
-        event.preventDefault(); // Prevent new line on Enter
-        if (chatInput.value.trim() !== "") {
-          form.submit(); // Submit the form if not empty
-          chatInput.value = ''; // Clear the input field
-        }
+  chatInput.addEventListener('keypress', (event) => {
+    if (event.key === 'Enter' && !event.shiftKey) {
+      event.preventDefault(); 
+      if (chatInput.value.trim() !== "") {
+        form.requestSubmit();
+        chatInput.value = ''; 
       }
-    });
+    }
+  });
+});
 
+    
 
-    // ActionCable for real-time chat updates
-    document.addEventListener('DOMContentLoaded', () => {
-      const chatBox = document.getElementById('chat-box');
-
-     App.cable.subscriptions.create(
-      { channel: "WatchPartyChannel", watch_party_id: <%= @watch_party.id %> },
-      {
-        received(data) {
-          const newMessage = `
-            <div class="flex items-start space-x-3 mb-4">
-              <div class="flex-shrink-0">
-                <img src="${data.user_avatar}" alt="${data.user_name}" class="rounded-full w-10 h-10">
-              </div>
-              <div class="flex-1">
-                <div class="flex items-center space-x-2">
-                  <strong class="text-white">${data.user_name}</strong>
-                  <span class="text-gray-500 text-sm">${data.timestamp}</span>
-                </div>
-                <p class="text-gray-300 mt-1">${data.body}</p>
-              </div>
-            </div>
-          `;
-          chatBox.innerHTML += newMessage;
-          chatBox.scrollTop = chatBox.scrollHeight; // Auto-scroll to latest message
-        }
-      }
-    );
-
-
-    // Copy invite link to clipboard
-    document.getElementById('copy-link-button').addEventListener('click', async () => {
-      const url = window.location.href; // Get the current URL
+document.getElementById('copy-link-button').addEventListener('click', async () => {
+      const url = window.location.href;
       try {
-        await navigator.clipboard.writeText(url); // Copy URL to clipboard
-        alert('Invite link copied to clipboard!'); // Notify the user
+        await navigator.clipboard.writeText(url);
+        alert('Invite link copied to clipboard!'); 
       } catch (err) {
         console.error('Failed to copy: ', err);
       }
-    });
-  });
+});
+ 
 </script>
