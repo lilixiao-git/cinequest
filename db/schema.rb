@@ -10,7 +10,7 @@
 #
 # It's strongly recommended that you check this file into your version control system.
 
-ActiveRecord::Schema[7.2].define(version: 2024_10_22_145911) do
+ActiveRecord::Schema[7.2].define(version: 2024_10_22_172209) do
   # These are extensions that must be enabled in order to support this database
   enable_extension "plpgsql"
 
@@ -53,6 +53,8 @@ ActiveRecord::Schema[7.2].define(version: 2024_10_22_145911) do
   create_table "actors_contents", id: false, force: :cascade do |t|
     t.bigint "content_id", null: false
     t.bigint "actor_id", null: false
+    t.index ["actor_id", "content_id"], name: "index_actors_contents_on_actor_id_and_content_id"
+    t.index ["content_id", "actor_id"], name: "index_actors_contents_on_content_id_and_actor_id"
   end
 
   create_table "badges", force: :cascade do |t|
@@ -61,7 +63,6 @@ ActiveRecord::Schema[7.2].define(version: 2024_10_22_145911) do
     t.string "icon"
     t.datetime "created_at", null: false
     t.datetime "updated_at", null: false
-    t.integer "director_id"
     t.string "badge_type"
     t.integer "reference_id"
   end
@@ -91,7 +92,9 @@ ActiveRecord::Schema[7.2].define(version: 2024_10_22_145911) do
     t.text "body"
     t.datetime "created_at", null: false
     t.datetime "updated_at", null: false
+    t.integer "parent_id"
     t.index ["discussion_id"], name: "index_comments_on_discussion_id"
+    t.index ["parent_id"], name: "index_comments_on_parent_id"
     t.index ["user_id"], name: "index_comments_on_user_id"
   end
 
@@ -113,7 +116,6 @@ ActiveRecord::Schema[7.2].define(version: 2024_10_22_145911) do
     t.string "poster_path"
     t.datetime "created_at", null: false
     t.datetime "updated_at", null: false
-    t.string "name"
     t.string "director"
     t.text "actors"
     t.decimal "tmdb_rating"
@@ -131,12 +133,13 @@ ActiveRecord::Schema[7.2].define(version: 2024_10_22_145911) do
     t.datetime "updated_at", null: false
     t.integer "watch_count"
     t.string "picture"
-    t.index ["name"], name: "index_directors_on_name", unique: true
   end
 
   create_table "directors_contents", id: false, force: :cascade do |t|
     t.bigint "content_id", null: false
     t.bigint "director_id", null: false
+    t.index ["content_id", "director_id"], name: "index_directors_contents_on_content_id_and_director_id"
+    t.index ["director_id", "content_id"], name: "index_directors_contents_on_director_id_and_content_id"
   end
 
   create_table "discussion_users", force: :cascade do |t|
@@ -187,7 +190,6 @@ ActiveRecord::Schema[7.2].define(version: 2024_10_22_145911) do
   end
 
   create_table "messages", force: :cascade do |t|
-    t.text "content"
     t.bigint "user_id", null: false
     t.bigint "watch_party_id", null: false
     t.datetime "created_at", null: false
@@ -197,6 +199,15 @@ ActiveRecord::Schema[7.2].define(version: 2024_10_22_145911) do
     t.index ["watch_party_id"], name: "index_messages_on_watch_party_id"
   end
 
+  create_table "questions", force: :cascade do |t|
+    t.text "user_question"
+    t.text "ai_answer"
+    t.datetime "created_at", null: false
+    t.datetime "updated_at", null: false
+    t.bigint "user_id", null: false
+    t.index ["user_id"], name: "index_questions_on_user_id"
+  end
+
   create_table "reviews", force: :cascade do |t|
     t.bigint "user_id"
     t.bigint "content_id"
@@ -204,7 +215,6 @@ ActiveRecord::Schema[7.2].define(version: 2024_10_22_145911) do
     t.text "comment"
     t.datetime "created_at", null: false
     t.datetime "updated_at", null: false
-    t.integer "tmdb_movie_id"
     t.index ["content_id"], name: "index_reviews_on_content_id"
     t.index ["user_id"], name: "index_reviews_on_user_id"
   end
@@ -233,6 +243,15 @@ ActiveRecord::Schema[7.2].define(version: 2024_10_22_145911) do
   create_table "user_watch_parties", force: :cascade do |t|
     t.datetime "created_at", null: false
     t.datetime "updated_at", null: false
+  end
+
+  create_table "user_watch_party_participants", force: :cascade do |t|
+    t.bigint "user_id", null: false
+    t.bigint "watch_party_id", null: false
+    t.datetime "created_at", null: false
+    t.datetime "updated_at", null: false
+    t.index ["user_id"], name: "index_user_watch_party_participants_on_user_id"
+    t.index ["watch_party_id"], name: "index_user_watch_party_participants_on_watch_party_id"
   end
 
   create_table "users", force: :cascade do |t|
@@ -279,18 +298,21 @@ ActiveRecord::Schema[7.2].define(version: 2024_10_22_145911) do
     t.integer "rating"
     t.datetime "created_at", null: false
     t.datetime "updated_at", null: false
-    t.string "name"
     t.index ["content_id"], name: "index_watchlist_items_on_content_id"
     t.index ["user_id"], name: "index_watchlist_items_on_user_id"
   end
 
   add_foreign_key "active_storage_attachments", "active_storage_blobs", column: "blob_id"
   add_foreign_key "active_storage_variant_records", "active_storage_blobs", column: "blob_id"
+  add_foreign_key "actors_contents", "actors"
+  add_foreign_key "actors_contents", "contents"
   add_foreign_key "cinetune_sessions", "users"
   add_foreign_key "comments", "discussions"
   add_foreign_key "comments", "users"
   add_foreign_key "content_genres", "contents"
   add_foreign_key "content_genres", "genres"
+  add_foreign_key "directors_contents", "contents"
+  add_foreign_key "directors_contents", "directors"
   add_foreign_key "discussion_users", "discussions"
   add_foreign_key "discussion_users", "users"
   add_foreign_key "discussions", "contents"
@@ -300,12 +322,15 @@ ActiveRecord::Schema[7.2].define(version: 2024_10_22_145911) do
   add_foreign_key "leaderboards", "users"
   add_foreign_key "messages", "users"
   add_foreign_key "messages", "watch_parties"
+  add_foreign_key "questions", "users"
   add_foreign_key "reviews", "contents"
   add_foreign_key "reviews", "users"
   add_foreign_key "user_badges", "badges"
   add_foreign_key "user_badges", "users"
   add_foreign_key "user_challenges", "challenges"
   add_foreign_key "user_challenges", "users"
+  add_foreign_key "user_watch_party_participants", "users"
+  add_foreign_key "user_watch_party_participants", "watch_parties"
   add_foreign_key "watched_contents", "contents"
   add_foreign_key "watched_contents", "users"
   add_foreign_key "watchlist_items", "contents"

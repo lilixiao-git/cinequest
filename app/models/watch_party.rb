@@ -1,9 +1,14 @@
 class WatchParty < ApplicationRecord
-  belongs_to :content # Each watch party belongs to a specific content (movie)
-  belongs_to :user    # Each watch party is created by a user (assuming Devise is used for authentication)
+  belongs_to :content
+  belongs_to :user
+
+  # A watch party has many participants (users) through the user_watch_party_participants join table
+  has_many :user_watch_party_participants, dependent: :destroy
+  has_many :participants, through: :user_watch_party_participants, source: :user
+
+  has_many :messages, dependent: :destroy
 
   validates :name, :description, :date, :content, :user, presence: true
-  has_many :messages, dependent: :destroy
 
   private
 
