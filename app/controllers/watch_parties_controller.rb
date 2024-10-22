@@ -1,5 +1,5 @@
 class WatchPartiesController < ApplicationController
-  before_action :set_watch_party, only: [:show, :sync, :chat]
+  before_action :set_watch_party, only: [ :show, :sync, :chat ]
 
   def index
     @watch_parties = WatchParty.all
@@ -14,7 +14,7 @@ class WatchPartiesController < ApplicationController
     @watch_party.user = current_user # Assign the logged-in user
 
     if @watch_party.save
-      redirect_to watch_party_path(@watch_party), notice: "Watch party created successfully!"
+      redirect_to watch_party_path(@watch_party.id), notice: "Watch party created successfully!"
     else
       render :new, status: :unprocessable_entity
     end
@@ -22,9 +22,53 @@ class WatchPartiesController < ApplicationController
 
 
   def show
+    puts "Params received in show: #{params.inspect}"  # Debug print
     @messages = @watch_party.messages.includes(:user)
-    #Display the watch party room
+    @video_source = find_video_source(@watch_party.content)
+
+    # Display the watch party room
   end
+
+  def find_video_source(content)
+    movie_id = content.tmdb_id.to_i
+    puts "movie_id: #{movie_id}, type: #{movie_id.class}"
+
+    # Fetch videos from TMDb
+    begin
+      videos_response = Tmdb::Movie.videos(movie_id)
+      puts "videos_response: #{videos_response.inspect}"  # Log the response for debugging
+    rescue Tmdb::Error => e
+      puts "Error fetching videos: #{e.message}"  # Log the error message
+      return "path_to_default_video.mp4"  # Fallback to default video on error
+    end
+
+    # Check if videos_response is an array
+    if videos_response.is_a?(Array)
+      # Filter out videos that are from YouTube
+      youtube_videos = videos_response.select { |video| video.site == "YouTube" }
+
+      # Select a random video and get its "key"
+      video_key = youtube_videos.sample&.key
+
+      if video_key
+        # Use the YouTube embed URL format with autoplay
+        "https://www.youtube.com/embed/#{video_key}?autoplay=1"
+      else
+        "path_to_default_video.mp4"
+      end
+    else
+      puts "Invalid video response structure."
+      "path_to_default_video.mp4"
+    end
+  end
+
+
+
+
+
+
+
+
 
   # Sync video playback (play, pause, seek)
   def sync
@@ -64,8 +108,13 @@ class WatchPartiesController < ApplicationController
   end
 
   def set_watch_party
+    puts "Trying to find WatchParty with ID: #{params[:id]}"
     @watch_party = WatchParty.find(params[:id])
+  rescue ActiveRecord::RecordNotFound
+    puts "WatchParty not found for ID: #{params[:id]}"
+    redirect_to watch_parties_path, alert: "Watch party not found."
   end
+
 
   def sync_params
     params.permit(:current_video_time, :is_playing)
@@ -81,5 +130,4 @@ class WatchPartiesController < ApplicationController
   def message_params
     params.require(:message).permit(:body)
   end
-
 end
