@@ -25,21 +25,17 @@ class ContentsController < ApplicationController
     @actors = @content.actors
     @directors = @content.directors
 
-    # Initialize watched films count for actors and directors
     @watched_films_count = {}
 
-    # Fetch all watched contents for the current user
     watched_contents = WatchedContent.where(user: current_user).includes(content: [ :actors, :directors ])
 
 
-    # Count watched films for actors
     @actors.each do |actor|
       @watched_films_count[actor.id] = watched_contents.joins(content: :actors)
                                                        .where(actors: { id: actor.id })
                                                        .count
     end
 
-    # Count watched films for directors
     @directors.each do |director|
       @watched_films_count[director.id] = watched_contents.joins(content: :directors)
                                                           .where(directors: { id: director.id })

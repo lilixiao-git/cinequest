@@ -157,4 +157,3 @@ import "controllers"
         searchButton.classList.remove("circular");
       }
     });
-    import "./channels"

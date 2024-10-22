@@ -2,9 +2,8 @@
 <html class="dark">
 <head>
   <title><%= content_for(:title) || "Cinequest" %></title>
-  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
   <meta name="mobile-web-app-capable" content="yes">
-  <meta name="csrf-token" content="<%= csrf_meta_tags %>">
 
   <%= csrf_meta_tags %>
   <%= csp_meta_tag %>
@@ -14,7 +13,6 @@
   <link rel="apple-touch-icon" sizes="180x180" href="/apple-touch-icon.png">
   <link rel="icon" type="image/png" sizes="32x32" href="/favicon-32x32.png">
   <link rel="icon" type="image/png" sizes="16x16" href="/favicon-16x16.png">
-
 
   <%= javascript_include_tag 'application', 'data-turbo-track': 'reload' %>
   <%= javascript_importmap_tags %>
@@ -31,6 +29,11 @@
             </a>
           </div>
 
+          <div class="md:hidden">
+            <button id="mobile-menu-btn" class="focus:outline-none">
+              <i class="fas fa-bars text-white"></i>
+            </button>
+          </div>
 
           <% if user_signed_in? %>
           <div class="hidden md:flex space-x-8">
@@ -42,15 +45,15 @@
           </div>
 
           <div class="relative hidden md:block">
-            <button id="account-dropdown-btn" class="flex items-center space-x-2 focus:outline-none">
+            <button id="account-dropdown-btn" class="flex items-center space-x-2 focus:outline-none" aria-haspopup="true" aria-expanded="false" aria-controls="account-dropdown-menu">
               <% if current_user.avatar.attached? %>
-                  <%= image_tag current_user.avatar.variant(resize_to_fill: [40, 40]), alt: current_user.username, class: 'w-8 h-8 rounded-full' %>
-                <% else %>
-                  <%= image_tag 'default_avatar.png', alt: current_user.username, class: 'w-8 h-8 rounded-full' %>
-                <% end %>
+                <%= image_tag current_user.avatar.variant(resize_to_fill: [40, 40]), alt: current_user.username, class: 'w-8 h-8 rounded-full' %>
+              <% else %>
+                <%= image_tag 'default_avatar.png', alt: current_user.username, class: 'w-8 h-8 rounded-full' %>
+              <% end %>
             </button>
 
-            <div id="account-dropdown-menu" class="hidden absolute right-0 mt-2 w-48 rounded-lg shadow-lg text-white backdrop-blur-[2px] bg-gradient-to-b from-blue-950/30 via-purple-950/20 to-blue-900/50 ">
+            <div id="account-dropdown-menu" class="hidden absolute right-0 mt-2 w-48 rounded-lg shadow-lg text-white backdrop -blur-[2px] bg-gradient-to-b from-blue-950/30 via-purple-950/20 to-blue-900/50">
               <a href="/users/edit" class="block px-4 py-2 hover:text-purple-200 transition duration-300">My Account</a>
               <a href="/leaderboard" class="block px-4 py-2 hover:text-purple-200 transition duration-300">Leaderboard</a>
               <a href="/watchlist_items" class="block px-4 py-2 hover:text-purple-200 transition duration-300">Watchlist</a>
@@ -69,38 +72,20 @@
           <% end %>
         </div>
       </div>
-
-
-        </div>
-      </div>
-
-      <div id="mobile-menu" class="md:hidden hidden px-2 pb-3 space-y-1 text-right">
-
-        <a href="/" class="block px-3 py-2 text-white hover:text-purple-200 transition duration-300">Home</a>
-        <% if user_signed_in? %>
-        <a href="/watchlist_items" class="block px-3 py-2 text-white hover:text-purple-200 transition duration-300">CinePick</a>
-        <a href="/cinetune" class="block px-3 py-2 text-white hover:text-purple-200 transition duration-300">CineTune™</a>
-        <a href="/users/edit" class="block px-3 py-2 text-white hover:text-purple-200 transition duration-300">My Account</a>
-        <a href="<%= destroy_user_session_path %>" data-turbo-method="delete" class="block px-3 py-2 text-white hover:text-purple-200 transition duration-300">Sign Out</a>
-        <% else %>
-          <a href="<%= new_user_session_path %>" class="block px-3 py-2 text-white hover:text-purple-200 transition duration-300">Sign In</a>
-        <% end %>
-      </div>
     </nav>
-  </header>
-      <div id="mobile-menu" class="md:hidden hidden px-2 pb-3 space-y-1 text-right">
-        <a href="/" class="block px-3 py-2 text-white hover:text-purple-200 transition duration-300">Home</a>
-        <% if user_signed_in? %>
-        <a href="/watchlist_items" class="block px-3 py-2 text-white hover:text-purple-300 transition duration-300">CinePick</a>
-        <a href="/cinetune" class="block px-3 py-2 text-white hover:text-purple-200 transition duration-300">CineTune™</a>
-        <a href="<%= discussions_path %>" class="block px-3 py-2 text-white hover:text-purple-200 transition duration-300">Forum</a>
-        <a href="/users/edit" class="block px-3 py-2 text-white hover:text-purple-200 transition duration-300">My Account</a>
-        <a href="<%= destroy_user_session_path %>" data-turbo-method="delete" class="block px-3 py-2 text-white hover:text-blue-300 transition duration-300">Sign Out</a>
-        <% else %>
-        <a href="<%= new_user_session_path %>" class="block px-3 py-2 text-white hover:text-blue-200 transition duration-300">Sign In</a>
-        <% end %>
-      </div>
-    </nav>
+
+    <div id="mobile-menu" class="md:hidden hidden px-2 pb-3 space-y-1 text-right">
+      <a href="/" class="block px-3 py-2 text-white hover:text-purple-200 transition duration-300">Home</a>
+      <% if user_signed_in? %>
+      <a href="/watchlist_items" class="block px-3 py-2 text-white hover:text-purple-200 transition duration-300">CinePick</a>
+      <a href="/cinetune" class="block px-3 py-2 text-white hover:text-purple-200 transition duration-300">CineTune™</a>
+      <a href="<%= discussions_path %>" class="block px-3 py-2 text-white hover:text-purple-200 transition duration-300">Forum</a>
+      <a href="/users/edit" class="block px-3 py-2 text-white hover:text-purple-200 transition duration-300">My Account</a>
+      <a href="<%= destroy_user_session_path %>" data-turbo-method="delete" class="block px-3 py-2 text-white hover:text-blue-300 transition duration-300">Sign Out</a>
+      <% else %>
+      <a href="<%= new_user_session_path %>" class="block px-3 py-2 text-white hover:text-blue-200 transition duration-300">Sign In</a>
+      <% end %>
+    </div>
   </header>
 
   <script>
