@@ -5,6 +5,7 @@ class Discussion <  ApplicationRecord
   has_many :discussion_users
   has_many :users, through: :discussion_users
 
+
   validates :title, presence: true
   validates :body, presence: true
 

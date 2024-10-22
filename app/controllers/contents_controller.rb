@@ -12,24 +12,41 @@ class ContentsController < ApplicationController
     @watchlist_item = WatchlistItem.find_by(user_id: current_user.id, content_id: @content.id) if user_signed_in?
 
     if @content.nil?
-      # If content is not found locally, fetch it from TMDB and create a new record
       @content = fetch_and_create_content_from_tmdb(params[:id])
       return render json: { error: "Content not found." }, status: :not_found if @content.nil?
     else
-      # If content exists but doesn't have associated actors, directors, or genres, fetch and update
       fetch_missing_associations(@content)
     end
 
     @reviews = @content.reviews.includes(:user).order(created_at: :desc)
-
-    # Fetch additional information like backdrops and similar movies
     @backdrop_path = fetch_backdrops(@content.tmdb_id) if @content.tmdb_id
     @related_movies = fetch_similar_movies(@content.tmdb_id) if @content.tmdb_id
 
-    # Set @actors and @director for the view
     @actors = @content.actors
-    @director = @content.director
+    @directors = @content.directors
+
+    # Initialize watched films count for actors and directors
+    @watched_films_count = {}
+
+    # Fetch all watched contents for the current user
+    watched_contents = WatchedContent.where(user: current_user).includes(content: [ :actors, :directors ])
+
+
+    # Count watched films for actors
+    @actors.each do |actor|
+      @watched_films_count[actor.id] = watched_contents.joins(content: :actors)
+                                                       .where(actors: { id: actor.id })
+                                                       .count
+    end
+
+    # Count watched films for directors
+    @directors.each do |director|
+      @watched_films_count[director.id] = watched_contents.joins(content: :directors)
+                                                          .where(directors: { id: director.id })
+                                                          .count
+    end
   end
+
 
   # POST /contents
   def create

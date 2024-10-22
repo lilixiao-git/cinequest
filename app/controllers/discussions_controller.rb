@@ -4,10 +4,11 @@ class DiscussionsController < ApplicationController
   before_action :correct_user, only: [:edit, :update, :destroy]
 
   def index
-    @discussions = Discussion.all.order(created_at: :desc)
+    @discussions = Discussion.includes(:comments, :user).order(created_at: :desc)  # Combining both order and includes
     @new_discussions = Discussion.order(created_at: :desc).limit(3)
     @popular_discussions = Discussion.joins(:comments).group('discussions.id').order('count(comments.id) DESC').limit(3)
   end
+
 
   def show
     @comments = @discussion.comments.order(created_at: :desc)
