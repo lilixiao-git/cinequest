@@ -14,7 +14,7 @@ class TmdbService
   end
 
   def fetch_popular_movies(page_number = 1)
-    movies_data = Tmdb::Movie.popular(page: page_number).results
+    movies_data = Tmdb::Movie.popular(page: page_number, include_adult: false).results
     movies_data.map do |movie|
       puts "Movie ID: #{movie.id}, Genre IDs: #{movie.genre_ids.inspect}"  # Debug output
 
