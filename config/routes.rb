@@ -48,10 +48,8 @@ Rails.application.routes.draw do
   # config/routes.rb
   resources :watch_parties do
     member do
-      post 'join'
+      post "join"
     end
-    resources :messages, only: [:create]
+    resources :messages, only: [ :create ]
   end
-
-
   end

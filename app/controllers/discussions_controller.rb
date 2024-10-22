@@ -1,14 +1,13 @@
 class DiscussionsController < ApplicationController
-  before_action :authenticate_user!, excpet: [:index, :show]
+  before_action :authenticate_user!, except: [ :index, :show ]
   before_action :set_discussion, only: %i[show edit update destroy]
-  before_action :correct_user, only: [:edit, :update, :destroy]
+  before_action :correct_user, only: [ :edit, :update, :destroy ]
 
   def index
-    @discussions = Discussion.includes(:comments, :user).order(created_at: :desc)  # Combining both order and includes
+    @discussions = Discussion.all.order(created_at: :desc)
     @new_discussions = Discussion.order(created_at: :desc).limit(3)
-    @popular_discussions = Discussion.joins(:comments).group('discussions.id').order('count(comments.id) DESC').limit(3)
+    @popular_discussions = Discussion.joins(:comments).group("discussions.id").order("count(comments.id) DESC").limit(3)
   end
-
 
   def show
     @comments = @discussion.comments.order(created_at: :desc)
@@ -21,13 +20,18 @@ class DiscussionsController < ApplicationController
   end
 
   def create
-    @discussion = current_user.discussions.build(discussion_params)
+    @discussion = Discussion.new(discussion_params)
+    @discussion.user = current_user
+
     if @discussion.save
-      redirect_to @discussion, notice: 'Discussion was successfully created.'
+      redirect_to @discussion, notice: "Discussion was successfully created."
     else
-      render :new
+      render :new, status: :unprocessable_entity
     end
   end
+
+
+
 
   def edit
     @discussion = Discussion.find(params[:id])
@@ -35,7 +39,7 @@ class DiscussionsController < ApplicationController
 
   def update
     if @discussion.update(discussion_params)
-      redirect_to @discussion, notice: 'Discussion was successfully updated.'
+      redirect_to @discussion, notice: "Discussion was successfully updated."
     else
       render :edit
     end
@@ -43,7 +47,7 @@ class DiscussionsController < ApplicationController
 
   def destroy
     @discussion.destroy
-    redirect_to discussions_url, notice: 'Discussion was successfully destroyed.'
+    redirect_to discussions_url, notice: "Discussion was successfully destroyed."
   end
 
   private
@@ -60,5 +64,4 @@ class DiscussionsController < ApplicationController
     @discussion = current_user.discussions.find_by(id: params[:id])
     redirect_to discussions_path, notice: "Not authorized to edit this discussion" if @discussion.nil?
   end
-
 end

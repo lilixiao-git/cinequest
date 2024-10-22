@@ -2,7 +2,6 @@
 import "@hotwired/turbo-rails"
 import "controllers"
 
-//= require_tree .
 
   document.addEventListener('turbo:load', function () {
     console.log("JavaScript loaded with Turbo");
