@@ -10,7 +10,7 @@
 #
 # It's strongly recommended that you check this file into your version control system.
 
-ActiveRecord::Schema[7.2].define(version: 2024_10_21_204207) do
+ActiveRecord::Schema[7.2].define(version: 2024_10_22_145911) do
   # These are extensions that must be enabled in order to support this database
   enable_extension "plpgsql"
 
@@ -53,6 +53,8 @@ ActiveRecord::Schema[7.2].define(version: 2024_10_21_204207) do
   create_table "actors_contents", id: false, force: :cascade do |t|
     t.bigint "content_id", null: false
     t.bigint "actor_id", null: false
+    t.index ["actor_id", "content_id"], name: "index_actors_contents_on_actor_id_and_content_id"
+    t.index ["content_id", "actor_id"], name: "index_actors_contents_on_content_id_and_actor_id"
   end
 
   create_table "badges", force: :cascade do |t|
@@ -90,7 +92,9 @@ ActiveRecord::Schema[7.2].define(version: 2024_10_21_204207) do
     t.text "body"
     t.datetime "created_at", null: false
     t.datetime "updated_at", null: false
+    t.integer "parent_id"
     t.index ["discussion_id"], name: "index_comments_on_discussion_id"
+    t.index ["parent_id"], name: "index_comments_on_parent_id"
     t.index ["user_id"], name: "index_comments_on_user_id"
   end
 
@@ -119,6 +123,7 @@ ActiveRecord::Schema[7.2].define(version: 2024_10_21_204207) do
     t.integer "director_id"
     t.string "director_name"
     t.string "director_pic"
+    t.string "video_url"
     t.index ["tmdb_id"], name: "index_contents_on_tmdb_id", unique: true
   end
 
@@ -133,6 +138,17 @@ ActiveRecord::Schema[7.2].define(version: 2024_10_21_204207) do
   create_table "directors_contents", id: false, force: :cascade do |t|
     t.bigint "content_id", null: false
     t.bigint "director_id", null: false
+    t.index ["content_id", "director_id"], name: "index_directors_contents_on_content_id_and_director_id"
+    t.index ["director_id", "content_id"], name: "index_directors_contents_on_director_id_and_content_id"
+  end
+
+  create_table "discussion_users", force: :cascade do |t|
+    t.bigint "discussion_id", null: false
+    t.bigint "user_id", null: false
+    t.datetime "created_at", null: false
+    t.datetime "updated_at", null: false
+    t.index ["discussion_id"], name: "index_discussion_users_on_discussion_id"
+    t.index ["user_id"], name: "index_discussion_users_on_user_id"
   end
 
   create_table "discussions", force: :cascade do |t|
@@ -171,6 +187,26 @@ ActiveRecord::Schema[7.2].define(version: 2024_10_21_204207) do
     t.datetime "created_at", null: false
     t.datetime "updated_at", null: false
     t.index ["user_id"], name: "index_leaderboards_on_user_id"
+  end
+
+  create_table "messages", force: :cascade do |t|
+    t.text "content"
+    t.bigint "user_id", null: false
+    t.bigint "watch_party_id", null: false
+    t.datetime "created_at", null: false
+    t.datetime "updated_at", null: false
+    t.text "body"
+    t.index ["user_id"], name: "index_messages_on_user_id"
+    t.index ["watch_party_id"], name: "index_messages_on_watch_party_id"
+  end
+
+  create_table "questions", force: :cascade do |t|
+    t.text "user_question"
+    t.text "ai_answer"
+    t.datetime "created_at", null: false
+    t.datetime "updated_at", null: false
+    t.bigint "user_id", null: false
+    t.index ["user_id"], name: "index_questions_on_user_id"
   end
 
   create_table "reviews", force: :cascade do |t|
@@ -228,6 +264,14 @@ ActiveRecord::Schema[7.2].define(version: 2024_10_21_204207) do
   create_table "watch_parties", force: :cascade do |t|
     t.datetime "created_at", null: false
     t.datetime "updated_at", null: false
+    t.float "current_video_time", default: 0.0
+    t.boolean "is_playing", default: false
+    t.string "name"
+    t.text "description"
+    t.bigint "content_id"
+    t.datetime "date"
+    t.bigint "user_id"
+    t.string "video_url"
   end
 
   create_table "watched_contents", force: :cascade do |t|
@@ -252,16 +296,25 @@ ActiveRecord::Schema[7.2].define(version: 2024_10_21_204207) do
 
   add_foreign_key "active_storage_attachments", "active_storage_blobs", column: "blob_id"
   add_foreign_key "active_storage_variant_records", "active_storage_blobs", column: "blob_id"
+  add_foreign_key "actors_contents", "actors"
+  add_foreign_key "actors_contents", "contents"
   add_foreign_key "cinetune_sessions", "users"
   add_foreign_key "comments", "discussions"
   add_foreign_key "comments", "users"
   add_foreign_key "content_genres", "contents"
   add_foreign_key "content_genres", "genres"
+  add_foreign_key "directors_contents", "contents"
+  add_foreign_key "directors_contents", "directors"
+  add_foreign_key "discussion_users", "discussions"
+  add_foreign_key "discussion_users", "users"
   add_foreign_key "discussions", "contents"
   add_foreign_key "discussions", "users"
   add_foreign_key "followings", "users", column: "followed_id"
   add_foreign_key "followings", "users", column: "follower_id"
   add_foreign_key "leaderboards", "users"
+  add_foreign_key "messages", "users"
+  add_foreign_key "messages", "watch_parties"
+  add_foreign_key "questions", "users"
   add_foreign_key "reviews", "contents"
   add_foreign_key "reviews", "users"
   add_foreign_key "user_badges", "badges"

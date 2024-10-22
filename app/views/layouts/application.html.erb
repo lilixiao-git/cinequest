@@ -4,6 +4,8 @@
   <title><%= content_for(:title) || "Cinequest" %></title>
   <meta name="viewport" content="width=device-width,initial-scale=1">
   <meta name="mobile-web-app-capable" content="yes">
+  <meta name="csrf-token" content="<%= csrf_meta_tags %>">
+
   <%= csrf_meta_tags %>
   <%= csp_meta_tag %>
   <%= stylesheet_link_tag "tailwind", "inter-font", "data-turbo-track": "reload" %>
@@ -12,6 +14,7 @@
   <link rel="apple-touch-icon" sizes="180x180" href="/apple-touch-icon.png">
   <link rel="icon" type="image/png" sizes="32x32" href="/favicon-32x32.png">
   <link rel="icon" type="image/png" sizes="16x16" href="/favicon-16x16.png">
+
 
   <%= javascript_include_tag 'application', 'data-turbo-track': 'reload' %>
   <%= javascript_importmap_tags %>
@@ -34,6 +37,7 @@
             <a href="/" class="text-white hover:text-purple-200 transition duration-300">Home</a>
             <a href="/watchlist_items" class="text-white hover:text-purple-200 transition duration-300">CinePick</a>
             <a href="/cinetune" class="text-white hover:text-purple-200 transition duration-300">CineTune™</a>
+            <a href="/watch_parties" class="text-white hover:text-purple-200 transition duration-300">Watch Party</a>
             <a href="<%= discussions_path %>" class="text-white hover:text-purple-200 transition duration-300">Forum</a>
           </div>
 
@@ -50,7 +54,7 @@
               <a href="/users/edit" class="block px-4 py-2 hover:text-purple-200 transition duration-300">My Account</a>
               <a href="/leaderboard" class="block px-4 py-2 hover:text-purple-200 transition duration-300">Leaderboard</a>
               <a href="/watchlist_items" class="block px-4 py-2 hover:text-purple-200 transition duration-300">Watchlist</a>
-              <a href="/watch_party" class="block px-4 py-2 hover:text-purple-200 transition duration-300">Watch Party</a>
+              <a href="/watch_parties" class="block px-4 py-2 hover:text-purple-200 transition duration-300">Watch Party</a>
               <a href="<%= destroy_user_session_path %>" data-turbo-method="delete" class="block px-4 py-2 hover:text-purple-200 transition duration-300">Sign Out</a>
             </div>
           </div>
@@ -65,13 +69,13 @@
           <% end %>
         </div>
       </div>
-          
+
 
         </div>
       </div>
 
       <div id="mobile-menu" class="md:hidden hidden px-2 pb-3 space-y-1 text-right">
-               
+
         <a href="/" class="block px-3 py-2 text-white hover:text-purple-200 transition duration-300">Home</a>
         <% if user_signed_in? %>
         <a href="/watchlist_items" class="block px-3 py-2 text-white hover:text-purple-200 transition duration-300">CinePick</a>

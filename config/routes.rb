@@ -1,4 +1,5 @@
 Rails.application.routes.draw do
+  get "messages/create"
   devise_for :users
   get "home/index"
   get "/favicon.ico", to: redirect("/images/favicon.ico")
@@ -43,4 +44,9 @@ Rails.application.routes.draw do
 
   resources :challenges, only: [ :index, :show ]
   resources :user_challenges, only: [ :index ]
-end
+
+  resources :watch_parties do
+    resources :messages, only: [:create]
+  end
+  
+  end

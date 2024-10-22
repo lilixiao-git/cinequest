@@ -1,11 +1,8 @@
 class WatchPartiesController < ApplicationController
-  before_action :set_watch_party, only: %i[show edit update destroy]
+  before_action :set_watch_party, only: [:show, :sync, :chat]
 
   def index
     @watch_parties = WatchParty.all
-  end
-
-  def show
   end
 
   def new
@@ -14,36 +11,64 @@ class WatchPartiesController < ApplicationController
 
   def create
     @watch_party = WatchParty.new(watch_party_params)
+    @watch_party.user = current_user # Assign the logged-in user
+
     if @watch_party.save
-      redirect_to @watch_party, notice: 'Watch party was successfully created.'
+      redirect_to watch_party_path(@watch_party), notice: "Watch party created successfully!"
     else
-      render :new
+      render :new, status: :unprocessable_entity
     end
   end
 
-  def edit
+
+  def show
+    @messages = @watch_party.messages.includes(:user)
+    #Display the watch party room
   end
 
-  def update
-    if @watch_party.update(watch_party_params)
-      redirect_to @watch_party, notice: 'Watch party was successfully updated.'
+  # Sync video playback (play, pause, seek)
+  def sync
+    @watch_party.update(sync_params)
+    # Broadcast the updated sync to all users in the room
+    ActionCable.server.broadcast "watch_party_#{@watch_party.id}", sync_data(@watch_party)
+    head :ok
+  end
+
+  # Handle chat messages
+  def chat
+    @message = @watch_party.messages.build(message_params)
+    @message.user = current_user
+    if @message.save
+      redirect_to watch_party_path(@watch_party), notice: "Message sent!"
     else
-      render :edit
+      @messages = @watch_party.messages.includes(:user)
+      render :show, status: :unprocessable_entity
     end
-  end
-
-  def destroy
-    @watch_party.destroy
-    redirect_to watch_parties_url, notice: 'Watch party was successfully destroyed.'
   end
 
   private
+
+  def watch_party_params
+    params.require(:watch_party).permit(:name, :description, :date, :content_id)
+  end
 
   def set_watch_party
     @watch_party = WatchParty.find(params[:id])
   end
 
-  def watch_party_params
-    params.require(:watch_party).permit(:content_id, :host_id, :scheduled_time)
+  def sync_params
+    params.permit(:current_video_time, :is_playing)
   end
+
+  def sync_data(watch_party)
+    {
+      current_time: watch_party.current_video_time,
+      is_playing: watch_party.is_playing
+    }
+  end
+
+  def message_params
+    params.require(:message).permit(:body)
+  end
+
 end
