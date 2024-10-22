@@ -14,6 +14,7 @@ class Content < ApplicationRecord
 
   has_many :watched_contents
   has_many :users, through: :watched_contents
+  has_many :watch_parties
 
   validates :tmdb_id, uniqueness: true, allow_nil: true
   validates :title, presence: true

@@ -1,0 +1,95 @@
+<div class="relative flex items-center justify-center px-8 py-16 h-[50rem] overflow-hidden bg-cover bg-center">
+  <!-- Background Gradient -->
+  <div class="absolute inset-0 bg-gradient-to-b from-slate-900/70 to-gray-900/40 z-10"></div>
+
+  <!-- Video Player -->
+  <div class="relative z-20 text-center mx-auto">
+    <video id="video-player" class="h-[50rem] w-full object-cover rounded-lg" controls>
+      <source src="<%= @watch_party.content.video_url %>" type="video/mp4">
+      Your browser does not support the video tag.
+    </video>
+  </div>
+</div>
+
+<div class="container mx-auto px-8 py-12 lg:flex lg:space-x-4">
+  <!-- Chat Section -->
+  <div class="w-full lg:w-2/3">
+    <div class="bg-gray-800 p-6 rounded-lg shadow-lg mb-8">
+      <h2 class="text-3xl text-white font-bold text-center">Live Chat</h2>
+
+      <!-- Chat Box -->
+      <div id="chat-box" class="bg-gray-900 p-4 mt-4 rounded-lg h-[300px] overflow-y-auto">
+        <% @watch_party.messages.each do |message| %>
+          <div class="flex items-start space-x-3 mb-4">
+            <!-- User Avatar -->
+            <div class="flex-shrink-0">
+              <% if message.user.avatar.attached? %>
+                <%= image_tag message.user.avatar.variant(resize_to_fill: [40, 40]), alt: message.user.username, class: "rounded-full w-10 h-10" %>
+              <% else %>
+                <%= image_tag 'default_avatar.png', alt: message.user.username, class: "rounded-full w-10 h-10" %>
+              <% end %>
+            </div>
+
+            <!-- Message Content -->
+            <div class="flex-1">
+              <div class="flex items-center space-x-2">
+                <strong class="text-white"><%= message.user.username %></strong>
+                <span class="text-gray-500 text-sm"><%= message.created_at.strftime("%B %d, %Y at %I:%M %p") %></span>
+              </div>
+              <p class="text-gray-300 mt-1"><%= message.body %></p>
+            </div>
+          </div>
+        <% end %>
+      </div>
+
+      <!-- Chat Input Form -->
+      <%= form_with model: [@watch_party, Message.new], local: true, id: "message-form" do |f| %>
+        <div class="mt-4">
+          <%= f.text_area :body, placeholder: "Type your message here...", rows: 2, class: "w-full p-3 rounded-lg bg-gray-800 text-white focus:outline-none focus:ring focus:ring-indigo-500", id: "chat-input" %>
+        </div>
+      <% end %>
+    </div>
+  </div>
+
+<!-- Right Side Section (Invite Link Button) -->
+<div class="lg:w-1/3 space-y-4">
+  <button
+    id="copy-link-button"
+    class="relative inline-flex h-12 overflow-hidden rounded-full p-[1px] focus:outline-none focus:ring-2 focus:ring-slate-400 focus:ring-offset-2 focus:ring-offset-slate-50">
+    <span class="absolute inset-[-1000%] animate-[spin_2s_linear_infinite] bg-[conic-gradient(from_90deg_at_50%_50%,#E2CBFF_0%,#393BB2_50%,#E2CBFF_100%)]"></span>
+    <span class="inline-flex h-full w-full cursor-pointer items-center justify-center rounded-full bg-slate-950 px-6 py-3 text-sm font-medium text-white backdrop-blur-3xl">
+      Generate Watch Party Invite Link
+    </span>
+  </button>
+</div>
+
+<script>
+  document.addEventListener('DOMContentLoaded', () => {
+    const chatInput = document.getElementById('chat-input');
+    const form = document.getElementById('message-form');
+
+    chatInput.addEventListener('keypress', (event) => {
+      if (event.key === 'Enter' && !event.shiftKey) {
+        event.preventDefault(); // Prevent new line on Enter
+        if (chatInput.value.trim() !== "") {
+          form.submit(); // Submit the form if not empty
+          chatInput.value = ''; // Clear the input field
+        }
+      }
+    });
+  });
+
+    document.addEventListener('DOMContentLoaded', () => {
+    const copyButton = document.getElementById('copy-link-button');
+
+    copyButton.addEventListener('click', async () => {
+      const url = window.location.href; // Get the current URL
+      try {
+        await navigator.clipboard.writeText(url); // Copy URL to clipboard
+        alert('Invite link copied to clipboard!'); // Notify the user
+      } catch (err) {
+        console.error('Failed to copy: ', err);
+      }
+    });
+  });
+</script>

@@ -2,8 +2,8 @@
 import "@hotwired/turbo-rails"
 import "controllers"
 
+//= require_tree .
 
-  
   document.addEventListener('turbo:load', function () {
     console.log("JavaScript loaded with Turbo");
     console.log('JavaScript loaded');
@@ -41,7 +41,7 @@ import "controllers"
       }
     });
 
-    document.addEventListener('turbo:load', function () { 
+    document.addEventListener('turbo:load', function () {
       const stars = document.querySelectorAll('#star-rating .star');
       const ratingInput = document.getElementById('selected-rating');
       console.log('JavaScript loaded');
@@ -60,8 +60,8 @@ import "controllers"
       stars.forEach(star => {
         star.addEventListener('click', function () {
           const ratingValue = this.getAttribute('data-value');
-          ratingInput.value = ratingValue; 
-          updateStarColors(ratingValue); 
+          ratingInput.value = ratingValue;
+          updateStarColors(ratingValue);
         });
       });
 
@@ -81,30 +81,30 @@ import "controllers"
       const randomContainer = document.getElementById('random-movies-container');
         const popularContainer = document.getElementById('popular-movies-container');
         const upcomingContainer = document.getElementById('upcoming-movies-container');
-        const scrollAmount = 1200; 
-    
+        const scrollAmount = 1200;
+
         function smoothScrollTo(container, target) {
             const start = container.scrollLeft;
             const change = target - start;
             const duration = 500;
             let startTime = null;
-    
+
             function animateScroll(timestamp) {
                 if (!startTime) startTime = timestamp;
                 const elapsed = timestamp - startTime;
                 const progress = Math.min(elapsed / duration, 1);
-                const easeInOut = progress < 0.5 ? 2 * progress * progress : -1 + (4 - 2 * progress) * progress; 
-    
+                const easeInOut = progress < 0.5 ? 2 * progress * progress : -1 + (4 - 2 * progress) * progress;
+
                 container.scrollLeft = start + change * easeInOut;
-    
+
                 if (elapsed < duration) {
                     requestAnimationFrame(animateScroll);
                 }
             }
-    
+
             requestAnimationFrame(animateScroll);
         }
-    
+
         function scrollLeft(container) {
             if (container) {
                 const target = Math.max(0, container.scrollLeft - scrollAmount);
@@ -113,7 +113,7 @@ import "controllers"
                 console.error('Container not found');
             }
         }
-    
+
         function scrollRight(container) {
             if (container) {
                 const maxScrollLeft = container.scrollWidth - container.clientWidth;
@@ -123,17 +123,17 @@ import "controllers"
                 console.error('Container not found');
             }
         }
-    
+
         const leftArrows = document.querySelectorAll('.left-arrow');
         const rightArrows = document.querySelectorAll('.right-arrow');
-    
+
         leftArrows.forEach(arrow => {
             arrow.addEventListener('click', () => {
                 const container = arrow.closest('.relative').querySelector('.flex');
                 scrollLeft(container);
             });
         });
-    
+
         rightArrows.forEach(arrow => {
             arrow.addEventListener('click', () => {
                 const container = arrow.closest('.relative').querySelector('.flex');
@@ -141,12 +141,12 @@ import "controllers"
             });
         });
     });
-    
+
     document.addEventListener("scroll", () => {
       const searchBar = document.querySelector(".fixed-search-bar");
       const buttonText = document.getElementById('search-text');
       const searchButton = document.getElementById('search-button');
-    
+
       if (window.scrollY > 30) {
         searchBar.classList.add("scrolled");
         buttonText.innerHTML = `<img src="${document.getElementById('search-button').dataset.magnifier}" alt="Search" class="h-5 w-5 invert" />`;
@@ -157,4 +157,4 @@ import "controllers"
         searchButton.classList.remove("circular");
       }
     });
-    
+    import "./channels"

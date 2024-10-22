@@ -8,13 +8,16 @@ class User < ApplicationRecord
   has_many :leaderboards, dependent: :destroy
   has_many :user_watch_parties, dependent: :destroy
   has_many :watch_parties, through: :user_watch_parties
-  has_many :discussions, dependent: :destroy
   has_many :comments, dependent: :destroy
   has_many :user_challenges, dependent: :destroy
   has_many :user_badges
   has_many :badges, through: :user_badges
   has_many :watched_contents, dependent: :destroy
   has_many :contents, through: :watched_contents
+  has_many :watch_parties
+  has_many :messages
+  has_many :discussion_users
+  has_many :discussions, through: :discussion_users
 
   has_one_attached :avatar
 
