@@ -1,7 +1,7 @@
 <div class="container mx-auto px-4 py-8">
    <h1 class="text-4xl font-bold text-white mb-8">Your Watchlist</h1>
 
-  <div class="grid grid-cols-1 md:grid-cols-4 gap-8">
+  <div class="grid grid-cols-1 md:grid-cols-3 gap-8">
   <%#  <div class="col-span-1 bg-gradient-to-b from-slate-800 to-slate-900 p-6 border border-gray-700 rounded-lg shadow-lg text-gray-200">
       <h3 class="text-xl font-bold mb-6">Filter</h3>
       <div class="mb-6">
@@ -30,7 +30,7 @@
       </div>
     </div> %>
 
-    <div class="col-span-3 grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-6">
+    <div class="col-span-3 grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-6">
   <% @watchlist_items.each do |item| %>
     <div id="watchlist-item-<%= item.id %>" class="relative p-[2px] h-full overflow-hidden rounded-lg hover:bg-[conic-gradient(from_90deg_at_50%_50%,#E2CBFF_0%,#393BB2_50%,#E2CBFF_100%)] transition duration-300">
       <div class="bg-gray-800 h-full p-4 border border-transparent rounded-lg shadow-lg hover:shadow-xl flex flex-col">
