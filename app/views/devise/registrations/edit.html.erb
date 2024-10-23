@@ -14,18 +14,17 @@
       <%= f.label :username, class: "block text-lg font-semibold text-gray-200 mb-2" %>
       <%= f.text_field :username, autofocus: true, autocomplete: "username", class: "w-full p-3 bg-gray-800 text-gray-200 rounded-lg border border-gray-600 focus:ring-2 focus:ring-purple-500 focus:ring-opacity-50 focus:border-transparent focus:outline-none" %>
     </div>
+  <div class="mb-4">
+    <%= f.label :avatar, "Profile Picture", class: "block text-lg font-semibold text-gray-200 mb-2" %>
+    <%= f.file_field :avatar, class: "w-full p-2 bg-gray-800 text-gray-200 border border-gray-600 rounded-lg focus:ring-2 focus:ring-purple-500 focus:ring-opacity-50 focus:border-transparent focus:outline-none" %>
+  </div>
 
+  <% if resource.avatar? %>
     <div class="mb-4">
-      <%= f.label :avatar, "Profile Picture", class: "block text-lg font-semibold text-gray-200 mb-2" %>
-      <%= f.file_field :avatar, class: "w-full p-2 bg-gray-800 text-gray-200 border border-gray-600 rounded-lg focus:ring-2 focus:ring-purple-500 focus:ring-opacity-50 focus:border-transparent focus:outline-none" %>
+      <p class="text-lg text-gray-400">Current Avatar:</p>
+      <%= image_tag resource.avatar.url, style: "width: 100px; height: 100px;", class: "rounded-full border-2 border-gray-500 shadow-lg" %>
     </div>
-
-    <% if resource.avatar.attached? %>
-      <div class="mb-4">
-        <p class="text-lg text-gray-400">Current Avatar:</p>
-        <%= image_tag resource.avatar, style: "width: 100px; height: 100px;", class: "rounded-full border-2 border-gray-500 shadow-lg" %>
-      </div>
-    <% end %>
+  <% end %>
 
     <div class="mb-4">
       <%= f.label :email, class: "block text-lg font-semibold text-gray-200 mb-2" %>
