@@ -5,14 +5,14 @@ class WatchlistItemsController < ApplicationController
 
 @directors = Director.joins(:directors_contents)
                      .joins(:contents)
-                     .where("contents.tmdb_rating >= ?", 8.2)
+                     .where("contents.tmdb_rating > ? AND contents.tmdb_rating < ?", 7.9, 9.5)
                      .group("directors.id")
                      .order("RANDOM()")
                      .limit(20)
 
 @actors = Actor.joins(:actors_contents)
                .joins(:contents)
-               .where("contents.tmdb_rating >= ?", 8.2)
+               .where("contents.tmdb_rating > ? AND contents.tmdb_rating < ?", 8.0, 9.5)
                .group("actors.id")
                .order("RANDOM()")
                .limit(20)
