@@ -1,6 +1,5 @@
 require 'open-uri'
 
-
 tmdb_service = TmdbService.new
 config = Tmdb::Configuration.get
 base_url = config.images.base_url
@@ -67,20 +66,21 @@ end
 
 total_movies_to_seed = 50000
 movies_seeded = 0
-page_number = 1
 
-while movies_seeded < total_movies_to_seed
-  popular_movies_data = tmdb_service.fetch_popular_movies(page_number)
+(2005..2024).each do |year|
+  (1..20).each do |page|
+    movies = tmdb_service.fetch_discover_movies(page, year)
+    break if movies.empty?
 
-  break if popular_movies_data.empty?
+    movies.each do |movie_data|
+      seed_movie(movie_data, base_url, tmdb_service)
+      movies_seeded += 1
+      break if movies_seeded >= total_movies_to_seed
+    end
 
-  popular_movies_data.each do |movie_data|
-    seed_movie(movie_data, base_url, tmdb_service)
-    movies_seeded += 1
     break if movies_seeded >= total_movies_to_seed
   end
-
-  page_number += 1
+  break if movies_seeded >= total_movies_to_seed
 end
 
 puts "Seeding complete! Total movies seeded: #{movies_seeded}"
