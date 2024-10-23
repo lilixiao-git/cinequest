@@ -1,0 +1,82 @@
+<div class="max-w-[68rem] my-8 mx-auto bg-gradient-to-b from-slate-800 to-slate-900 p-6 border border-gray-700 rounded-lg shadow-lg text-gray-200">
+  <h1 class="text-4xl font-bold text-white mb-6">Cine Challenges</h1>
+  <p class="text-xl text-gray-300 mb-4">Take on exciting challenges and earn exclusive badges!</p>
+  <p class="text-lg text-gray-400 mb-6">Complete challenges across genres, directors, and more. Compete and rise to the top of the leaderboard!</p>
+
+  <!-- Challenges Section -->
+  <h2 class="text-3xl font-bold text-white mb-4">Current Challenges</h2>
+  <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-8 mb-10">
+
+    <!-- Fake Challenge 1: Director's Challenge -->
+    <div class="bg-gray-800 p-6 rounded-lg shadow-lg">
+      <h3 class="text-2xl font-bold text-purple-300 mb-4">Director's Spotlight Challenge</h3>
+      <p class="text-gray-300 mb-4">Watch 5 movies directed by the legendary director <span class="text-purple-400">Christopher Nolan</span> and unlock the "Visionary Director" badge!</p>
+      <%= link_to "#", class: "relative inline-flex h-12 overflow-hidden rounded-full p-[1px] focus:outline-none focus:ring-2 focus:ring-purple-500 focus:ring-offset-2 focus:ring-offset-slate-50" do %>
+        <span class="absolute inset-[-1000%] animate-[spin_2s_linear_infinite] bg-[conic-gradient(from_90deg_at_50%_50%,#E2CBFF_0%,#393BB2_50%,#E2CBFF_100%)]"></span>
+        <span class="inline-flex h-full w-full cursor-pointer items-center justify-center rounded-full bg-slate-950 px-6 py-3 text-sm font-medium text-white backdrop-blur-3xl">
+          Join Challenge
+        </span>
+      <% end %>
+    </div>
+
+    <!-- Fake Challenge 2: Genre Challenge -->
+    <div class="bg-gray-800 p-6 rounded-lg shadow-lg">
+      <h3 class="text-2xl font-bold text-purple-300 mb-4">Action Hero Challenge</h3>
+      <p class="text-gray-300 mb-4">Binge-watch 6 action-packed movies and become an "Action Hero"! This challenge will test your stamina for high-octane cinema.</p>
+      <%= link_to "#", class: "relative inline-flex h-12 overflow-hidden rounded-full p-[1px] focus:outline-none focus:ring-2 focus:ring-purple-500 focus:ring-offset-2 focus:ring-offset-slate-50" do %>
+        <span class="absolute inset-[-1000%] animate-[spin_2s_linear_infinite] bg-[conic-gradient(from_90deg_at_50%_50%,#E2CBFF_0%,#393BB2_50%,#E2CBFF_100%)]"></span>
+        <span class="inline-flex h-full w-full cursor-pointer items-center justify-center rounded-full bg-slate-950 px-6 py-3 text-sm font-medium text-white backdrop-blur-3xl">
+          Join Challenge
+        </span>
+      <% end %>
+    </div>
+
+    <!-- Fake Challenge 3: Genre Challenge -->
+    <div class="bg-gray-800 p-6 rounded-lg shadow-lg">
+      <h3 class="text-2xl font-bold text-purple-300 mb-4">Animation Masterpiece Challenge</h3>
+      <p class="text-gray-300 mb-4">Watch 4 critically acclaimed animated films and earn the "Animation Enthusiast" badge! Explore the beauty of animated storytelling.</p>
+      <%= link_to "#", class: "relative inline-flex h-12 overflow-hidden rounded-full p-[1px] focus:outline-none focus:ring-2 focus:ring-purple-500 focus:ring-offset-2 focus:ring-offset-slate-50" do %>
+        <span class="absolute inset-[-1000%] animate-[spin_2s_linear_infinite] bg-[conic-gradient(from_90deg_at_50%_50%,#E2CBFF_0%,#393BB2_50%,#E2CBFF_100%)]"></span>
+        <span class="inline-flex h-full w-full cursor-pointer items-center justify-center rounded-full bg-slate-950 px-6 py-3 text-sm font-medium text-white backdrop-blur-3xl">
+          Join Challenge
+        </span>
+      <% end %>
+    </div>
+
+  </div>
+
+  <!-- Leaderboard Section -->
+  <h2 class="text-3xl font-bold text-white mb-4">Leaderboard</h2>
+  <div class="bg-gray-800 p-6 rounded-lg shadow-lg">
+    <div class="overflow-x-auto">
+      <table class="min-w-full text-left">
+        <thead>
+          <tr class="text-gray-400 text-sm uppercase tracking-wider">
+            <th class="py-3 px-6">Rank</th>
+            <th class="py-3 px-6">Avatar</th>
+            <th class="py-3 px-6">Username</th>
+            <th class="py-3 px-6">Level</th>
+            <th class="py-3 px-6">Badges</th>
+          </tr>
+        </thead>
+        <tbody>
+          <% @leaderboard.each_with_index do |user, index| %>
+            <tr class="border-b border-gray-700">
+              <td class="py-3 px-6 text-purple-400"><%= index + 1 %></td>
+              <td class="py-3 px-6">
+                <%= image_tag user[:avatar], alt: user[:username], class: "w-10 h-10 rounded-full" %>
+              </td>
+              <td class="py-3 px-6 text-white"><%= user[:username] %></td>
+              <td class="py-3 px-6 text-gray-200">Level <%= user[:level] %></td>
+              <td class="py-3 px-6 flex space-x-2">
+                <% user[:badges].each do |badge| %>
+                  <img src="<%= asset_path(badge[:image_url]) %>" alt="<%= badge[:name] %>" class="w-8 h-8 rounded-full">
+                <% end %>
+              </td>
+            </tr>
+          <% end %>
+        </tbody>
+      </table>
+    </div>
+  </div>
+</div>
