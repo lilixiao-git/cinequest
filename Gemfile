@@ -69,4 +69,3 @@ gem "themoviedb-api"
 gem "tailwindcss-rails"
 
 gem 'cloudinary', '~> 1.24.0'
-gem 'carrierwave', '~> 2.2'

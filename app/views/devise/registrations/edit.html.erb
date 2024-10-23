@@ -22,7 +22,7 @@
 <% if resource.avatar.present? %>
   <div class="mb-4">
     <p class="text-lg text-gray-400">Current Avatar:</p>
-    <%= image_tag resource.avatar.url, style: "width: 100px; height: 100px;", class: "rounded-full border-2 border-gray-500 shadow-lg" %>
+    <%= cl_image_tag resource.avatar, alt: "Current Avatar", style: "width: 100px; height: 100px;", class: "rounded-full border-2 border-gray-500 shadow-lg" %>
   </div>
 <% end %>
 
