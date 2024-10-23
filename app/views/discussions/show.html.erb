@@ -3,7 +3,7 @@
   <div class="bg-gradient-to-b from-slate-950 to-gray-900 p-8 rounded-lg shadow-lg">
     <h1 class="text-4xl font-bold text-white mb-4"><%= @discussion.title %></h1>
     <div class="flex items-center justify-between">
-      <h1 class="text-4xl font-bold text-white mb-4"><%= @discussion.title %></h1>
+      <p class="text-1xl text-white mb-4"><%= @discussion.body %></p>
 
       <% if current_user == @discussion.user %>
         <%= button_to discussion_path(@discussion), method: :delete, data: { confirm: 'Are you sure you want to delete this discussion?' }, class: "relative inline-flex h-12 overflow-hidden rounded-full p-[1px] focus:outline-none focus:ring-2 focus:ring-slate-400 focus:ring-offset-2 focus:ring-offset-slate-50" do %>
