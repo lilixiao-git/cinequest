@@ -13,13 +13,11 @@ def create
       format.turbo_stream do
         render turbo_stream: turbo_stream.append("chat-box", partial: "messages/message", locals: { message: @message })
       end
-      format.html { redirect_to @watch_party }
+      format.html { redirect_to @watch_party } # Fallback for non-Turbo requests
     end
   else
     respond_to do |format|
-      format.turbo_stream do
-        render turbo_stream: turbo_stream.replace("message-form", partial: "messages/form", locals: { watch_party: @watch_party, message: @message })
-      end
+      format.turbo_stream { render turbo_stream: turbo_stream.replace("message-form", partial: "messages/form", locals: { watch_party: @watch_party, message: @message }) }
       format.html { redirect_to @watch_party, alert: "Message could not be sent." }
     end
   end

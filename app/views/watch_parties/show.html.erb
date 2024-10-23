@@ -1,9 +1,7 @@
 <div class="relative flex items-center justify-center px-8 py-4 h-[40rem] overflow-hidden bg-cover bg-center">
-  <!-- Background Gradient -->
   <div class="absolute inset-0 bg-gradient-to-b from-slate-900/70 to-gray-900/40 z-10"></div>
 
   <div class="flex w-full h-full">
-    <!-- Video Section (2/3) -->
     <div class="w-2/3 h-full mx-4">
       <div class="relative z-20 text-center w-full h-full">
         <iframe
@@ -35,22 +33,6 @@
   </div>
 </div>
 
-<script>
-  document.addEventListener("DOMContentLoaded", function() {
-    const refreshInterval = 2000; // 2 seconds
-
-    // Function to refresh the Turbo Frame from the server
-    function refreshMessages() {
-      const turboFrame = document.querySelector('turbo-frame#chat-box');
-      if (turboFrame) {
-        turboFrame.reload(); // Reloads the turbo frame to fetch the latest content from the server
-      }
-    }
-
-    // Set interval to refresh the Turbo Frame
-    setInterval(refreshMessages, refreshInterval);
-  });
-</script>
 
 <div class="container items-center justify-center mx-14 py-8">
   <div class="flex justify-between  mb-4">

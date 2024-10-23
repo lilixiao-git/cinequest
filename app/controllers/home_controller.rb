@@ -1,6 +1,6 @@
 class HomeController < ApplicationController
   def index
-    @random_movies = Content.includes(:genres).where("tmdb_rating > ?", 7.9).order("RANDOM()").limit(50)
+    @random_movies = Content.includes(:genres).where("tmdb_rating > ? AND tmdb_rating < ?", 7.9, 9.8).order("RANDOM()").limit(50)
     @popular_movies = fetch_movies_from_tmdb(Tmdb::Movie.popular, 55) || []
     @upcoming_movies = fetch_movies_from_tmdb(Tmdb::Movie.upcoming, 200) || []
     Rails.logger.info("Random Movies with Genres: #{@random_movies.map { |m| [ m.title, m.genres.pluck(:name) ] }}")
