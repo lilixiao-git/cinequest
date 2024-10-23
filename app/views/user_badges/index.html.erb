@@ -1,0 +1,32 @@
+
+<% content_for :title, "My Badges" %>
+
+<div class="max-w-4xl mx-auto px-4 py-8">
+  <h1 class="text-2xl font-bold text-center text-white">My Badges</h1>
+
+  <% if @user_badges.any? %>
+    <div class="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-3 gap-6 mt-6">
+      <% @user_badges.each do |user_badge| %>
+        <div class="bg-gray-800 rounded-lg shadow-md p-4 text-center">
+          <div class="mb-2">
+            <% if user_badge.badge.image.present? %>
+              <%= image_tag user_badge.badge.image.url, alt: user_badge.badge.name, class: "h-16 w-16 mx-auto" %>
+            <% else %>
+              <div class="h-16 w-16 mx-auto bg-gray-700 rounded-full flex items-center justify-center">
+                <i class="fas fa-award text-white text-3xl"></i> <%# Placeholder icon if no image %>
+              </div>
+            <% end %>
+          </div>
+          <h2 class="text-lg font-semibold text-purple-200"><%= user_badge.badge.name %></h2>
+          <p class="text-gray-400"><%= user_badge.badge.description %></p>
+        </div>
+      <% end %>
+    </div>
+  <% else %>
+    <p class="text-center text-gray-400 mt-4">You have no badges yet.</p>
+  <% end %>
+  
+  <div class="mt-8 text-center">
+    <%= link_to "Back to Account", edit_user_registration_path, class: "text-purple-200 hover:underline" %>
+  </div>
+</div>
