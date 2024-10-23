@@ -20,3 +20,66 @@
     <% end %>
   <% end %>
 </div>
+
+<% if @movies.total_pages > 1 %>
+  <div class="pagination mx-12 my-6 backdrop-blur-[2px] bg-gradient-to-r from-blue-950/10 via-purple-950/35 to-blue-950/10 bg-opacity-50 shadow-lg">
+    <%= link_to 'Previous', movies_by_director_path(@director.id, page: @movies.prev_page), class: 'page' if @movies.prev_page %>
+
+    <% start_page = 1 %>
+    <% end_page = @movies.total_pages %>
+    <% visible_pages = 3 %> 
+
+    <%= link_to start_page, movies_by_director_path(@director.id, page: start_page), class: "page #{'current' if start_page == @movies.current_page}" %>
+
+    <% if @movies.current_page > visible_pages + 1 %>
+      <span class="page">...</span>
+    <% end %>
+
+    <% ([@movies.current_page - visible_pages, start_page + 1].max..[@movies.current_page + visible_pages, end_page - 1].min).each do |page| %>
+      <%= link_to page, movies_by_director_path(@director.id, page: page), class: "page #{'current' if page == @movies.current_page}" %>
+    <% end %>
+
+    <% if @movies.current_page < end_page - visible_pages %>
+      <span class="page">...</span>
+    <% end %>
+
+    <%= link_to end_page, movies_by_director_path(@director.id, page: end_page), class: "page #{'current' if end_page == @movies.current_page}" %>
+
+    <%= link_to 'Next', movies_by_director_path(@director.id, page: @movies.next_page), class: 'page' if @movies.next_page %>
+  </div>
+<% end %>
+
+<style>
+    .pagination {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  border-radius: 10px; 
+  padding: 10px 20px; 
+  box-shadow: 0 4px 20px rgba(0, 0, 0, 0.2); 
+}
+
+.pagination .page {
+  color: #ffffff;
+  padding: 5px 10px;
+  margin: 0 5px; 
+  border-radius: 5px;
+  transition: all 0.3s ease;
+}
+
+.pagination .page:hover {
+  background: slateblue; 
+  color: #ffffff;
+  cursor: pointer;
+}
+
+.pagination .disabled {
+  color: rgba(255, 255, 255, 0.5);
+}
+
+.pagination .current {
+  background: slategrey;
+  opacity: 0.8;
+  color: #ffffff;
+}
+</style>

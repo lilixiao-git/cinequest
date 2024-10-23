@@ -1,7 +1,10 @@
 class WatchlistItemsController < ApplicationController
   def index
     @watchlist_items = current_user.watchlist_items.includes(content: [ :actors, :directors ])
-@genres = Genre.where(name: [ "Action", "Animation", "Science Fiction", "Comedy", "Drama", "Documentary", "Adventure", "Fantasy", "Horror" ])
+    @genres = Genre.where(name: [
+      "Action", "Animation", "Science Fiction", "Comedy", "Drama",
+      "Documentary", "Adventure", "Fantasy", "Horror"
+    ])
 
 @directors = Director.joins(:directors_contents)
                      .joins(:contents)
@@ -9,7 +12,7 @@ class WatchlistItemsController < ApplicationController
                      .group("directors.id")
                      .having("COUNT(contents.id) >= ?", 3)
                      .order("RANDOM()")
-                     .limit(20)
+                     .limit(10)
 
 
 @actors = Actor.joins(:actors_contents)
@@ -17,7 +20,7 @@ class WatchlistItemsController < ApplicationController
                .where("contents.tmdb_rating > ? AND contents.tmdb_rating < ?", 8.0, 9.5)
                .group("actors.id")
                .order("RANDOM()")
-               .limit(20)
+               .limit(10)
   end
 
 
