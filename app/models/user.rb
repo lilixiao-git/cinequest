@@ -24,7 +24,7 @@ class User < ApplicationRecord
   has_many :user_watch_party_participants, dependent: :destroy
   has_many :joined_watch_parties, through: :user_watch_party_participants, source: :watch_party
 
-  validates :avatar, presence: true, allow_blank: true
+  mount_uploader :avatar, AvatarUploader
 
 
   # Devise authentication

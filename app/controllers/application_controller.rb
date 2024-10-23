@@ -1,15 +1,19 @@
 class ApplicationController < ActionController::Base
   before_action :configure_permitted_parameters, if: :devise_controller?
 
-  allow_browser versions: :modern
-
   def update_resource(resource, params)
     if params[:avatar].present?
-      upload_result = Cloudinary::Uploader.upload(params[:avatar].path)
-      params[:avatar] = upload_result['public_id']
+      upload_result = Cloudinary::Uploader.upload(params[:avatar].tempfile.path)
+      public_id = upload_result['public_id']
+
+      params[:avatar] = public_id
     end
 
-    resource.update(params)
+    if params[:current_password].blank?
+      resource.update(params.except(:current_password))
+    else
+      resource.update_with_password(params)
+    end
   end
 
   protected

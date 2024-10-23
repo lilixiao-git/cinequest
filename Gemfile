@@ -68,4 +68,6 @@ gem "image_processing", "~> 1.2"
 gem "themoviedb-api"
 gem "tailwindcss-rails"
 
-gem 'cloudinary', '~> 1.24.0'
+gem 'cloudinary'
+
+gem "carrierwave"
