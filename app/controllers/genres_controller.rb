@@ -15,6 +15,10 @@ class GenresController < ApplicationController
       @movies = @movies.where("tmdb_rating >= ?", params[:tmdb_rating])
     end
 
+    if params[:search].present?
+      @movies = @movies.where("title ILIKE ?", "%#{params[:search]}%")
+    end
+
     @movies = @movies.page(params[:page]).per(20)
     render "genres/movies"
   end
