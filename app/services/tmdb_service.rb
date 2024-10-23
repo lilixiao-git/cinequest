@@ -13,6 +13,17 @@ class TmdbService
     Tmdb::Genre.movie_list.map { |g| [ g.id, g.name ] }.to_h
   end
 
+  def fetch_discover_movies(page_number = 1, year = nil)
+    options = {
+      page: page_number,
+      include_adult: false,
+      sort_by: "popularity.desc"
+    }
+    options[:primary_release_year] = year if year
+
+    Tmdb::Discover.movie(options).results
+  end
+
   def fetch_popular_movies(page_number = 1)
     movies_data = Tmdb::Movie.popular(page: page_number, include_adult: false).results
     movies_data.map do |movie|
