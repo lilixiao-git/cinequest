@@ -1,17 +1,5 @@
 require 'open-uri'
 
-WatchlistItem.destroy_all
-ActorsContent.delete_all
-DirectorsContent.delete_all
-Badge.delete_all
-Actor.delete_all
-Director.delete_all
-ContentGenre.destroy_all
-WatchedContent.destroy_all
-Genre.delete_all
-Review.delete_all
-Content.delete_all
-
 
 tmdb_service = TmdbService.new
 config = Tmdb::Configuration.get
@@ -29,8 +17,9 @@ def seed_movie(movie_data, base_url, tmdb_service)
     c.tmdb_rating = movie_data.vote_average
   end
 
-  detailed_movie_data = tmdb_service.fetch_movies([ movie_data.id ]).first
+  return if content.persisted?
 
+  detailed_movie_data = tmdb_service.fetch_movies([movie_data.id]).first
   detailed_movie = Tmdb::Movie.detail(movie_data.id)
 
   if detailed_movie.genres.present?
@@ -39,10 +28,7 @@ def seed_movie(movie_data, base_url, tmdb_service)
         g.name = genre.name
       end
     end
-    puts "Mapped genres for #{detailed_movie.title}: #{genres.map(&:name).join(', ')}"
     content.genres = genres
-  else
-    puts "No genres found for #{detailed_movie.title}: #{detailed_movie.genres.inspect}"
   end
 
   director_data = detailed_movie_data.director
@@ -50,12 +36,8 @@ def seed_movie(movie_data, base_url, tmdb_service)
     director = Director.find_or_initialize_by(name: director_data[:name]) do |d|
       d.picture = director_data[:picture]
     end
-
-    director.save unless director.persisted?  # Ensure the director is saved
-
+    director.save unless director.persisted?
     content.directors << director unless content.directors.include?(director)
-  else
-    puts "No director found for movie: #{content.title}"
   end
 
   top_actors = detailed_movie_data.actors
@@ -63,9 +45,7 @@ def seed_movie(movie_data, base_url, tmdb_service)
     actor = Actor.find_or_initialize_by(name: actor_data[:name]) do |a|
       a.picture = tmdb_service.fetch_actor_pic(actor_data[:id])
     end
-
-    actor.save unless actor.persisted?  # Ensure the actor is saved
-
+    actor.save unless actor.persisted?
     content.actors << actor unless content.actors.include?(actor)
   end
 
@@ -73,22 +53,19 @@ def seed_movie(movie_data, base_url, tmdb_service)
     poster_url = "#{base_url}w500#{content.poster_path}"
     begin
       content.poster_image.attach(io: URI.open(poster_url), filename: "#{content.title.parameterize}.jpg")
-      puts "Attached poster for: #{content.title}"
     rescue => e
       puts "Failed to attach poster for #{content.title}: #{e.message}"
     end
   end
 
-
   if content.save
-    puts "Created/Updated: #{content.title} with Directors: #{content.directors.map(&:name).join(', ')} with Genres: #{content.genres.map(&:name).join(', ')}"
+    puts "Created: #{content.title} with Directors: #{content.directors.map(&:name).join(', ')} and Genres: #{content.genres.map(&:name).join(', ')}"
   else
     puts "Failed to save content: #{content.errors.full_messages.join(', ')}"
   end
 end
 
-
-total_movies_to_seed = 13550
+total_movies_to_seed = 100
 movies_seeded = 0
 page_number = 1
 
@@ -107,5 +84,3 @@ while movies_seeded < total_movies_to_seed
 end
 
 puts "Seeding complete! Total movies seeded: #{movies_seeded}"
-
-puts "Updated existing movies with director and actor images."
