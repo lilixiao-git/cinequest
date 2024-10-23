@@ -16,8 +16,8 @@
     </div>
 
     <div class="flex items-center space-x-4">
-      <% if @discussion.user.avatar.attached? %>
-        <%= image_tag @discussion.user.avatar.variant(resize_to_fill: [50, 50]), alt: @discussion.user.username, class: 'w-10 h-10 rounded-full' %>
+      <% if @discussion.user.avatar.present? %>
+        <%= cl_image_tag @discussion.user.avatar.url, transformation: [{ width: 50, height: 50, crop: :fill }], alt: @discussion.user.username, class: 'w-10 h-10 rounded-full' %>
       <% else %>
         <%= image_tag 'default_avatar.png', alt: @discussion.user.username, class: 'w-10 h-10 rounded-full' %>
       <% end %>
@@ -46,16 +46,13 @@
             </button>
 
             <!-- Back Button -->
-           <%= link_to discussions_path, class: "relative inline-flex h-12 overflow-hidden rounded-full p-[1px] focus:outline-none focus:ring-2 focus:ring-slate-400 focus:ring-offset-2 focus:ring-offset-slate-50" do %>
-  <span class="absolute inset-[-1000%] animate-[spin_2s_linear_infinite] bg-[conic-gradient(from_90deg_at_50%_50%,#E2CBFF_0%,#393BB2_50%,#E2CBFF_100%)]"></span>
-  <span class="inline-flex h-full w-full cursor-pointer items-center justify-center rounded-full bg-slate-950 px-4 py-1 text-sm font-medium text-white backdrop-blur-3xl">
-    Back to All Topics
-  </span>
-<% end %>
-
-
+            <%= link_to discussions_path, class: "relative inline-flex h-12 overflow-hidden rounded-full p-[1px] focus:outline-none focus:ring-2 focus:ring-slate-400 focus:ring-offset-2 focus:ring-offset-slate-50" do %>
+              <span class="absolute inset-[-1000%] animate-[spin_2s_linear_infinite] bg-[conic-gradient(from_90deg_at_50%_50%,#E2CBFF_0%,#393BB2_50%,#E2CBFF_100%)]"></span>
+              <span class="inline-flex h-full w-full cursor-pointer items-center justify-center rounded-full bg-slate-950 px-4 py-1 text-sm font-medium text-white backdrop-blur-3xl">
+                Back to All Topics
+              </span>
+            <% end %>
           </div>
-
         <% end %>
       </div>
 
@@ -67,8 +64,8 @@
             <div class="mb-6 border-b border-gray-700 pb-6">
               <div class="flex items-center justify-between mb-2">
                 <div class="flex items-center space-x-4">
-                  <% if comment.user.avatar.attached? %>
-                    <%= image_tag comment.user.avatar.variant(resize_to_fill: [40, 40]), alt: comment.user.username, class: 'w-8 h-8 rounded-full' %>
+                  <% if comment.user.avatar.present? %>
+                    <%= cl_image_tag comment.user.avatar.url, transformation: [{ width: 40, height: 40, crop: :fill }], alt: comment.user.username, class: 'w-8 h-8 rounded-full' %>
                   <% else %>
                     <%= image_tag 'default_avatar.png', alt: comment.user.username, class: 'w-8 h-8 rounded-full' %>
                   <% end %>
@@ -91,7 +88,7 @@
           <p class="text-gray-400">No comments yet. Be the first to comment!</p>
         <% end %>
       </div>
-
+    </div>
 
     <!-- Related Discussions section -->
     <div class="w-full lg:w-1/3">

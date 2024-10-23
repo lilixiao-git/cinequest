@@ -1,9 +1,9 @@
 <div class="flex-shrink-0 mt-4">
-  <% if message.user.avatar.attached? %>
-    <%= image_tag message.user.avatar.variant(resize_to_fill: [40, 40]), alt: message.user.username, class: "rounded-full w-10 h-10" %>
-  <% else %>
-    <%= image_tag 'default_avatar.png', alt: message.user.username, class: "rounded-full w-10 h-10" %>
-  <% end %>
+<% if message.user.avatar.present? %>
+  <%= cl_image_tag message.user.avatar.url, transformation: [{ width: 40, height: 40, crop: :fill }], alt: message.user.username, class: "rounded-full w-10 h-10" %>
+<% else %>
+  <%= image_tag 'default_avatar.png', alt: message.user.username, class: "rounded-full w-10 h-10" %>
+<% end %>
 </div>
 
 <div class="flex-1">

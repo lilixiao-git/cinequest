@@ -24,9 +24,14 @@
 <% @content.reviews.each do |review| %>
   <div class="review">
     <div class="review_user">
-      <p><strong><%= review.user.username %></strong>
-      <%= image_tag review.user.avatar.variant(resize_to_fill: [50, 50]), alt: "Avatar", class: "w-12 h-12 rounded-full" if review.user.avatar.attached? ? review.user.avatar : 'default_avatar.png' %></p>
-    </div>
+  <p><strong><%= review.user.username %></strong>
+  <% if review.user.avatar.present? %>
+    <%= cl_image_tag review.user.avatar.url, transformation: [{ width: 50, height: 50, crop: :fill }], alt: "Avatar", class: "w-12 h-12 rounded-full" %>
+  <% else %>
+    <%= image_tag 'default_avatar.png', alt: "Avatar", class: "w-12 h-12 rounded-full" %>
+  <% end %>
+  </p>
+</div>
     <p>Rating: <%= review.rating %>/5</p>
     <p><%= review.comment %></p>
     <p>Reviewed on: <%= review.created_at.strftime("%b %d, %Y") %></p>

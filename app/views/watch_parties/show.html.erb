@@ -91,13 +91,13 @@
   <div id="participants-list" class="flex flex-wrap gap-4">
     <% @watch_party.participants.each do |participant| %>
       <div class="flex items-center space-x-3 bg-gray-800 p-4 rounded-lg shadow-lg">
-        <div class="flex-shrink-0">
-          <% if participant.avatar.attached? %>
-            <%= image_tag participant.avatar.variant(resize_to_fill: [40, 40]), alt: participant.username, class: "rounded-full w-10 h-10 shadow-lg" %>
-          <% else %>
-            <%= image_tag 'default_avatar.png', alt: participant.username, class: "rounded-full w-10 h-10 shadow-lg" %>
-          <% end %>
-        </div>
+<div class="flex-shrink-0">
+  <% if participant.avatar.present? %>
+    <%= cl_image_tag participant.avatar.url, transformation: [{ width: 40, height: 40, crop: :fill }], alt: participant.username, class: "rounded-full w-10 h-10 shadow-lg" %>
+  <% else %>
+    <%= image_tag 'default_avatar.png', alt: participant.username, class: "rounded-full w-10 h-10 shadow-lg" %>
+  <% end %>
+</div>
         <strong class="text-white text-lg"><%= participant.username %></strong>
       </div>
     <% end %>

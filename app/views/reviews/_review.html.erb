@@ -1,11 +1,11 @@
 <div class="w-96 min-h-48 p-4 bg-gray-800 rounded-lg shadow-lg border border-gray-700" id="review_<%= review.id %>">
   <div class="flex items-center mb-2">
     <div class="w-10 h-10 rounded-full overflow-hidden mr-4">
-      <% if review.user.avatar.attached? %>
-        <%= image_tag review.user.avatar.variant(resize_to_fill: [40, 40]), alt: review.user.username, class: "object-cover w-full h-full" %>
-      <% else %>
-        <%= image_tag "default_avatar.png", alt: "Default Avatar", class: "object-cover w-full h-full" %>
-      <% end %>
+<% if review.user.avatar.present? %>
+  <%= cl_image_tag review.user.avatar.url, transformation: [{ width: 40, height: 40, crop: :fill }], alt: review.user.username, class: "object-cover w-full h-full" %>
+<% else %>
+  <%= image_tag "default_avatar.png", alt: "Default Avatar", class: "object-cover w-full h-full" %>
+<% end %>
     </div>
 
     <div class="flex flex-col">
