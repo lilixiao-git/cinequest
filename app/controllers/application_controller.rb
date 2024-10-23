@@ -6,8 +6,9 @@ class ApplicationController < ActionController::Base
   def update_resource(resource, params)
     if params[:avatar].present?
       upload_result = Cloudinary::Uploader.upload(params[:avatar].path)
-      resource.update(avatar: upload_result['public_id'])
+      params[:avatar] = upload_result['public_id']
     end
+
     resource.update(params)
   end
 
