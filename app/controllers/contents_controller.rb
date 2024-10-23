@@ -29,7 +29,22 @@ class ContentsController < ApplicationController
     @actors = @content.actors
     @directors = @content.directors
 
-    @watched_films_count = {}
+    # After retrieving the directors and actors
+    @directors = @content.directors
+    @actors = @content.actors
+
+    # Collect movies for each director (limit to 10 per director)
+    @director_movies = @directors.flat_map do |director|
+      director.contents.includes(:directors, :genres).limit(10)
+    end.uniq.first(10) # Limit total directors' movies to 10
+
+    # Collect movies for each actor (limit to 10 per actor)
+    @actor_movies = @actors.flat_map do |actor|
+      actor.contents.includes(:directors, :genres).limit(10)
+    end.uniq.first(10) # Limit total actors' movies to 10
+
+
+@watched_films_count = {}
 
     watched_contents = WatchedContent.where(user: current_user).includes(content: [ :actors, :directors ])
 

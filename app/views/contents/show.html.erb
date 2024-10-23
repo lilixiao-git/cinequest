@@ -105,10 +105,10 @@
   <h2 class="text-white text-2xl font-bold p-4">Cast</h2>
 
 
-<div class="flex gap-4 p-4 pt-6">
+<div class="flex flex-wrap gap-4 p-6">
   <% if @content.directors.any? %>
   <% director = @content.directors.first %> 
-<%= link_to movies_by_director_path(director), class: "relative w-24 h-24 mx-auto mr-32", data: { tooltip: "You have watched #{@watched_films_count[director.id] || 0} films directed by #{director.name}" } do %>
+<%= link_to movies_by_director_path(director), class: "relative w-24 h-24 mx-auto mr-14", data: { tooltip: "You have watched #{@watched_films_count[director.id] || 0} films directed by #{director.name}" } do %>
     <div class="absolute inset-0 rounded-full border-4 border-gradient" style="top: -2px; left: -2px; bottom: -2px; right: -2px;"></div> <!-- Gradient border -->
     <div class="relative w-full h-full bg-gray-600 rounded-full overflow-hidden group">
       <%= image_tag director.picture_url, alt: "Director", class: "w-full h-full object-cover" if director %>
@@ -120,10 +120,9 @@
 <% else %>
   <p>No director available</p>
 <% end %>
-
-
+<div class="border border-slate-500/50"></div>
  <% @actors.each do |actor| %>
-  <%= link_to movies_by_actor_path(actor), class: "relative w-24 h-24 mx-auto", data: { tooltip: "You have watched #{@watched_films_count[actor.id] || 0} films with #{actor.name}" } do %>
+  <%= link_to movies_by_actor_path(actor), class: "relative w-24 h-24 mx-auto ml-14", data: { tooltip: "You have watched #{@watched_films_count[actor.id] || 0} films with #{actor.name}" } do %>
     <div class="absolute inset-0 rounded-full border-4 border-gradient bg-gradient-to-r from-purple-500 to-blue-500" style="top: -2px; left: -2px; bottom: -2px; right: -2px;"></div> <!-- Gradient border -->
     <div class="relative w-full h-full bg-gray-600 rounded-full overflow-hidden group">
       <%= image_tag actor.picture_url, alt: actor.name, class: "w-full h-full object-cover" %>
@@ -133,7 +132,6 @@
     </div>
   <% end %>
 <% end %>
-
 </div>
 
 
@@ -274,8 +272,9 @@
     </div>
 
 
+  </div>
 
-  <div class="mt-8 p-4">
+<div class="my-6 mb-8 p-8 bg-slate-900 rounded-md shadow-md">
     <h2 class="text-2xl font-bold mb-6 text-white">Reviews</h2>
     <% if @reviews.any? %>
       <div class="flex gap-6 flex-wrap ">
@@ -288,8 +287,73 @@
     <% end %>
   </div>
 
-  <div class="p-4 mt-8">
-      <h2 class="text-2xl font-bold text-white">Related Picks</h2>
+<div class="my-6 mb-8 p-14 bg-slate-900 rounded-md shadow-md">
+<% if @content.directors.any? %>
+  <% director = @content.directors.first %> 
+  <h2 class="text-2xl font-bold text-white"><%= "More Movies by #{director.name}" %></h2>
+  
+  <% if @director_movies.empty? %>
+    <p class="text-gray-400">No movies found by this director.</p>
+  <% else %>
+    <div class="mt-8 overflow-x-auto hide-scrollbar">
+      <div id="director-movies-container" class="flex space-x-6 mb-3">
+        <% @director_movies.each do |director_movie| %>
+          <%= link_to content_path(director_movie.tmdb_id), class: "relative group flex-shrink-0 flex flex-col h-full rounded-lg overflow-hidden shadow-lg transition-transform duration-300" do %>
+            <div class="h-36 sm:h-32 md:h-64 lg:h-[26rem]">
+              <% if director_movie.poster_path.present? %>
+                <% poster_url = "https://image.tmdb.org/t/p/original#{director_movie.poster_path}" %>
+                <%= image_tag poster_url, alt: director_movie.title, class: "w-full h-full object-cover transition-transform duration-300 group-hover:scale-110" %>
+              <% else %>
+                <%= image_tag "default-movie.png", alt: "Default Poster", class: "w-full h-full object-cover" %>
+              <% end %>
+            </div>
+              <div class="absolute inset-0 flex flex-col justify-end p-4 z-20 bg-black bg-opacity-50 opacity-0 transition-opacity duration-300 group-hover:opacity-100">
+                  <div class="absolute inset-0 bg-gradient-to-t from-[rgba(111,0,255,0.5)] via-[rgba(51,51,255,0.4)] to-[rgba(51,204,255,0)] opacity-0 group-hover:opacity-100 transition-opacity duration-300"></div>
+                  <h3 class="relative text-lg font-semibold text-white transform translate-y-4 transition-transform duration-300 group-hover:translate-y-0 z-10"><%= director_movie.title %></h3>
+                  <p class="relative text-sm text-gray-300 transform translate-y-4 transition-transform duration-300 group-hover:translate-y-0 z-10"><%= director_movie.release_year %></p>
+                </div>
+
+          <% end %>
+        <% end %>
+      </div>
+    </div>
+  <% end %>
+<% else %>
+  <p>No director available</p>
+<% end %>
+
+
+  <h2 class="text-2xl font-bold text-white mt-4">More Movies with the Same Actors</h2>
+  <% if @actor_movies.empty? %>
+    <p class="text-gray-400">No movies found with these actors.</p>
+  <% else %>
+    <div class="mt-8 overflow-x-auto hide-scrollbar">
+      <div id="actor-movies-container" class="flex space-x-6 mb-3">
+        <% @actor_movies.each do |actor_movie| %>
+          <%= link_to content_path(actor_movie.tmdb_id), class: "relative group flex-shrink-0 flex flex-col h-full rounded-lg overflow-hidden shadow-lg transition-transform duration-300" do %>
+            <div class="h-36 sm:h-32 md:h-64 lg:h-[26rem]">
+              <% if actor_movie.poster_path.present? %>
+                <% poster_url = "https://image.tmdb.org/t/p/original#{actor_movie.poster_path}" %>
+                <%= image_tag poster_url, alt: actor_movie.title, class: "w-full h-full object-cover transition-transform duration-300 group-hover:scale-110" %>
+              <% else %>
+                <%= image_tag "default-movie.png", alt: "Default Poster", class: "w-full h-full object-cover" %>
+              <% end %>
+            </div>
+                <div class="absolute inset-0 flex flex-col justify-end p-4 z-20 bg-black bg-opacity-50 opacity-0 transition-opacity duration-300 group-hover:opacity-100">
+                  <div class="absolute inset-0 bg-gradient-to-t from-[rgba(111,0,255,0.5)] via-[rgba(51,51,255,0.4)] to-[rgba(51,204,255,0)] opacity-0 group-hover:opacity-100 transition-opacity duration-300"></div>
+                  <h3 class="relative text-lg font-semibold text-white transform translate-y-4 transition-transform duration-300 group-hover:translate-y-0 z-10"><%= actor_movie.title %></h3>
+                  <p class="relative text-sm text-gray-300 transform translate-y-4 transition-transform duration-300 group-hover:translate-y-0 z-10"><%= actor_movie.release_year %></p>
+                </div>
+            
+          <% end %>
+        <% end %>
+      </div>
+    </div>
+  <% end %>
+
+
+
+      <h2 class="text-2xl font-bold text-white mt-4">More Related Picks</h2>
       <% if @related_movies.empty? %>
         <p class="text-gray-400">No related movies found.</p>
       <% else %>
@@ -324,9 +388,7 @@
       }
     </style>
 
-  </div>
-</div>
-</div>
+
 
 <style>
   .hide-scrollbar {
