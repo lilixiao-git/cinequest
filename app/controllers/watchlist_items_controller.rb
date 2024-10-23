@@ -7,8 +7,10 @@ class WatchlistItemsController < ApplicationController
                      .joins(:contents)
                      .where("contents.tmdb_rating > ? AND contents.tmdb_rating < ?", 7.9, 9.5)
                      .group("directors.id")
+                     .having("COUNT(contents.id) >= ?", 3)
                      .order("RANDOM()")
                      .limit(20)
+
 
 @actors = Actor.joins(:actors_contents)
                .joins(:contents)
