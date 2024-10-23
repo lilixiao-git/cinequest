@@ -15,7 +15,7 @@ class CineChallengesController < ApplicationController
     if user_signed_in?
       current_user_data = {
         username: current_user.username,
-        level: 10,
+        level: 25,
         avatar: current_user.avatar.present? ? current_user.avatar.url : "default_avatar.png",
         badges: [
           { name: "Movie Buff", image_url: "badges/1.png" },
