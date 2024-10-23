@@ -34,7 +34,22 @@
 
   </div>
 </div>
+<script>
+  document.addEventListener("DOMContentLoaded", function() {
+    const refreshInterval = 2000; 
+    console.log("refreshing");
+    function refreshMessages() {
+          console.log("refreshing");
 
+      const turboFrame = document.querySelector('turbo-frame#chat-box');
+      if (turboFrame) {
+        turboFrame.src = turboFrame.src; 
+      }
+    }
+
+    setInterval(refreshMessages, refreshInterval);
+  });
+</script>
 <div class="container items-center justify-center mx-14 py-8">
   <div class="flex justify-between  mb-4">
     <!-- Left Side: Title, Description, Host Username -->

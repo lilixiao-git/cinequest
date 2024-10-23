@@ -185,7 +185,24 @@
     <% end %>
   </div>
 </div>
-
+<script>
+document.addEventListener('turbo:load', () => { 
+  const reviewModal = document.getElementById('review-modal');
+  const openReviewButtons = document.querySelectorAll('.open-review-modal');
+  const closeReviewButton = document.getElementById('close-review-modal');
+  const reviewForm = document.getElementById('review-form');
+  openReviewButtons.forEach(button => {
+    button.addEventListener('click', () => {
+      const contentId = button.getAttribute('data-content-id');
+      reviewForm.action = `<%= content_reviews_path(content_id: '__CONTENT_ID__') %>`.replace('__CONTENT_ID__', contentId);
+      reviewModal.classList.remove('hidden');
+    });
+  });
+  closeReviewButton.addEventListener('click', () => {
+    reviewModal.classList.add('hidden');
+  });
+});
+</script>
 
 <style>
   .scroll-arrow {
