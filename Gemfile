@@ -58,7 +58,6 @@ group :test do
   gem "capybara"
   gem "selenium-webdriver"
 end
-gem "redis"
 
 gem "devise"
 gem "sassc-rails"
