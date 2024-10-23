@@ -44,14 +44,15 @@
             <a href="<%= discussions_path %>" class="text-white hover:text-purple-200 transition duration-300">CineForum</a>
           </div>
 
-          <div class="relative hidden md:block">
-            <button id="account-dropdown-btn" class="flex items-center space-x-2 focus:outline-none" aria-haspopup="true" aria-expanded="false" aria-controls="account-dropdown-menu">
-              <% if current_user.avatar.attached? %>
-                <%= image_tag current_user.avatar.variant(resize_to_fill: [40, 40]), alt: current_user.username, class: 'w-8 h-8 rounded-full' %>
-              <% else %>
-                <%= image_tag 'default_avatar.png', alt: current_user.username, class: 'w-8 h-8 rounded-full' %>
-              <% end %>
-            </button>
+<div class="relative hidden md:block">
+  <button id="account-dropdown-btn" class="flex items-center space-x-2 focus:outline-none" aria-haspopup="true" aria-expanded="false" aria-controls="account-dropdown-menu">
+    <% if current_user.avatar.present? %>
+      <%= image_tag current_user.avatar.url, alt: current_user.username, class: 'w-8 h-8 rounded-full' %>
+    <% else %>
+      <%= image_tag 'default_avatar.png', alt: current_user.username, class: 'w-8 h-8 rounded-full' %>
+    <% end %>
+  </button>
+</div>
 
             <div id="account-dropdown-menu" class="hidden absolute right-0 mt-2 w-48 rounded-lg shadow-lg text-white backdrop-blur-[2px] bg-gradient-to-b from-blue-900/80 via-blue-950/40 to-blue-950/70">
               <a href="/users/edit" class="block px-4 py-2 hover:text-purple-200 transition duration-300">My Account</a>
@@ -114,7 +115,7 @@
 }
 
    #account-dropdown-menu {
-  
+
   z-index: 30;
   border-radius: 0.5rem;
 }
