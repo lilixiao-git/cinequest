@@ -108,7 +108,7 @@
 <div class="flex gap-4 p-4 pt-6">
   <% if @content.directors.any? %>
   <% director = @content.directors.first %> 
-  <div class="relative w-24 h-24 mx-auto mr-32" data-tooltip="You have watched <%= @watched_films_count[director.id] || 0 %> films directed by <%= director.name %>">
+<%= link_to movies_by_director_path(director), class: "relative w-24 h-24 mx-auto mr-32", data: { tooltip: "You have watched #{@watched_films_count[director.id] || 0} films directed by #{director.name}" } do %>
     <div class="absolute inset-0 rounded-full border-4 border-gradient" style="top: -2px; left: -2px; bottom: -2px; right: -2px;"></div> <!-- Gradient border -->
     <div class="relative w-full h-full bg-gray-600 rounded-full overflow-hidden group">
       <%= image_tag director.picture_url, alt: "Director", class: "w-full h-full object-cover" if director %>
@@ -116,22 +116,24 @@
         <span class="text-white text-center"><%= director.name if director %></span>
       </div>
     </div>
-  </div>
+  <% end %>
 <% else %>
   <p>No director available</p>
 <% end %>
 
-  <% @actors.each do |actor| %>
-  <div class="relative w-24 h-24 mx-auto" data-tooltip="You have watched <%= @watched_films_count[actor.id] || 0 %> films with <%= actor.name %>">
-        <div class="absolute inset-0 rounded-full border-4 border-gradient bg-gradient-to-r from-purple-500 to-blue-500" style="top: -2px; left: -2px; bottom: -2px; right: -2px;"></div> <!-- Gradient border -->
-      <div class="relative w-full h-full bg-gray-600 rounded-full overflow-hidden group">
-        <%= image_tag actor.picture_url, alt: actor.name, class: "w-full h-full object-cover" %>
-        <div class="absolute inset-0 flex items-center justify-center bg-black bg-opacity-75 opacity-0 group-hover:opacity-100 transition-opacity duration-300">
-          <span class="text-white text-sm text-center"><%= actor.name %></span>
-        </div>
+
+ <% @actors.each do |actor| %>
+  <%= link_to movies_by_actor_path(actor), class: "relative w-24 h-24 mx-auto", data: { tooltip: "You have watched #{@watched_films_count[actor.id] || 0} films with #{actor.name}" } do %>
+    <div class="absolute inset-0 rounded-full border-4 border-gradient bg-gradient-to-r from-purple-500 to-blue-500" style="top: -2px; left: -2px; bottom: -2px; right: -2px;"></div> <!-- Gradient border -->
+    <div class="relative w-full h-full bg-gray-600 rounded-full overflow-hidden group">
+      <%= image_tag actor.picture_url, alt: actor.name, class: "w-full h-full object-cover" %>
+      <div class="absolute inset-0 flex items-center justify-center bg-black bg-opacity-75 opacity-0 group-hover:opacity-100 transition-opacity duration-300">
+        <span class="text-white text-sm text-center"><%= actor.name %></span>
       </div>
     </div>
+  <% end %>
 <% end %>
+
 </div>
 
 
