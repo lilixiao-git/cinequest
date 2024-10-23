@@ -39,7 +39,7 @@ Rails.application.routes.draw do
   resources :watch_parties
   resources :user_watch_parties, only: [ :create ]
   resources :discussions do
-    resources :comments, only: [ :create ]
+    resources :comments, only: [ :create, :destroy ]
   end
   get "genres/:id/movies", to: "genres#movies", as: "movies_by_genre"
   get "directors/:id/movies", to: "directors#movies", as: "movies_by_director"

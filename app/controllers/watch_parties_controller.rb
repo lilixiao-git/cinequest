@@ -1,5 +1,7 @@
 class WatchPartiesController < ApplicationController
-  before_action :set_watch_party, only: [ :show, :sync, :chat ]
+  before_action :authenticate_user!
+  before_action :set_watch_party, only: %i[show edit update destroy]
+  before_action :correct_user, only: %i[edit update destroy]
 
   def index
     @watch_parties = WatchParty.all
@@ -62,13 +64,21 @@ class WatchPartiesController < ApplicationController
     end
   end
 
+  def edit
+  end
 
+  def update
+    if @watch_party.update(watch_party_params)
+      redirect_to @watch_party, notice: "Watch party was successfully updated."
+    else
+      render :edit, status: :unprocessable_entity
+    end
+  end
 
-
-
-
-
-
+  def destroy
+    @watch_party.destroy
+    redirect_to watch_parties_path, notice: "Watch party was successfully deleted."
+  end
 
   # Sync video playback (play, pause, seek)
   def sync
@@ -129,7 +139,6 @@ end
     redirect_to watch_parties_path, alert: "Watch party not found."
   end
 
-
   def sync_params
     params.permit(:current_video_time, :is_playing)
   end
@@ -144,4 +153,11 @@ end
   def message_params
     params.require(:message).permit(:body)
   end
+
+  def correct_user
+    unless current_user == @watch_party.user
+      redirect_to watch_parties_path, notice: "Not authorized to edit or delete this watch party"
+    end
+  end
+
 end

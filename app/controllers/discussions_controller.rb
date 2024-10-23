@@ -31,8 +31,6 @@ class DiscussionsController < ApplicationController
   end
 
 
-
-
   def edit
     @discussion = Discussion.find(params[:id])
   end
@@ -61,7 +59,9 @@ class DiscussionsController < ApplicationController
   end
 
   def correct_user
-    @discussion = current_user.discussions.find_by(id: params[:id])
-    redirect_to discussions_path, notice: "Not authorized to edit this discussion" if @discussion.nil?
+    @discussion = Discussion.find(params[:id])
+    unless current_user == @discussion.user
+      redirect_to discussions_path, notice: "Not authorized to edit or delete this discussion"
+    end
   end
 end
