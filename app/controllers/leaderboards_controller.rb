@@ -1,5 +1,5 @@
 class LeaderboardsController < ApplicationController
   def index
-    @leaderboards = Leaderboard.order(score: :desc)
+    @leaderboards = Leaderboard.includes(:user).order(score: :desc) 
   end
 end

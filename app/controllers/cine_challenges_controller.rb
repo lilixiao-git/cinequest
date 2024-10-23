@@ -14,20 +14,18 @@ class CineChallengesController < ApplicationController
 
     if user_signed_in?
       current_user_data = {
-        username: current_user.username, # Assuming `current_user.username` is available
-        level: 10,  # You can replace this with actual level data from your app
+        username: current_user.username,
+        level: 10,
         avatar: current_user.avatar.present? ? current_user.avatar.url : "default_avatar.png",
-        badges: [  # Added a comma here
+        badges: [
           { name: "Movie Buff", image_url: "badges/1.png" },
           { name: "CineMaster", image_url: "badges/3.png" }
-        ] # Customize these badges as you need
+        ]
       }
 
-      # Add the current user to the leaderboard
       @leaderboard.unshift(current_user_data)
     end
 
-    # Optionally shuffle the leaderboard so the current user isn't always on top
-    @leaderboard.shuffle!
+    @leaderboard.sort_by! { |user| -user[:level] }
   end
 end
