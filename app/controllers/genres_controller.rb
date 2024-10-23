@@ -1,8 +1,21 @@
 class GenresController < ApplicationController
   def movies
     @genre = Genre.find(params[:id])
-    @movies = @genre.contents.includes(:directors, :actors).page(params[:page]).per(20)
+    @movies = @genre.contents.includes(:directors, :actors)
 
+    if params[:release_year].present?
+      if params[:release_year] == "before_2020"
+        @movies = @movies.where("release_year < ?", 2020)
+      else
+        @movies = @movies.where(release_year: params[:release_year])
+      end
+    end
+
+    if params[:tmdb_rating].present?
+      @movies = @movies.where("tmdb_rating >= ?", params[:tmdb_rating])
+    end
+
+    @movies = @movies.page(params[:page]).per(20)
     render "genres/movies"
   end
 end
