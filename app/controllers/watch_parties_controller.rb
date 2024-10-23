@@ -96,14 +96,14 @@ def chat
   if @message.save
     # Broadcast the new message to all connected clients
     ActionCable.server.broadcast "watch_party_#{@watch_party.id}", {
-      user_avatar: @message.user.avatar.attached? ? url_for(@message.user.avatar) : "default_avatar.png",
+      user_avatar: @message.user.avatar.present? ? @message.user.avatar.url : "default_avatar.png",
       user_name: @message.user.username,
       timestamp: @message.created_at.strftime("%Y-%m-%d %H:%M:%S"), # Adjust timestamp format as needed
       body: @message.body
     }
     # Respond with JSON to avoid a page refresh
     render json: {
-      user_avatar: @message.user.avatar.attached? ? url_for(@message.user.avatar) : "default_avatar.png",
+      user_avatar: @message.user.avatar.present? ? @message.user.avatar.url : "default_avatar.png",
       user_name: @message.user.username,
       timestamp: @message.created_at.strftime("%Y-%m-%d %H:%M:%S"), # Adjust timestamp format as needed
       body: @message.body

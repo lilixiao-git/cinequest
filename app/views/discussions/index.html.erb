@@ -1,7 +1,6 @@
 <div class="relative flex items-center justify-center px-8 py-16 h-[26rem] overflow-hidden bg-cover bg-center" style="background-image: url(<%= asset_path('community_banner.jpg') %>);">
   <div class="absolute inset-0 bg-gradient-to-b from-slate-900/70 to-gray-900/40 z-10"></div>
   <div class="relative z-20 text-center mx-auto">
-    <!-- Apply glowing title hero style -->
     <h1 class="glowing-title-hero text-5xl font-bold">A Community of Creators Sharing Stories and Insights</h1>
     <p class="glowing-subtitle mt-4 text-lg">Join vibrant discussions with fellow cinephiles. Share your passion, learn, and grow!</p>
   </div>
@@ -12,7 +11,6 @@
   <!-- Leftside - Discussion Boards -->
   <div class="w-full lg:w-2/3">
     <div class="flex justify-between items-center mb-8">
-      <!-- Apply the glowing title style -->
       <h2 class="glowing-title text-3xl font-bold">Discussions Boards</h2>
 
       <%= link_to new_discussion_path, class: "relative inline-flex h-12 overflow-hidden rounded-full p-[1px] focus:outline-none focus:ring-2 focus:ring-slate-400 focus:ring-offset-2 focus:ring-offset-slate-50" do %>
@@ -47,8 +45,8 @@
           <!-- Avatars of Users Involved -->
           <div class="absolute bottom-4 right-4 flex -space-x-2">
             <% discussion.users.uniq.first(5).each do |user| %>
-              <% if user.avatar.attached? %>
-                <%= image_tag user.avatar.variant(resize_to_fill: [30, 30]), alt: user.username, class: "w-8 h-8 rounded-full border-2 border-gray-900" %>
+              <% if user.avatar.present? %>
+                <%= cl_image_tag user.avatar.url, transformation: [{ width: 30, height: 30, crop: :fill }], alt: user.username, class: "w-8 h-8 rounded-full border-2 border-gray-900" %>
               <% else %>
                 <%= image_tag 'default_avatar.png', alt: user.username, class: 'w-8 h-8 rounded-full border-2 border-gray-900' %>
               <% end %>
@@ -79,8 +77,8 @@
         <% @new_discussions.each do |discussion| %>
           <li class="mb-4">
             <div class="flex items-center space-x-2">
-              <% if discussion.user.avatar.attached? %>
-                <%= image_tag discussion.user.avatar.variant(resize_to_fill: [50, 50]), alt: discussion.user.username, class: 'w-8 h-8 rounded-full' %>
+              <% if discussion.user.avatar.present? %>
+                <%= cl_image_tag discussion.user.avatar.url, transformation: [{ width: 50, height: 50, crop: :fill }], alt: discussion.user.username, class: 'w-8 h-8 rounded-full' %>
               <% else %>
                 <%= image_tag 'default_avatar.png', alt: discussion.user.username, class: 'w-8 h-8 rounded-full' %>
               <% end %>
@@ -100,8 +98,8 @@
         <% @popular_discussions.each do |discussion| %>
           <li class="mb-4">
             <div class="flex items-center space-x-2">
-              <% if discussion.user.avatar.attached? %>
-                <%= image_tag discussion.user.avatar.variant(resize_to_fill: [50, 50]), alt: discussion.user.username, class: 'w-8 h-8 rounded-full' %>
+              <% if discussion.user.avatar.present? %>
+                <%= cl_image_tag discussion.user.avatar.url, transformation: [{ width: 50, height: 50, crop: :fill }], alt: discussion.user.username, class: 'w-8 h-8 rounded-full' %>
               <% else %>
                 <%= image_tag 'default_avatar.png', alt: discussion.user.username, class: 'w-8 h-8 rounded-full' %>
               <% end %>
