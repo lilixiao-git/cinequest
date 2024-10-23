@@ -16,8 +16,8 @@ class CineChallengesController < ApplicationController
       current_user_data = {
         username: current_user.username, # Assuming `current_user.username` is available
         level: 10,  # You can replace this with actual level data from your app
-        avatar: current_user.avatar.present? ? url_for(current_user.avatar) : "default_avatar.png",  # Using default avatar if none is attached
-        badges: [
+        avatar: current_user.avatar.present? ? current_user.avatar.url : "default_avatar.png",
+        badges: [  # Added a comma here
           { name: "Movie Buff", image_url: "badges/1.png" },
           { name: "CineMaster", image_url: "badges/3.png" }
         ] # Customize these badges as you need
