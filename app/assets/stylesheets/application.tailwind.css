@@ -53,3 +53,13 @@ main {
 .fa-solid {
   color: #7034a8; /* Change color or add effects for the solid bookmark */
 }
+
+.custom-select-class select {
+  color: #4a5568; /* Equivalent to text-gray-700 for dark grey */
+  background-color: #1f2937; /* Equivalent to bg-gray-800 */
+  border-color: #4b5563; /* Equivalent to border-gray-600 */
+}
+
+.custom-select-class select option {
+  color: #4a5568; /* Ensure options have dark grey text as well */
+}
