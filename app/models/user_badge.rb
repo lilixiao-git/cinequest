@@ -49,17 +49,15 @@ class UserBadge < ApplicationRecord
   end
 
   def self.find_badge(badge_type, reference_id, count)
-    badge_name = case count
-    when 1
-                   "#{badge_type.capitalize} Bronze"
-    when 5
-                   "#{badge_type.capitalize} Silver"
-    when 10
-                   "#{badge_type.capitalize} Gold"
-    else
-                   nil
-    end
+    thresholds = {
+      "actor" => { 1 => "Bronze", 5 => "Silver", 10 => "Gold" },
+      "director" => { 1 => "Bronze", 5 => "Silver", 10 => "Gold" },
+      "genre" => { 1 => "Bronze", 5 => "Silver", 10 => "Gold" }
+    }
 
-    Badge.find_by(badge_type: badge_type, reference_id: reference_id, name: badge_name)
+    badge_name = thresholds[badge_type]&.find { |threshold, _| count >= threshold }
+    return nil unless badge_name
+
+    Badge.find_by(badge_type: badge_type, reference_id: reference_id, name: "#{badge_type.capitalize} #{badge_name.last}")
   end
 end
