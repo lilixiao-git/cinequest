@@ -1,4 +1,5 @@
 Rails.application.routes.draw do
+  get "cine_challenges/index"
   get "messages/create"
   devise_for :users
   get "home/index"
@@ -48,11 +49,13 @@ Rails.application.routes.draw do
   resources :challenges, only: [ :index, :show ]
   resources :user_challenges, only: [ :index ]
 
-  # config/routes.rb
   resources :watch_parties do
     member do
       post "join"
     end
     resources :messages, only: [ :create ]
   end
+
+  resources :cine_challenges, only: [:index, :show]
+
   end
