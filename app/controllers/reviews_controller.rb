@@ -57,7 +57,7 @@ class ReviewsController < ApplicationController
   private
 
   def review_params
-    params.require(:review).permit(:content_id, :rating, :comment)
+    params.require(:review).permit(:content, :rating, :comment, :content_id)
   end
 
   def set_review
