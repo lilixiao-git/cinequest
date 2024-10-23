@@ -9,6 +9,7 @@ class WatchPartiesController < ApplicationController
 
   def new
     @watch_party = WatchParty.new
+    @watch_party.content_id = params[:content_id] if params[:content_id].present?
   end
 
   def create
@@ -159,5 +160,4 @@ end
       redirect_to watch_parties_path, notice: "Not authorized to edit or delete this watch party"
     end
   end
-
 end
