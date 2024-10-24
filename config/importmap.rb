@@ -8,3 +8,5 @@ pin_all_from "app/javascript/controllers", under: "controllers"
 pin "@hotwired/turbo-rails", to: "turbo.min.js"
 
 pin_all_from "app/javascript/channels", under: "channels"
+
+pin "flatpickr", to: "https://cdn.skypack.dev/flatpickr"

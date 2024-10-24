@@ -2,6 +2,18 @@
 import "@hotwired/turbo-rails"
 import "controllers"
 
+import flatpickr from "flatpickr";
+import "flatpickr/dist/flatpickr.css"; // Import the flatpickr CSS
+
+// Initialize flatpickr for the date input
+document.addEventListener("DOMContentLoaded", function () {
+  flatpickr("#watch_party_date", {
+    enableTime: true, // Enables time selection
+    dateFormat: "Y-m-d H:i", // Custom date format
+  });
+});
+
+
 
   document.addEventListener('turbo:load', function () {
     console.log("JavaScript loaded with Turbo");

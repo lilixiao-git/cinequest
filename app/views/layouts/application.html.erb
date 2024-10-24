@@ -9,9 +9,11 @@
   <%= csp_meta_tag %>
   <%= stylesheet_link_tag "tailwind", "inter-font", "data-turbo-track": "reload" %>
   <%= stylesheet_link_tag "https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css" %>
-
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/flatpickr/dist/flatpickr.min.css">
 
   <link href="https://cdnjs.cloudflare.com/ajax/libs/select2/4.0.13/css/select2.min.css" rel="stylesheet" />
+
+
   <script src="https://cdnjs.cloudflare.com/ajax/libs/jquery/3.6.0/jquery.min.js"></script>
   <script src="https://cdnjs.cloudflare.com/ajax/libs/select2/4.0.13/js/select2.min.js"></script>
 
@@ -22,6 +24,7 @@
 
   <%= javascript_include_tag 'application', 'data-turbo-track': 'reload' %>
   <%= javascript_importmap_tags %>
+
 </head>
 
 <body class="bg-gray-900 text-white flex flex-col min-h-screen">
@@ -116,6 +119,23 @@
     document.getElementById('mobile-menu-btn').addEventListener('click', function () {
       const mobileMenu = document.getElementById('mobile-menu');
       mobileMenu.classList.toggle('hidden');
+    });
+  </script>
+
+    <!-- Add the flatpickr script -->
+  <script src="https://cdn.jsdelivr.net/npm/flatpickr"></script>
+
+  <!-- Initialize flatpickr after loading the script -->
+  <script>
+    document.addEventListener("DOMContentLoaded", function () {
+      flatpickr("#watch_party_date", {
+        enableTime: true,  // Allows time selection
+        dateFormat: "Y-m-d H:i",  // Customize the date and time format
+        theme: "dark",  // Optional if using the flatpickr dark theme
+        altInput: true, // Displays a more user-friendly version of the date
+        altFormat: "F j, Y H:i", // Format for alt display
+        time_24hr: true,  // 24-hour time format
+      });
     });
   </script>
 
