@@ -115,9 +115,9 @@
            <div class="absolute inset-0 flex flex-col justify-end p-4 bg-black bg-opacity-50 dark:bg-opacity-70 opacity-0 transition-opacity duration-300 group-hover:opacity-100">
 
           <div class="absolute inset-0 bg-gradient-to-t from-[rgba(111,0,255,0.6)] via-[rgba(51,51,255,0.5)] to-[rgba(51,204,255,0)] opacity-0 group-hover:opacity-100 transition-opacity duration-300"></div>
-          <h3 class="relative text-lg font-semibold text-white transform translate-y-4 transition-transform duration-300 group-hover:translate-y-0 z-10"><%= movie.title.presence || "Untitled" %></h3>
+          <h3 class="relative text-lg font-semibold text-white transform translate-y-4 whitespace-normal transition-transform duration-300 group-hover:translate-y-0 z-10"><%= movie.title.presence || "Untitled" %></h3>
           <p class="relative text-sm text-gray-300 dark:text-gray-400 transform translate-y-4 transition-transform duration-300 group-hover:translate-y-0 z-10"><%= movie.release_year.presence || "Unknown Year" %></p>
-          <p class="relative text-sm text-gray-300 dark:text-gray-400 transform translate-y-4 transition-transform duration-300 group-hover:translate-y-0 z-10">
+          <p class="relative text-sm text-gray-300 dark:text-gray-400 whitespace-normal transform translate-y-4 transition-transform duration-300 group-hover:translate-y-0 z-10">
               <%= movie.genres.any? ? movie.genres.map(&:name).join(', ') : "Unknown Genre" %>
             </p>
           </div>
