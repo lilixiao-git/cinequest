@@ -32,8 +32,8 @@
 <div class="col-span-3 grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-6">
   <% @watchlist_items.each do |item| %>
     <div class="relative">
-      <a href="<%= content_path(item.content.id) %>" class="absolute inset-0 z-10"></a>
       <div id="watchlist-item-<%= item.id %>" class="relative p-[2px] h-full overflow-hidden rounded-lg hover:bg-[conic-gradient(from_90deg_at_50%_50%,#E2CBFF_0%,#393BB2_50%,#E2CBFF_100%)] transition duration-300">
+        <a href="<%= content_path(item.content.id) %>" class="absolute inset-0 z-10"></a>
         <div class="bg-gray-800 h-full p-4 border border-transparent rounded-lg shadow-lg hover:shadow-xl flex flex-col">
           <% if item.content.poster_path.present? %>
             <% poster_size = "w500" %>
@@ -54,7 +54,7 @@
           <div class="flex-grow"></div>
 
           <div class="flex space-x-2 justify-between z-20 relative">
-            <%= link_to new_watch_party_path(content_id: item.content.id), class: "relative inline-flex mr-2 h-12 overflow-hidden rounded-full p-[1px] focus:outline-none focus:ring-2 focus:ring-slate-400 focus:ring-offset-2 focus:ring-offset-slate-50" do %>
+            <%= link_to new_watch_party_path(content_id: item.content.id), class: "relative inline-flex mr-2 h-12 overflow-hidden rounded-full p-[1px] focus:outline-none focus:ring-2 focus:ring-slate-400 focus:ring-offset-2 focus:ring-offset-slate-50 z-20" do %>
               <span class="absolute inset-[-1000%] animate-[spin_2s_linear_infinite] bg-[conic-gradient(from_90deg_at_50%_50%,#E2CBFF_0%,#393BB2_50%,#E2CBFF_100%)]"></span>
               <span class="inline-flex h-full w-full cursor-pointer text-center items-center justify-center rounded-full bg-slate-950 px-5 py-1 text-sm font-medium text-white backdrop-blur-3xl">
                 Watch Party
