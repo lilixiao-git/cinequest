@@ -36,15 +36,15 @@
 
 <div class="items-center justify-center mx-14 py-8">
   <div class="flex justify-between mb-4">
-    <div class="flex flex-col">
-      <h2 class="text-4xl text-white font-bold"><%= @watch_party.name %></h2>
-      <p class="text-gray-300 text-lg mb-2"><%= @watch_party.description %></p>
-      <p class="text-gray-300 text-lg">
-        Hosted by: <strong class="text-purple-200"><%= @watch_party.user.username %></strong>
-      </p>
-    </div>
+   <div class="flex flex-col w-1/2 break-all">
+  <h2 class="text-4xl text-white font-bold"><%= @watch_party.name %></h2>
+  <p class="text-gray-300 text-lg mb-2"><%= @watch_party.description %></p>
+  <p class="text-gray-300 text-lg">
+    Hosted by: <strong class="text-purple-200"><%= @watch_party.user.username %></strong>
+  </p>
+</div>
 
-  <div class="flex flex-wrap space-x-4 space-y-4 sm:space-y-0">
+  <div class="flex space-x-4 space-y-4 sm:space-y-0 ">
     <button
       id="copy-link-button"
       class="relative inline-flex h-10 overflow-hidden rounded-full p-[1px] focus:outline-none focus:ring-2 focus:ring-slate-400 focus:ring-offset-2 focus:ring-offset-slate-50">
@@ -103,6 +103,15 @@
     <% end %>
   </div>
 </div>
+
+<style>
+  .max-w-md {
+  max-width: 600px; /* Adjust this value as necessary */
+  width: 100%; /* Makes the container responsive */
+  overflow-wrap: break-word; /* Ensures long words break to the next line */
+  overflow: hidden; /* Hides overflow content */
+}
+</style>
 
 <script>
 document.addEventListener('turbo:load', () => {
