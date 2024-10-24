@@ -68,7 +68,7 @@
 
       <%= link_to new_watch_party_path(content_id: @content.id), class: "relative inline-flex mr-2 h-12 overflow-hidden rounded-full p-[1px] focus:outline-none focus:ring-2 focus:ring-slate-400 focus:ring-offset-2 focus:ring-offset-slate-50" do %>
   <span class="absolute inset-[-1000%] animate-[spin_2s_linear_infinite] bg-[conic-gradient(from_90deg_at_50%_50%,#E2CBFF_0%,#393BB2_50%,#E2CBFF_100%)]"></span>
-  <span class="inline-flex h-full w-full cursor-pointer items-center justify-center rounded-full bg-slate-950 px-5 py-1 text-sm font-medium text-white backdrop-blur-3xl">
+  <span class="inline-flex h-full w-full cursor-pointer text-center items-center justify-center rounded-full bg-slate-950 px-5 py-1 text-sm font-medium text-white backdrop-blur-3xl">
     Watch Party
   </span>
 <% end %>
@@ -83,17 +83,6 @@
     <i class="fa-<%= @watchlist_item.present? ? 'solid' : 'regular' %> fa-bookmark" id="icon-<%= @content&.id %>"></i>
   </span>
 <% end %>
-
-
-
-
-
-
-
-
-
-
-
 
     </div>
 
@@ -219,32 +208,7 @@
 </div>
 
 
-
-
-<style>
-  .badge {
-    filter: grayscale(100%);
-    transition: filter 0.2s ease-in-out;
-  }
-
-  .badge:hover {
-    filter: grayscale(0%);
-  }
-</style>
-
-
-
-    <style>
-      .bg-badge {
-        background-image: url('/path/to/badges.png');
-        background-size: cover;
-        background-repeat: no-repeat;
-      }
-    </style>
-
-
-
-    <div id="review-modal" class="fixed inset-0 flex items-center justify-center bg-gray-900 bg-opacity-75 z-30 hidden">
+<div id="review-modal" class="fixed inset-0 flex items-center justify-center bg-gray-900 bg-opacity-75 z-30 hidden">
       <div class="bg-gray-800 rounded-lg p-6 w-full max-w-md mx-4 shadow-lg">
         <h2 class="text-2xl font-bold mb-4 text-white">Add Your Review</h2>
 
@@ -391,15 +355,28 @@
       <% end %>
     </div>
   </div>
-    <style>
-      #related-movies-container {
-        width: calc(100% + 1rem);
-      }
-    </style>
-
 
 
 <style>
+  
+  .badge {
+    filter: grayscale(100%);
+    transition: filter 0.2s ease-in-out;
+  }
+
+  .badge:hover {
+    filter: grayscale(0%);
+  }
+ .bg-badge {
+        background-image: url('/path/to/badges.png');
+        background-size: cover;
+        background-repeat: no-repeat;
+  }
+
+#related-movies-container {
+        width: calc(100% + 1rem);
+  }
+
   .hide-scrollbar {
     scrollbar-width: none;
   }
@@ -408,7 +385,9 @@
     display: none;
   }
 </style>
+
 <script>
+
   document.addEventListener('turbo:load', () => {
     const stars = document.querySelectorAll('#star-rating .star');
     const ratingField = document.getElementById('selected-rating');

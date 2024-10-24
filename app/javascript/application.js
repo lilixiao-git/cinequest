@@ -3,7 +3,6 @@ import "@hotwired/turbo-rails"
 import "controllers"
 
 import flatpickr from "flatpickr";
-import "flatpickr/dist/flatpickr.css"; // Import the flatpickr CSS
 
 // Initialize flatpickr for the date input
 document.addEventListener("DOMContentLoaded", function () {
