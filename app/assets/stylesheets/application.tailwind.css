@@ -77,3 +77,43 @@ main {
   background-color: #6b46c1; /* Tailwind's purple-500 */
   color: #fff;
 }
+
+
+/* Style for spotlight effect */
+.group {
+  position: relative;
+  overflow: hidden;
+  transition: transform 0.3s ease;
+}
+
+.group::before,
+.group::after {
+  content: '';
+  position: absolute;
+  left: var(--mouse-x);
+  top: var(--mouse-y);
+  width: 300px;
+  height: 300px;
+  background: radial-gradient(circle, rgba(236, 72, 153, 0.4), transparent);
+  border-radius: 50%;
+  pointer-events: none;
+}
+
+.group::before {
+  content: '';
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 80px;
+  height: 80px;
+  background: radial-gradient(circle at var(--mouse-x) var(--mouse-y), rgba(255, 255, 255, 0.3), transparent);
+  transition: background 0.2s;
+}
+
+.group:hover::before {
+  opacity: 1;
+}
+
+.group:hover::after {
+  opacity: 0.5;
+}
