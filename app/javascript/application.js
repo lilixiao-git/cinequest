@@ -12,7 +12,6 @@ document.addEventListener("turbo:load", function () {
 });
 
 
-
   document.addEventListener('turbo:load', function () {
     console.log("JavaScript loaded with Turbo");
     console.log('JavaScript loaded');
