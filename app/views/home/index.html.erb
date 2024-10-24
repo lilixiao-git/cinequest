@@ -21,15 +21,14 @@
 
 
 
+<div class="bg-gradient-to-t from-blue-950/30 to-slate-950/50 pt-12 pb-8 pr-14" >
+  <div class="max-w-7xl mx-auto grid gap-6 lg:gap-20 grid-cols-2 md:grid-cols-3 lg:grid-cols-5 items-start pt-14 pb-6"  data-spotlight>
 
-<div class="bg-gradient-to-t from-blue-950/30 to-slate-950/50 pt-6 pb-14">
-  <div class="max-w-7xl mx-auto grid gap-6 lg:gap-20 grid-cols-2 md:grid-cols-3 lg:grid-cols-5 items-start pt-8 pb-8" data-spotlight>
-
-    <div class="relative cursor-pointer w-60 rounded-lg group transition-transform transform hover:scale-110 floating" style="animation-delay: 0s;">
-      <div class="relative p-[2px] rounded-lg overflow-hidden">
+    <div class="relative cursor-pointer w-60 rounded-lg group transition-transform transform hover:scale-110 floating" >
+      <div class="relative p-[2px] rounded-lg overflow-hidden" >
         <span class="absolute inset-[-1000%] animate-[spin_2s_linear_infinite] bg-[conic-gradient(from_90deg_at_50%_50%,#E2CBFF_0%,#393BB2_50%,#E2CBFF_100%)] opacity-100 transition-opacity  duration-300 pointer-events-none"></span>
         <div class="relative bg-slate-900 rounded-lg z-20 overflow-hidden shadow-lg border border-transparent">
-          <div class="relative h-full max-h-72 bg-gradient-to-b from-purple-950/10 via-blue-950/50 to-slate-900/30 p-6 pb-8 rounded-lg z-20 overflow-hidden shadow-lg border border-transparent">
+          <div class="relative h-full  max-h-72 bg-gradient-to-b from-purple-950/10 via-blue-950/50 to-slate-900/30 p-6 pb-8 rounded-lg z-20 overflow-hidden shadow-lg border border-transparent" >
             <div class="absolute bottom-0 translate-y-1/2 left-1/2 -translate-x-1/2 pointer-events-none -z-10 w-1/2 aspect-square" aria-hidden="true">
               <div class="absolute inset-0 bg-slate-800 rounded-full blur-[80px]"></div>
             </div>
@@ -50,7 +49,7 @@
       </div>
     </div>
 
-    <div class="relative cursor-pointer w-60 rounded-lg group transition-transform transform hover:scale-110 pt-16 floating" style="animation-delay: 0.5s;">
+    <div class="relative cursor-pointer w-60 rounded-lg group transition-transform transform hover:scale-110 floating" style="animation-delay: 0.4s; " >
       <div class="relative p-[2px] rounded-lg overflow-hidden">
         <span class="absolute inset-[-1000%] animate-[spin_2s_linear_infinite] bg-[conic-gradient(from_90deg_at_50%_50%,#E2CBFF_0%,#393BB2_50%,#E2CBFF_100%)] opacity-100 transition-opacity duration-300  pointer-events-none"></span>
         <div class="relative bg-slate-900 rounded-lg z-20 overflow-hidden shadow-lg border border-transparent">
@@ -75,7 +74,7 @@
       </div>
     </div>
 
-    <div class="relative cursor-pointer w-60 rounded-lg group transition-transform transform hover:scale-110 floating" style="animation-delay: 1s; transform: translate(0.3rem, -0.3rem);">
+    <div class="relative cursor-pointer w-60 rounded-lg group transition-transform transform hover:scale-110 floating" style="animation-delay: 1s;">
       <div class="relative p-[2px] rounded-lg overflow-hidden">
         <span class="absolute inset-[-1000%] animate-[spin_2s_linear_infinite] bg-[conic-gradient(from_90deg_at_50%_50%,#E2CBFF_0%,#393BB2_50%,#E2CBFF_100%)] opacity-100 transition-opacity duration-300 pointer-events-none"></span>
         <div class="relative bg-slate-900 rounded-lg z-20 overflow-hidden shadow-lg border border-transparent">
@@ -100,7 +99,7 @@
       </div>
     </div>
 
-    <div class="relative cursor-pointer w-60 rounded-lg group transition-transform transform hover:scale-110 pt-16 floating" style="animation-delay: 1.5s; transform: translate(0.2rem, -0.2rem);">
+    <div class="relative cursor-pointer w-60 rounded-lg group transition-transform transform hover:scale-110 floating" style="animation-delay: .7s;">
       <div class="relative p-[2px] rounded-lg overflow-hidden">
         <span class="absolute inset-[-1000%] animate-[spin_2s_linear_infinite] bg-[conic-gradient(from_90deg_at_50%_50%,#E2CBFF_0%,#393BB2_50%,#E2CBFF_100%)] opacity-100 transition-opacity duration-300  pointer-events-none"></span>
         <div class="relative bg-slate-900 rounded-lg z-20 overflow-hidden shadow-lg border border-transparent">
@@ -125,7 +124,7 @@
       </div>
     </div>
 
-    <div class="relative cursor-pointer w-60 rounded-lg group transition-transform transform hover:scale-110 floating" style="animation-delay: 2s; transform: translate(0.1rem, -0.1rem);">
+    <div class="relative cursor-pointer w-60 rounded-lg group transition-transform transform hover:scale-110 floating" style="animation-delay: 0.3s;">
       <div class="relative p-[2px] rounded-lg overflow-hidden">
         <span class="absolute inset-[-1000%] animate-[spin_2s_linear_infinite] bg-[conic-gradient(from_90deg_at_50%_50%,#E2CBFF_0%,#393BB2_50%,#E2CBFF_100%)] opacity-100 transition-opacity duration-300  pointer-events-none"></span>
         <div class="relative bg-slate-900 rounded-lg z-20 overflow-hidden shadow-lg border border-transparent">
@@ -477,21 +476,38 @@
                  0 0 6px rgba(57, 59, 178, 0.2);
   }
 
-
   @keyframes float {
     0% {
-      transform: translate(0, 0);
+      transform: translateY(0px);
     }
     50% {
-      transform: translate(0.16rem, -0.16rem);
+      transform: translateY(-5px);
     }
     100% {
-      transform: translate(0, 0);
+      transform: translateY(0px);
     }
   }
 
-  .floating {
+  /* Apply floating animation to all cards */
+  [data-spotlight] > div {
     animation: float 3s ease-in-out infinite;
+    transition: margin-top 0.3s ease-in-out; /* Smooth transition for margin-top */
+  }
+  /* Push the 2nd card down by 30px */
+  [data-spotlight] > div:nth-child(2) {
+    margin-top: 30px;
   }
 
+  /* Push the 3rd card down by 50px */
+  [data-spotlight] > div:nth-child(3) {
+    margin-top: 60px;
+  }
+
+  /* Push the 4th card down by 30px */
+  [data-spotlight] > div:nth-child(4) {
+    margin-top: 30px;
+  }
+
+
 </style>
+

@@ -170,3 +170,72 @@ document.addEventListener("turbo:load", function () {
         searchButton.classList.remove("circular");
       }
     });
+
+    class Spotlight {
+      constructor(containerElement) {
+          this.container = containerElement;
+          this.cards = Array.from(this.container.children);
+          this.mouse = { x: 0, y: 0 };
+          this.containerSize = { w: 0, h: 0 };
+          this.spotlight = this.createSpotlight();
+          this.initContainer = this.initContainer.bind(this);
+          this.onMouseMove = this.onMouseMove.bind(this);
+          this.init();
+      }
+  
+      createSpotlight() {
+          const spotlight = document.createElement('div');
+          spotlight.className = 'spotlight';
+          this.container.appendChild(spotlight);
+          return spotlight;
+      }
+  
+      initContainer() {
+          this.containerSize.w = this.container.offsetWidth;
+          this.containerSize.h = this.container.offsetHeight;
+      }
+  
+      onMouseMove(event) {
+        const { clientX, clientY } = event;
+        const rect = this.container.getBoundingClientRect();  // Get container dimensions and position
+        const x = clientX - rect.left;
+        const y = clientY - rect.top;
+    
+        // Make sure the spotlight stays inside the container boundaries
+        const isInside = x >= 0 && x <= rect.width && y >= 0 && y <= rect.height;
+    
+        if (isInside) {
+            const spotlightSize = 150;  // Same size as defined in the CSS
+    
+            // Calculate the spotlight position relative to the container
+            this.spotlight.style.left = `${x - spotlightSize / 2}px`;  // Center horizontally
+            this.spotlight.style.top = `${y - spotlightSize / 2}px`;   // Center vertically
+    
+            // Apply the effect to the cards
+            this.cards.forEach((card) => {
+                const cardRect = card.getBoundingClientRect();
+                const cardX = cardRect.left - rect.left + (cardRect.width / 2);
+                const cardY = cardRect.top - rect.top + (cardRect.height / 2);
+                const offsetX = x - cardX;
+                const offsetY = y - cardY;
+    
+                // Set CSS variables for card animations/effects
+                card.style.setProperty('--mouse-x', `${offsetX}px`);
+                card.style.setProperty('--mouse-y', `${offsetY}px`);
+            });
+        }
+    }
+    
+  
+      init() {
+          this.initContainer();
+          window.addEventListener('resize', this.initContainer);
+          window.addEventListener('mousemove', this.onMouseMove);
+      }
+  }
+  
+  // Init Spotlight
+  const spotlights = document.querySelectorAll('[data-spotlight]');
+  spotlights.forEach((spotlight) => {
+      new Spotlight(spotlight);
+  });
