@@ -1,14 +1,13 @@
 // Configure your import map in config/importmap.rb. Read more: https://github.com/rails/importmap-rails
 import "@hotwired/turbo-rails"
 import "controllers"
-
 import flatpickr from "flatpickr";
 
-// Initialize flatpickr for the date input
-document.addEventListener("DOMContentLoaded", function () {
+
+document.addEventListener("turbo:load", function () {
   flatpickr("#watch_party_date", {
-    enableTime: true, // Enables time selection
-    dateFormat: "Y-m-d H:i", // Custom date format
+      enableTime: true,
+      dateFormat: "Y-m-d H:i",
   });
 });
 
