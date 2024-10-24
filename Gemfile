@@ -72,5 +72,4 @@ gem "themoviedb-api"
 gem "tailwindcss-rails"
 
 gem "cloudinary"
-
 gem "carrierwave"
