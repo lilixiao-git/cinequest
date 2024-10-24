@@ -60,7 +60,7 @@ class WatchPartiesController < ApplicationController
 
       if video_key
         # Use the YouTube embed URL format with autoplay
-        "https://www.youtube.com/embed/#{video_key}?autoplay=1"
+        "https://www.youtube.com/embed/#{video_key}"
       else
         "path_to_default_video.mp4"
       end
