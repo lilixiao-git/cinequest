@@ -6,10 +6,10 @@ class User < ApplicationRecord
   has_many :followers, through: :followings, source: :follower
   has_many :followed_users, through: :followings, source: :followed
   has_many :leaderboards, dependent: :destroy
-  has_many :user_watch_parties, dependent: :destroy
+  # has_many :user_watch_parties, dependent: :destroy
   has_many :watch_parties, through: :user_watch_parties
   has_many :comments, dependent: :destroy
-  has_many :user_challenges, dependent: :destroy
+  # has_many :user_challenges, dependent: :destroy
   has_many :user_badges
   has_many :badges, through: :user_badges
   has_many :watched_contents, dependent: :destroy

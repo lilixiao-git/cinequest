@@ -200,7 +200,7 @@
           <h3 class="relative text-lg font-semibold text-white transform translate-y-4 transition-transform duration-300 group-hover:translate-y-0 z-10"><%= movie.title.presence || "Untitled" %></h3>
           <p class="relative text-sm text-gray-300 dark:text-gray-400 transform translate-y-4 transition-transform duration-300 group-hover:translate-y-0 z-10"><%= movie.release_year.presence || "Unknown Year" %></p>
           <p class="relative text-sm text-gray-300 dark:text-gray-400 transform translate-y-4 transition-transform duration-300 group-hover:translate-y-0 z-10">
-            <%= movie.genres.any? ? movie.genres.map(&:name).join(', ') : "Unknown Genre" %> 
+            <%= movie.genres.any? ? movie.genres.map(&:name).join(', ') : "Unknown Genre" %>
           </p>
 
         </div>
@@ -254,29 +254,40 @@
     filter: grayscale(100%);
     transition: filter 0.3s ease-in-out;
   }
-  .badge-container {
-    position: relative;
-    display: inline-block;
-    transition: transform 0.3s ease;
-  }
-  .badge-container::before {
-    content: '';
-    position: absolute;
-    inset: 0;
-    z-index: -1;
-    border-radius: 50%;
-    background: conic-gradient(from 90deg at 50% 50%, #E2CBFF 0%, #393BB2 50%, #E2CBFF 100%);
-    opacity: 0;
-    transition: opacity 0.3s ease-in-out, transform 0.3s ease-in-out;
-    padding: 2px;
-  }
-  .badge-container:hover .badge {
-    filter: grayscale(0%);
-  }
-  .badge-container:hover::before {
-    opacity: 1;
-    transform: scale(1.1);
-  }
+
+
+.badge-container {
+  position: relative;
+  display: inline-block;
+  transition: transform 0.3s ease;
+}
+
+.badge-container::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  border-radius: 50%;
+  background: conic-gradient(from 90deg at 50% 50%, #E2CBFF 0%, #393BB2 50%, #E2CBFF 100%);
+  opacity: 0;
+  transition: opacity 0.3s ease-in-out, transform 0.3s ease-in-out;
+  /* Softer and smaller blurred glow */
+  filter: blur(20px); /* Reduce blur intensity */
+  box-shadow: 0 0 5px 5px rgba(226, 203, 255, 0.4); /* Softer, smaller glow */
+}
+
+.badge-container:hover .badge {
+  filter: grayscale(0%);
+}
+
+.badge-container:hover::before {
+  opacity: 1;
+  transform: scale(1.1);
+  /* Slightly stronger glow on hover */
+  box-shadow: 0 0 5px 5px rgba(226, 203, 255, 0.6); /* Lighter and smaller hover effect */
+}
+
+
   .badge-container p {
     margin-top: 0.5rem;
     text-align: center;
