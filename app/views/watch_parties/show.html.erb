@@ -19,7 +19,7 @@
   <div class="bg-gray-800 p-4 rounded-lg shadow-lg h-full">
     <h2 class="text-3xl text-white font-bold text-center">Live Chat</h2>
 
-    <div id="chat-box" class="bg-gray-900 p-4 mt-4 rounded-lg h-[26rem] overflow-y-auto">
+<div id="chat-box" data-watch-party-id="<%= @watch_party.id %>" class="bg-gray-900 p-4 mt-4 rounded-lg h-[26rem] overflow-y-auto">
   <% @watch_party.messages.each do |message| %>
     <%= render 'messages/message', message: message %>
   <% end %>
@@ -104,11 +104,16 @@
 
 <style>
   .max-w-md {
-  max-width: 600px; /* Adjust this value as necessary */
-  width: 100%; /* Makes the container responsive */
-  overflow-wrap: break-word; /* Ensures long words break to the next line */
-  overflow: hidden; /* Hides overflow content */
+  max-width: 600px;
+  width: 100%;
+  overflow-wrap: break-word;
+  overflow: hidden;
 }
+
+#chat-box {
+    max-height: 640px;
+    overflow-y: auto; 
+    }
 </style>
 
 <script>

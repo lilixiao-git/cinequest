@@ -2,7 +2,15 @@
 import "@hotwired/turbo-rails"
 import "controllers"
 import flatpickr from "flatpickr";
+import "./channels"
+// app/javascript/application.js
+import { createConsumer } from "@rails/actioncable";
 
+// Create a consumer instance
+const consumer = createConsumer();
+
+// Export the consumer so it can be used in other files
+export default consumer;
 
 document.addEventListener("turbo:load", function () {
   flatpickr("#watch_party_date", {
