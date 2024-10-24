@@ -38,13 +38,16 @@
         </a>
       </div>
 
+      <% if user_signed_in? %>
+
       <!-- Mobile Menu Button -->
       <div class="md:hidden">
         <button id="mobile-menu-btn" class="focus:outline-none">
           <i class="fas fa-bars text-white"></i>
         </button>
       </div>
-
+        <% else %>
+            <% end %>
       <!-- Desktop Links for Signed In Users -->
       <% if user_signed_in? %>
         <div class="hidden md:flex space-x-8">
