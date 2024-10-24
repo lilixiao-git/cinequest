@@ -93,10 +93,10 @@
 <div class="my-6 mb-8 p-12 bg-slate-900 rounded-md shadow-md">
   <h2 class="text-white text-2xl font-bold p-4">Cast</h2>
 
-  <div class="flex gap-4 p-6">
+  <div class="flex flex-wrap gap-4 p-8">
     <% if @content.directors.any? %>
       <% director = @content.directors.first %> 
-      <%= link_to movies_by_director_path(director), class: "relative w-12 h-12 md:w-24 md:h-24 mx-auto md:mr-14", data: { tooltip: "You have watched #{@watched_films_count[director.id] || 0} films directed by #{director.name}" } do %>
+      <%= link_to movies_by_director_path(director), class: "relative w-12 h-12 lg:w-24 lg:h-24 mx-auto lg:mr-14", data: { tooltip: "You have watched #{@watched_films_count[director.id] || 0} films directed by #{director.name}" } do %>
         <div class="absolute inset-0 rounded-full border-4 border-slate-500/60" style="top: -2px; left: -2px; bottom: -2px; right: -2px;"></div> <!-- Gradient border -->
         <div class="relative w-full h-full bg-gray-600 rounded-full overflow-hidden group">
           <% if director.picture_url.present? && valid_image_url?(director.picture_url) %>
@@ -113,10 +113,10 @@
       <p>No director available</p>
     <% end %>
 
-    <div class="border border-slate-500/60 hidden md:block"></div>
+    <div class="border border-slate-500/60 block"></div>
 
     <% @actors.each do |actor| %>
-      <%= link_to movies_by_actor_path(actor), class: "relative w-12 h-12 md:w-24 md:h-24 mx-auto md:ml-14", data: { tooltip: "You have watched #{@watched_films_count[actor.id] || 0} films with #{actor.name}" } do %>
+      <%= link_to movies_by_actor_path(actor), class: "relative w-12 h-12 lg:w-24 lg:h-24 mx-auto lg:ml-14", data: { tooltip: "You have watched #{@watched_films_count[actor.id] || 0} films with #{actor.name}" } do %>
         <div class="absolute inset-0 rounded-full border-4 border-slate-500/60" style="top: -2px; left: -2px; bottom: -2px; right: -2px;"></div> <!-- Gradient border -->
         <div class="relative w-full h-full bg-gray-600 rounded-full overflow-hidden group">
           <% if actor.picture_url.present? && valid_image_url?(actor.picture_url) %>
@@ -163,8 +163,8 @@
 
 <div class="p-4 mt-12 mb-12">
   <h2 class="text-2xl font-bold mb-6 text-white">Unlock These Badges</h2>
-  <div class="flex  gap-4 justify-center">
-    <div class="relative w-12 h-12 md:w-24 md:h-24 rounded-full badge-container">
+  <div class="flex flex-wrap gap-6 justify-center">
+    <div class="relative w-12 h-12 md:w-16 md:h-16 lg:w-24 lg:h-24 rounded-full badge-container">
       <%= image_tag 'badges/1.png', class: 'w-full h-full rounded-full badge' %>
       <p class="mt-2 text-center text-sm text-white">Movie Newbie</p>
     </div>
