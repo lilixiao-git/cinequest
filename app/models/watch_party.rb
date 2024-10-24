@@ -11,6 +11,14 @@ class WatchParty < ApplicationRecord
   validates :name, :description, :date, :content, :user, presence: true
   attr_accessor :backdrop_url
 
+
+  def add_participant(user)
+    unless participants.include?(user)
+      user_watch_party_participants.create(user: user)
+    end
+  end
+
+
   private
 
   def set_defaults

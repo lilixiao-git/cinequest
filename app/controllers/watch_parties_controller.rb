@@ -27,11 +27,14 @@ class WatchPartiesController < ApplicationController
   end
 
   def show
-    puts "Params received in show: #{params.inspect}"  # Debug print
+    @watch_party = WatchParty.includes(:participants).find(params[:id])
+    puts "Participants: #{@watch_party.participants.inspect}"
+
     @messages = @watch_party.messages.includes(:user)
     @video_source = find_video_source(@watch_party.content)
-
-    # Display the watch party room
+    unless @watch_party.participants.include?(current_user)
+      @watch_party.add_participant(current_user)
+    end
   end
 
   def find_video_source(content)

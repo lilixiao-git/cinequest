@@ -34,81 +34,76 @@
 </div>
 
 
-<div class="container items-center justify-center mx-14 py-8">
-  <div class="flex justify-between  mb-4">
-    <!-- Left Side: Title, Description, Host Username -->
+<div class="items-center justify-center mx-14 py-8">
+  <div class="flex justify-between mb-4">
     <div class="flex flex-col">
       <h2 class="text-4xl text-white font-bold"><%= @watch_party.name %></h2>
       <p class="text-gray-300 text-lg mb-2"><%= @watch_party.description %></p>
       <p class="text-gray-300 text-lg">
-        Hosted by: <strong class="text-purple-400"><%= @watch_party.user.username %></strong>
+        Hosted by: <strong class="text-purple-200"><%= @watch_party.user.username %></strong>
       </p>
     </div>
 
-    <!-- Right Side: Buttons -->
-   <div class="flex justify-end space-x-4">
-    <!-- Generate Invite Link Button -->
-    <button
-      id="copy-link-button"
-      class="relative inline-flex h-12 overflow-hidden rounded-full p-[1px] focus:outline-none focus:ring-2 focus:ring-slate-400 focus:ring-offset-2 focus:ring-offset-slate-50">
-      <span class="absolute inset-[-1000%] animate-[spin_2s_linear_infinite] bg-[conic-gradient(from_90deg_at_50%_50%,#E2CBFF_0%,#393BB2_50%,#E2CBFF_100%)]"></span>
-      <span class="inline-flex h-full w-full cursor-pointer items-center justify-center rounded-full bg-slate-950 px-6 py-3 text-sm font-medium text-white backdrop-blur-3xl">
-        Generate Invite Link
-      </span>
-    </button>
+<div class="flex flex-col justify-end space-y-4">
+  <button
+    id="copy-link-button"
+    class="relative inline-flex h-12 overflow-hidden rounded-full p-[1px] focus:outline-none focus:ring-2 focus:ring-slate-400 focus:ring-offset-2 focus:ring-offset-slate-50">
+    <span class="absolute inset-[-1000%] animate-[spin_2s_linear_infinite] bg-[conic-gradient(from_90deg_at_50%_50%,#E2CBFF_0%,#393BB2_50%,#E2CBFF_100%)]"></span>
+    <span class="inline-flex h-full w-full cursor-pointer items-center justify-center rounded-full bg-slate-950 px-6 py-3 text-sm font-medium text-white backdrop-blur-3xl">
+      Generate Invite Link
+    </span>
+  </button>
 
-    <!-- Delete and Edit buttons - only for the user who created the watch party -->
-    <% if current_user == @watch_party.user %>
-      <!-- Edit Button -->
+  <% if current_user == @watch_party.user %>
+    <div class="flex space-x-4">
       <%= link_to edit_watch_party_path(@watch_party), class: "relative inline-flex h-12 overflow-hidden rounded-full p-[1px] focus:outline-none focus:ring-2 focus:ring-slate-400 focus:ring-offset-2 focus:ring-offset-slate-50" do %>
-      <span class="absolute inset-[-1000%]  bg-[conic-gradient(from_90deg_at_50%_50%,#E2CBFF_0%,#393BB2_50%,#E2CBFF_100%)]"></span>
-      <span class="inline-flex h-full w-full cursor-pointer items-center justify-center rounded-full bg-slate-950 px-4 py-1 text-sm font-medium text-white backdrop-blur-3xl">
-        <i class="fas fa-pen-to-square"></i>       
-      </span>
-      <% end %>
-
-      <!-- Delete Button -->
-      <%= button_to watch_party_path(@watch_party), method: :delete, data: { confirm: 'Are you sure you want to delete this watch party?' }, class: "relative inline-flex h-12 overflow-hidden rounded-full p-[1px] focus:outline-none focus:ring-2 focus:ring-slate-400 focus:ring-offset-2 focus:ring-offset-slate-50" do %>
-        <span class="absolute inset-[-1000%]  bg-[conic-gradient(from_90deg_at_50%_50%,#E2CBFF_0%,#393BB2_50%,#E2CBFF_100%)]"></span>
+        <span class="absolute inset-[-1000%] bg-[conic-gradient(from_90deg_at_50%_50%,#E2CBFF_0%,#393BB2_50%,#E2CBFF_100%)]"></span>
         <span class="inline-flex h-full w-full cursor-pointer items-center justify-center rounded-full bg-slate-950 px-4 py-1 text-sm font-medium text-white backdrop-blur-3xl">
-            <i class="fas fa-trash"></i> 
+          <i class="fas fa-pen-to-square"></i>       
         </span>
       <% end %>
-    <% end %>
 
-    <!-- Leave Watch Party Button -->
-    <%= link_to watch_parties_path, class: "relative inline-flex h-12 overflow-hidden rounded-full p-[1px] focus:outline-none focus:ring-2 focus:ring-slate-400 focus:ring-offset-2 focus:ring-offset-slate-50" do %>
-      <span class="absolute inset-[-1000%]  bg-[conic-gradient(from_90deg_at_50%_50%,#E2CBFF_0%,#393BB2_50%,#E2CBFF_100%)]"></span>
-      <span class="inline-flex h-full w-full cursor-pointer items-center justify-center rounded-full bg-slate-950 px-4 py-1 text-sm font-medium text-white backdrop-blur-3xl">
-    <i class="fas fa-sign-out-alt"></i>
-      </span>
-    <% end %>
+      <%= button_to watch_party_path(@watch_party), method: :delete, data: { confirm: 'Are you sure you want to delete this watch party?' }, class: "relative inline-flex h-12 overflow-hidden rounded-full p-[1px] focus:outline-none focus:ring-2 focus:ring-slate-400 focus:ring-offset-2 focus:ring-offset-slate-50" do %>
+        <span class="absolute inset-[-1000%] bg-[conic-gradient(from_90deg_at_50%_50%,#E2CBFF_0%,#393BB2_50%,#E2CBFF_100%)]"></span>
+        <span class="inline-flex h-full w-full cursor-pointer items-center justify-center rounded-full bg-slate-950 px-4 py-1 text-sm font-medium text-white backdrop-blur-3xl">
+          <i class="fas fa-trash"></i> 
+        </span>
+      <% end %>
+    
+  <% end %>
+
+  <%= link_to watch_parties_path, class: "relative inline-flex h-12 overflow-hidden rounded-full p-[1px] focus:outline-none focus:ring-2 focus:ring-slate-400 focus:ring-offset-2 focus:ring-offset-slate-50" do %>
+    <span class="absolute inset-[-1000%] bg-[conic-gradient(from_90deg_at_50%_50%,#E2CBFF_0%,#393BB2_50%,#E2CBFF_100%)]"></span>
+    <span class="inline-flex h-full w-full cursor-pointer items-center justify-center rounded-full bg-slate-950 px-4 py-1 text-sm font-medium text-white backdrop-blur-3xl">
+      <i class=" fas fa-sign-out-alt"></i>
+    </span>
+  <% end %>
+  </div>
+</div>
   </div>
 
-  <!-- Participants Section -->
-  <h3 class="text-2xl text-white font-bold mb-2">Participants: <span class="font-medium text-md text-blue-300"><%= @watch_party.participants.count %></span></h3>
+  <h3 class="text-2xl text-white font-bold mb-2">
+    Participants: 
+    <span class="font-medium text-md text-blue-300"><%= @watch_party.participants.count %></span>
+  </h3>
 
   <div id="participants-list" class="flex flex-wrap gap-4">
     <% @watch_party.participants.each do |participant| %>
-      <div class="flex items-center space-x-3 bg-gray-800 p-4 rounded-lg shadow-lg">
-<div class="flex-shrink-0">
-  <% if participant.avatar.present? %>
-    <%= cl_image_tag participant.avatar.url, transformation: [{ width: 40, height: 40, crop: :fill }], alt: participant.username, class: "rounded-full w-10 h-10 shadow-lg" %>
-  <% else %>
-    <%= image_tag 'default_avatar.png', alt: participant.username, class: "rounded-full w-10 h-10 shadow-lg" %>
-  <% end %>
-</div>
-        <strong class="text-white text-lg"><%= participant.username %></strong>
+      <div class="flex items-center space-x-3 p-4 rounded-lg shadow-lg">
+        <div class="flex-shrink-0 relative group">
+          <% if participant.avatar.present? %>
+            <%= cl_image_tag participant.avatar.url, transformation: [{ width: 40, height: 40, crop: :fill }], alt: participant.username, class: "rounded-full w-10 h-10 shadow-lg" %>
+          <% else %>
+            <%= image_tag 'default_avatar.png', alt: participant.username, class: "rounded-full w-10 h-10 shadow-lg" %>
+          <% end %>
+          <div class="absolute bottom-full left-1/2 transform -translate-x-1/2 mb-2 hidden group-hover:block bg-gray-700 text-white text-sm rounded py-1 px-2">
+            <%= participant.username %>
+          </div>
+        </div>
       </div>
     <% end %>
   </div>
 </div>
-
-<div id="error_explanation"></div>
-<div id="chat-box">
-  <!-- Existing messages will be rendered here -->
-</div>
-
 
 <script>
 document.addEventListener('turbo:load', () => {
