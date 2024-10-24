@@ -112,7 +112,7 @@ def fetch_director(movie_id)
 
   if director
     director_pic = fetch_director_pic(director.id) || default_director_picture
-    puts "Fetched Director: #{director.name}, Picture URL: #{director_pic}" # Debug output
+    puts "Fetched Director: #{director.name}, Picture URL: #{director_pic}"
     { id: director.id, name: director.name, picture: director_pic }
   else
     { id: nil, name: "Unknown Director", picture: default_director_picture }

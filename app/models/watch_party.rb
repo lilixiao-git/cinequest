@@ -9,6 +9,7 @@ class WatchParty < ApplicationRecord
   has_many :messages, dependent: :destroy
 
   validates :name, :description, :date, :content, :user, presence: true
+  attr_accessor :backdrop_url
 
   private
 

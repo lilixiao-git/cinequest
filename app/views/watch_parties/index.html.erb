@@ -1,7 +1,6 @@
 <div class="relative flex items-center justify-center px-8 py-16 h-[26rem] overflow-hidden bg-cover bg-center" style="background-image: url(<%= asset_path('watchparty_banner.jpg') %>);">
   <div class="absolute inset-0 bg-gradient-to-b from-slate-900/70 to-gray-900/40 z-10"></div>
   <div class="relative z-20 text-center mx-auto">
-    <!-- Apply glowing title hero style -->
     <h1 class="glowing-title-hero text-5xl font-bold">Stream Together, Enjoy Together</h1>
     <p class="glowing-subtitle mt-4 text-lg"> Connect with friends and fellow fans for real-time movie magic and unforgettable moments!</p>
   </div>
@@ -10,9 +9,7 @@
 <div class="container mx-auto px-8 py-12 lg:flex lg:space-x-8 justify-center">
   <div class="w-full lg:w-2/3">
     <div class="flex justify-between items-center mb-8">
-      <!-- Apply the glowing title style -->
       <h2 class="glowing-title text-3xl font-bold">Watch Party List</h2>
-
       <%= link_to new_watch_party_path, class: "relative inline-flex h-12 overflow-hidden rounded-full p-[1px] focus:outline-none focus:ring-2 focus:ring-slate-400 focus:ring-offset-2 focus:ring-offset-slate-50" do %>
         <span class="absolute inset-[-1000%] animate-[spin_2s_linear_infinite] bg-[conic-gradient(from_90deg_at_50%_50%,#E2CBFF_0%,#393BB2_50%,#E2CBFF_100%)]"></span>
         <span class="inline-flex h-full w-full cursor-pointer items-center justify-center rounded-full bg-slate-950 px-5 py-1 text-sm font-medium text-white backdrop-blur-3xl">
@@ -21,33 +18,39 @@
       <% end %>
     </div>
 
+    <div class="space-y-6">
+      <% if @watch_parties.any? %>
+        <ul class="space-y-4">
+          <% @watch_parties.each do |watch_party| %>
+            <% backdrop_url = watch_party.backdrop_url || asset_path('community_banner.jpg') %>
+            <li class="bg-gray-800 p-2 rounded-lg shadow-md flex justify-between items-center h-48 relative overflow-hidden transition-transform duration-300 ease-in-out hover:scale-105 hover:ring-2 hover:ring-purple-500" style="background: url(<%= backdrop_url %>); background-size: cover; background-position: center;">
+            <div class="absolute inset-0 bg-gradient-to-r from-black to-transparent transition-opacity duration-300 ease-in-out hover:opacity-0"></div>
+            <div class="absolute inset-0 bg-gradient-to-l from-purple-900/20 to-slate-950/40 transition-opacity duration-300 ease-in-out hover:opacity-0"></div>
+  
+  <div class="relative z-10 p-4">
+    <%= link_to watch_party.name, watch_party_path(watch_party), class: 'text-white hover:text-purple-200 transition duration-300 text-lg font-semibold' %>
+    <p class="text-gray-400 text-sm mt-1">
+      <%= watch_party.date.strftime("%B %d, %Y at %I:%M %p") %> <!-- Watch Party Start Time -->
+    </p>
+    <p class="text-gray-400 text-sm mt-1">
+      Movie: <%= watch_party.content.title if watch_party.content %> <!-- Display Movie Title -->
+    </p>
+  </div>
 
-<div class="space-y-6">
-  <% if @watch_parties.any? %>
-    <ul class="space-y-4">
-      <% @watch_parties.each do |watch_party| %>
-        <li class="bg-gray-800 p-4 rounded-lg shadow-md flex justify-between items-center">
-          <!-- Watch Party Info -->
-          <div>
-            <%= link_to watch_party.name, watch_party_path(watch_party), class: 'text-white hover:text-purple-200 transition duration-300 text-lg font-semibold' %>
-            <p class="text-gray-400 text-sm mt-1">
-              <%= watch_party.date.strftime("%B %d, %Y at %I:%M %p") %> <!-- Watch Party Start Time -->
-            </p>
-          </div>
-
-          <!-- Join Button -->
-          <div>
-           <%= link_to watch_party_path(watch_party), class: "relative inline-flex h-12 overflow-hidden rounded-full p-[1px] focus:outline-none focus:ring-2 focus:ring-slate-400 focus:ring-offset-2 focus:ring-offset-slate-50" do %>
-              <span class="absolute inset-[-1000%] animate-[spin_2s_linear_infinite] bg-[conic-gradient(from_90deg_at_50%_50%,#E2CBFF_0%,#393BB2_50%,#E2CBFF_100%)]"></span>
-              <span class="inline-flex h-full w-full cursor-pointer items-center justify-center rounded-full bg-slate-950 px-6 py-1 text-sm font-medium text-white backdrop-blur-3xl">
-                Join
-              </span>
-            <% end %>
-          </div>
-        </li>
+  <div>
+    <%= link_to watch_party_path(watch_party), class: "relative inline-flex h-12 overflow-hidden rounded-full p-[1px] focus:outline-none focus:ring-2 focus:ring-slate-400 focus:ring-offset-2 focus:ring-offset-slate-50" do %>
+      <span class="absolute inset-[-1000%] animate-[spin_2s_linear_infinite] bg-[conic-gradient(from_90deg_at_50%_50%,#E2CBFF_0%,#393BB2_50%,#E2CBFF_100%)]"></span>
+      <span class="inline-flex h-full w-full cursor-pointer items-center justify-center rounded-full bg-slate-950 px-6 py-1 text-sm font-medium text-white backdrop-blur-3xl">
+        Join
+      </span>
+    <% end %>
+  </div>
+</li>
+          <% end %>
+        </ul>
+      <% else %>
+        <p class="text-gray-400">No watch parties available.</p>
       <% end %>
-    </ul>
-  <% else %>
-    <p class="text-gray-400">No watch parties available.</p>
-  <% end %>
+    </div>
+  </div>
 </div>

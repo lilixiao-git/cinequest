@@ -4,7 +4,10 @@ class WatchPartiesController < ApplicationController
   before_action :correct_user, only: %i[edit update destroy]
 
   def index
-    @watch_parties = WatchParty.all
+    @watch_parties = WatchParty.includes(:content).all
+    @watch_parties.each do |watch_party|
+      watch_party.backdrop_url = fetch_backdrops(watch_party.content.tmdb_id) if watch_party.content
+    end
   end
 
   def new
@@ -22,7 +25,6 @@ class WatchPartiesController < ApplicationController
       render :new, status: :unprocessable_entity
     end
   end
-
 
   def show
     puts "Params received in show: #{params.inspect}"  # Debug print
@@ -89,8 +91,6 @@ class WatchPartiesController < ApplicationController
     head :ok
   end
 
-# Handle chat messages
-# Handle chat messages
 def chat
   @message = @watch_party.messages.build(message_params)
   @message.user = current_user
@@ -131,6 +131,18 @@ end
   def watch_party_params
     params.require(:watch_party).permit(:name, :description, :date, :content_id)
   end
+
+
+  def fetch_backdrops(tmdb_id)
+    backdrops = Tmdb::Movie.backdrops(tmdb_id)
+    if backdrops.any?
+      backdrop_size = "original"
+      "#{Tmdb::Configuration.get.images.secure_base_url}#{backdrop_size}#{backdrops.sample.file_path}"
+    else
+      nil
+    end
+  end
+
 
   def set_watch_party
     puts "Trying to find WatchParty with ID: #{params[:id]}"
