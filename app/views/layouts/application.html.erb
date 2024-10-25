@@ -27,74 +27,74 @@
 
 </head>
 
-<body class="bg-gray-900 text-white flex flex-col min-h-screen">
+<body class="bg-slate-900 text-white flex flex-col min-h-screen">
   <header>
-<nav class="fixed w-full z-50 backdrop-blur-[2px] bg-gradient-to-r from-blue-950/10 via-purple-950/15 to-blue-950/80 bg-opacity-50 shadow-lg border-b border-blue-500/30">
-  <div class="max-w-8xl mx-auto px-4 sm:px-6 lg:px-8">
-    <div class="flex justify-between items-center h-16">
-      <div class="flex-shrink-0">
-        <a href="/" class="flex items-center">
-          <%= image_tag 'CQlogo.png', alt: 'Cinequest Logo', class: ' h-14 sm:h-12 lg:h-14 w-auto p-2' %>
-        </a>
-      </div>
+    <nav class="fixed w-full z-50 backdrop-blur-[2px] bg-gradient-to-r from-blue-950/10 via-purple-950/15 to-blue-950/80 bg-opacity-50 shadow-lg border-b border-blue-500/30">
+      <div class="max-w-8xl mx-auto px-4 sm:px-6 lg:px-8">
+        <div class="flex justify-between items-center h-16">
+          <div class="flex-shrink-0">
+            <a href="/" class="flex items-center">
+              <%= image_tag 'CQlogo.png', alt: 'Cinequest Logo', class: ' h-14 sm:h-12 lg:h-14 w-auto p-2' %>
+            </a>
+          </div>
 
-      <% if user_signed_in? %>
+          <% if user_signed_in? %>
 
-      <!-- Mobile Menu Button -->
-      <div class="md:hidden">
-        <button id="mobile-menu-btn" class="focus:outline-none">
-          <i class="fas fa-bars text-white"></i>
-        </button>
-      </div>
-        <% else %>
-            <% end %>
-      <!-- Desktop Links for Signed In Users -->
-      <% if user_signed_in? %>
-        <div class="hidden md:flex space-x-8">
-          <a href="/" class="text-white hover:text-purple-200 transition duration-300">Home</a>
-          <a href="/watchlist_items" class="text-white hover:text-purple-200 transition duration-300">CinePick</a>
-          <a href="/cinetune" class="text-white hover:text-purple-200 transition duration-300">CineTune</a>
-          <a href="/watch_parties" class="text-white hover:text-purple-200 transition duration-300">CineParty</a>
-          <a href="<%= cine_challenges_path %>" class="text-white hover:text-purple-200 transition duration-300">CineChallenge</a>
-          <a href="<%= discussions_path %>" class="text-white hover:text-purple-200 transition duration-300">CineForum</a>
-
-        </div>
-
-        <!-- Account Dropdown -->
-        <div class="relative hidden md:block">
-          <button id="account-dropdown-btn" class="flex items-center space-x-2 focus:outline-none" aria-haspopup="true" aria-expanded="false" aria-controls="account-dropdown-menu">
-            <% if current_user.avatar.present? %>
-              <%= image_tag current_user.avatar.url, alt: current_user.username, class: 'w-8 h-8 rounded-full' %>
+          <!-- Mobile Menu Button -->
+          <div class="md:hidden">
+            <button id="mobile-menu-btn" class="focus:outline-none">
+              <i class="fas fa-bars text-white"></i>
+            </button>
+          </div>
             <% else %>
-              <%= image_tag 'default_avatar.png', alt: current_user.username, class: 'w-8 h-8 rounded-full' %>
-            <% end %>
-          </button>
+                <% end %>
+          <!-- Desktop Links for Signed In Users -->
+          <% if user_signed_in? %>
+            <div class="hidden md:flex space-x-8">
+              <a href="/" class="text-white hover:text-purple-200 transition duration-300">Home</a>
+              <a href="/watchlist_items" class="text-white hover:text-purple-200 transition duration-300">CinePick</a>
+              <a href="/cinetune" class="text-white hover:text-purple-200 transition duration-300">CineTune</a>
+              <a href="/watch_parties" class="text-white hover:text-purple-200 transition duration-300">CineParty</a>
+              <a href="<%= cine_challenges_path %>" class="text-white hover:text-purple-200 transition duration-300">CineChallenge</a>
+              <a href="<%= discussions_path %>" class="text-white hover:text-purple-200 transition duration-300">CineForum</a>
+
+            </div>
+
+            <!-- Account Dropdown -->
+            <div class="relative hidden md:block">
+              <button id="account-dropdown-btn" class="flex items-center space-x-2 focus:outline-none" aria-haspopup="true" aria-expanded="false" aria-controls="account-dropdown-menu">
+                <% if current_user.avatar.present? %>
+                  <%= image_tag current_user.avatar.url, alt: current_user.username, class: 'w-8 h-8 rounded-full' %>
+                <% else %>
+                  <%= image_tag 'default_avatar.png', alt: current_user.username, class: 'w-8 h-8 rounded-full' %>
+                <% end %>
+              </button>
 
 
-        <div id="account-dropdown-menu" class="hidden absolute right-0  mt-8 w-48 rounded-lg shadow-lg text-white backdrop-blur-[2px] bg-gradient-to-b from-blue-900/80 via-blue-950/40 to-blue-950/70">
-          <a href="/users/edit" class="block px-4 py-2 hover:text-purple-200 transition duration-300">My Account</a>
-          <a href="/user_badges" class="block px-4 py-2 hover:text-purple-200 transition duration-300">My Badges</a>
-          <a href="<%= cine_challenges_path %>" class="block px-4 py-2 hover:text-purple-200 transition duration-300">Leaderboard</a>
-          <a href="/watchlist_items" class="block px-4 py-2 hover:text-purple-200 transition duration-300">Watchlist</a>
-          <a href="/watch_parties" class="block px-4 py-2 hover:text-purple-200 transition duration-300">Watch Party</a>
-          <a href="<%= destroy_user_session_path %>" data-turbo-method="delete" class="block px-4 py-2 hover:text-purple-200 transition duration-300">Sign Out</a>
+            <div id="account-dropdown-menu" class="hidden absolute right-0  mt-8 w-48 rounded-lg shadow-lg text-white backdrop-blur-[2px] bg-gradient-to-b from-blue-900/80 via-blue-950/40 to-blue-950/70">
+              <a href="/users/edit" class="block px-4 py-2 hover:text-purple-200 transition duration-300">My Account</a>
+              <a href="/user_badges" class="block px-4 py-2 hover:text-purple-200 transition duration-300">My Badges</a>
+              <a href="<%= cine_challenges_path %>" class="block px-4 py-2 hover:text-purple-200 transition duration-300">Leaderboard</a>
+              <a href="/watchlist_items" class="block px-4 py-2 hover:text-purple-200 transition duration-300">Watchlist</a>
+              <a href="/watch_parties" class="block px-4 py-2 hover:text-purple-200 transition duration-300">Watch Party</a>
+              <a href="<%= destroy_user_session_path %>" data-turbo-method="delete" class="block px-4 py-2 hover:text-purple-200 transition duration-300">Sign Out</a>
+            </div>
+
+          <% else %>
+            <!-- Desktop Links for Signed Out Users -->
+            <div class="hidden md:flex space-x-8">
+              <a href="/" class="text-white hover:text-purple-200 transition duration-300">Home</a>
+              <a href="<%= new_user_session_path %>" class="text-white hover:text-purple-200 transition duration-300">CinePick</a>
+              <a href="<%= new_user_session_path %>" class="text-white hover:text-purple-200 transition duration-300">CineTune</a>
+              <!-- New CineChallenge Link for signed-out users -->
+              <a href="<%= new_user_session_path %>" class="text-white hover:text-purple-200 transition duration-300">CineChallenge</a>
+            </div>
+
+            <!-- Sign In Link -->
+            <a href="<%= new_user_session_path %>" class="text-white hover:text-blue-200 transition duration-300">Sign In</a>
+          <% end %>
         </div>
-
-      <% else %>
-        <!-- Desktop Links for Signed Out Users -->
-        <div class="hidden md:flex space-x-8">
-          <a href="/" class="text-white hover:text-purple-200 transition duration-300">Home</a>
-          <a href="<%= new_user_session_path %>" class="text-white hover:text-purple-200 transition duration-300">CinePick</a>
-          <a href="<%= new_user_session_path %>" class="text-white hover:text-purple-200 transition duration-300">CineTune</a>
-          <!-- New CineChallenge Link for signed-out users -->
-          <a href="<%= new_user_session_path %>" class="text-white hover:text-purple-200 transition duration-300">CineChallenge</a>
-        </div>
-
-        <!-- Sign In Link -->
-        <a href="<%= new_user_session_path %>" class="text-white hover:text-blue-200 transition duration-300">Sign In</a>
-      <% end %>
-    </div>
-  </div>
+      </div>
 </nav>
 
 
@@ -165,16 +165,45 @@
     <%= yield %>
   </main>
 
-  <footer class="bg-slate-900 text-white text-center py-4 shadow-lg">
-    <p>&copy; 2024 Cinequest - All Rights Reserved</p>
-    <ul class="flex justify-center space-x-4">
-      <li><a href="#" class="hover:underline">About Us</a></li>
-      <li><a href="#" class="hover:underline">Privacy Policy</a></li>
-      <li><a href="#" class="hover:underline">Terms of Service</a></li>
-      <li><a href="#" class="hover:underline">Contact Us</a></li>
-      <li><a href="#" class="hover:underline">Follow Us on Social Media</a></li>
-    </ul>
-  </footer>
+
+<footer class="bg-slate-900 text-white text-center py-4 shadow-lg">
+  <div class="max-w-8xl mx-auto px-4 sm:px-6 lg:px-8">
+    <div class="flex flex-col justify-center items-center h-24 space-y-3"> <!-- Changed layout to vertical and centered -->
+      <!-- Footer navigation links -->
+      <ul class="flex space-x-6 text-white">
+        <li><a href="#" class="hover:text-purple-200 transition duration-300">About Us</a></li>
+        <li><a href="#" class="hover:text-purple-200 transition duration-300">Privacy Policy</a></li>
+        <li><a href="#" class="hover:text-purple-200 transition duration-300">Terms of Service</a></li>
+        <li><a href="#" class="hover:text-purple-200 transition duration-300">Contact Us</a></li>
+      </ul>
+
+      <!-- Social Media icons for "Follow Us" section -->
+      <div class="flex items-center space-x-4">
+        <span class="text-gray-400">Follow Us:</span>
+        <a href="#" class="text-white hover:text-purple-200 transition duration-300">
+          <i class="fab fa-facebook-f"></i>
+        </a>
+        <a href="#" class="text-white hover:text-purple-200 transition duration-300">
+          <i class="fab fa-twitter"></i>
+        </a>
+        <a href="#" class="text-white hover:text-purple-200 transition duration-300">
+          <i class="fab fa-instagram"></i>
+        </a>
+        <a href="#" class="text-white hover:text-purple-200 transition duration-300">
+          <i class="fab fa-linkedin-in"></i>
+        </a>
+        <a href="#" class="text-white hover:text-purple-200 transition duration-300">
+          <i class="fab fa-youtube"></i>
+        </a>
+      </div>
+    </div>
+  </div>
+</footer>
+
+
+
+
+
 
 </body>
 </html>
