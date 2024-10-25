@@ -10,3 +10,4 @@ pin "watch_party_channel", to: "channels/watch_party_channel.js"
 pin_all_from "app/javascript/channels", under: "channels"
 pin "flatpickr", to: "https://cdn.skypack.dev/flatpickr"
 pin "@rails/actioncable", to: "@rails--actioncable.js" # @7.2.102
+pin "channels", to: "channels/channels.js" # Adjust the path if necessary
