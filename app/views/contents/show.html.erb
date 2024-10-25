@@ -1,4 +1,4 @@
-<div class="max-w-[32rem] md:max-w-[38rem] lg:max-w-[58rem] xl:max-w-[82rem] 2xl:max-w-[108rem] mt-8 mx-auto">
+<div class="max-w-[32rem] md:max-w-[46rem] lg:max-w-[58rem] xl:max-w-[72rem] 2xl:max-w-[108rem] mt-8 mx-auto">
 <div class="relative max-w bg-slate-950 text-gray-200">
   <div class="relative hidden sm:hidden lg:block w-full h-64 lg:h-[40rem] overflow-hidden rounded-md shadow-lg">
     <% if @backdrop_path.present? %>
@@ -91,38 +91,42 @@
 </div>
 
 <div class="my-6 mb-8 p-12 bg-slate-900 rounded-md shadow-md">
-  <h2 class="text-white text-2xl font-bold p-4">Cast</h2>
-
-  <div class="flex flex-wrap gap-4 p-8">
-    <% if @content.directors.any? %>
-      <% director = @content.directors.first %> 
-      <%= link_to movies_by_director_path(director), class: "relative w-12 h-12 lg:w-24 lg:h-24 mx-auto lg:mr-14", data: { tooltip: "You have watched #{@watched_films_count[director.id] || 0} films directed by #{director.name}" } do %>
-        <div class="absolute inset-0 rounded-full border-4 border-slate-500/60" style="top: -2px; left: -2px; bottom: -2px; right: -2px;"></div> <!-- Gradient border -->
-        <div class="relative w-full h-full bg-gray-600 rounded-full overflow-hidden group">
-          <% if director.picture_url.present? && valid_image_url?(director.picture_url) %>
-            <%= image_tag director.picture_url, alt: "Director", class: "w-full h-full object-cover" %>
-          <% else %>
-            <%= image_tag "default-director.png", alt: "Default Director", class: "w-full h-full object-cover" %>
-          <% end %>
-          <div class="absolute inset-0 flex items-center justify-center bg-black bg-opacity-75 opacity-0 group-hover:opacity-100 transition-opacity duration-300">
-            <span class="text-white text-center"><%= director.name if director %></span>
+<h2 class="text-white text-2xl font-bold p-4 mb-4">Cast</h2>
+<div class="grid grid-cols-1 lg:grid-cols-[auto_1px_1fr] gap-4 p-2 items-center">
+  <div class="flex justify-center">
+    <div class="flex-shrink-0 w-full max-w-24 md:max-w-28 lg:w-24">
+      <% if @content.directors.any? %>
+        <% director = @content.directors.first %>
+        <%= link_to movies_by_director_path(director), class: "relative w-full h-full", data: { tooltip: "You have watched #{@watched_films_count[director.id] || 0} films directed by #{director.name}" } do %>
+          <div class="absolute inset-0 rounded-full border-4 border-slate-500/60" style="top: -2px; left: -2px; bottom: -2px; right: -2px;"></div>
+          <div class="relative w-full h-24 md:h-28 lg:h-24 bg-gray-600 rounded-full overflow-hidden group">
+            <% if director.picture_url.present? && valid_image_url?(director.picture_url) %>
+              <%= image_tag director.picture_url, alt: "Director", class: "w-full h-full object-cover group-hover:opacity-75 transition-opacity duration-300" %> 
+            <% else %>
+              <%= image_tag "default-director.png", alt: "Default Director", class: "w-full h-full object-cover group-hover:opacity-75 transition-opacity duration-300" %>
+            <% end %>
+            <div class="absolute inset-0 flex items-center justify-center bg-black bg-opacity-75 opacity-0 group-hover:opacity-100 transition-opacity duration-300">
+              <span class="text-white text-center"><%= director.name if director %></span>
+            </div>
           </div>
-        </div>
+        <% end %>
+      <% else %>
+        <p>No director available</p>
       <% end %>
-    <% else %>
-      <p>No director available</p>
-    <% end %>
+    </div>
+  </div>
 
-    <div class="border border-slate-500/60 block"></div>
+  <div class="hidden lg:block w-px h-32 bg-slate-500/60 lg:ml-6 xl:ml-5"></div> 
 
+  <div class="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-4 2xl:grid-cols-8 gap-4 xl:gap-6 ml-4">
     <% @actors.each do |actor| %>
-      <%= link_to movies_by_actor_path(actor), class: "relative w-12 h-12 lg:w-24 lg:h-24 mx-auto lg:ml-14", data: { tooltip: "You have watched #{@watched_films_count[actor.id] || 0} films with #{actor.name}" } do %>
-        <div class="absolute inset-0 rounded-full border-4 border-slate-500/60" style="top: -2px; left: -2px; bottom: -2px; right: -2px;"></div> <!-- Gradient border -->
+      <%= link_to movies_by_actor_path(actor), class: "relative w-24 h-24 mx-auto", data: { tooltip: "You have watched #{@watched_films_count[actor.id] || 0} films with #{actor.name}" } do %>
+        <div class="absolute inset-0 rounded-full border-4 border-slate-500/60" style="top: -2px; left: -2px; bottom: -2px; right: -2px;"></div>
         <div class="relative w-full h-full bg-gray-600 rounded-full overflow-hidden group">
           <% if actor.picture_url.present? && valid_image_url?(actor.picture_url) %>
-            <%= image_tag actor.picture_url, alt: actor.name, class: "w-full h-full object-cover" %>
+            <%= image_tag actor.picture_url, alt: actor.name, class: "w-full h-full object-cover group-hover:opacity-75 transition-opacity duration-300" %> 
           <% else %>
-            <%= image_tag "headshot-white.png", alt: "Default Actor", class: "w-full h-full object-cover" %>
+            <%= image_tag "headshot-white.png", alt: "Default Actor", class: "w-full h-full object-cover group-hover:opacity-75 transition-opacity duration-300" %>
           <% end %>
           <div class="absolute inset-0 flex items-center justify-center bg-black bg-opacity-75 opacity-0 group-hover:opacity-100 transition-opacity duration-300">
             <span class="text-white text-sm text-center"><%= actor.name %></span>
@@ -131,6 +135,8 @@
       <% end %>
     <% end %>
   </div>
+</div>
+
 
 
 <style>
@@ -161,51 +167,30 @@
 </style>
 
 
-<div class="p-4 mt-12 mb-12">
-  <h2 class="text-2xl font-bold mb-6 text-white">Unlock These Badges</h2>
-  <div class="flex flex-wrap gap-6 justify-center">
-    <div class="relative w-12 h-12 md:w-16 md:h-16 lg:w-24 lg:h-24 rounded-full badge-container">
-      <%= image_tag 'badges/1.png', class: 'w-full h-full rounded-full badge' %>
-      <p class="mt-2 text-center text-sm text-white">Movie Newbie</p>
-    </div>
-    <div class="relative w-12 h-12 md:w-24 md:h-24 rounded-full badge-container">
-      <%= image_tag 'badges/2.png', class: 'w-full h-full rounded-full badge' %>
-      <p class="mt-2 text-center text-sm text-white">Weekend Watcher</p>
-    </div>
-    <div class="relative w-12 h-12 md:w-24 md:h-24 rounded-full badge-container">
-      <%= image_tag 'badges/3.png', class: 'w-full h-full rounded-full badge' %>
-      <p class="mt-2 text-center text-sm text-white">Genre Explorer</p>
-    </div>
-    <div class="relative w-12 h-12 md:w-24 md:h-24 rounded-full badge-container">
-      <%= image_tag 'badges/4.png', class: 'w-full h-full rounded-full badge' %>
-      <p class="mt-2 text-center text-sm text-white">Movie Buff</p>
-    </div>
-    <div class="relative w-12 h-12 md:w-24 md:h-24 rounded-full badge-container">
-      <%= image_tag 'badges/5.png', class: 'w-full h-full rounded-full badge' %>
-      <p class="mt-2 text-center text-sm text-white">Cinephile</p>
-    </div>
-    <div class="relative w-12 h-12 md:w-24 md:h-24 rounded-full badge-container">
-      <%= image_tag 'badges/6.png', class: 'w-full h-full rounded-full badge' %>
-      <p class="mt-2 text-center text-sm text-white">Marathoner</p>
-    </div>
-    <div class="relative w-12 h-12 md:w-24 md:h-24 rounded-full badge-container">
-      <%= image_tag 'badges/7.png', class: 'w-full h-full rounded-full badge' %>
-      <p class="mt-2 text-center text-sm text-white">Movie Critic</p>
-    </div>
-    <div class="relative w-12 h-12 md:w-24 md:h-24 rounded-full badge-container">
-      <%= image_tag 'badges/8.png', class: 'w-full h-full rounded-full badge' %>
-      <p class="mt-2 text-center text-sm text-white">Director's Cut</p>
-    </div>
-    <div class="relative w-12 h-12 md:w-24 md:h-24 rounded-full badge-container">
-      <%= image_tag 'badges/9.png', class: 'w-full h-full rounded-full badge' %>
-      <p class="mt-2 text-center text-sm text-white">Cinema Historian</p>
-    </div>
-    <div class="relative w-12 h-12 md:w-24 md:h-24 rounded-full badge-container">
-      <%= image_tag 'badges/10.png', class: 'w-full h-full rounded-full badge' %>
-      <p class="mt-2 text-center text-sm text-white">Legendary Viewer</p>
-    </div>
+<div class="p-6 mt-12 mb-12  ">
+  <h2 class="text-2xl font-bold mb-8 text-white">Unlock These Badges</h2>
+  <div class="flex flex-wrap gap-8 justify-center">
+    <% badges = [
+      { img: 'badges/1.png', text: "Movie Newbie" },
+      { img: 'badges/2.png', text: "Weekend Watcher" },
+      { img: 'badges/3.png', text: "Genre Explorer" },
+      { img: 'badges/4.png', text: "Movie Buff" },
+      { img: 'badges/5.png', text: "Cinephile" },
+      { img: 'badges/6.png', text: "Marathoner" },
+      { img: 'badges/7.png', text: "Movie Critic" },
+      { img: 'badges/8.png', text: "Director's Cut" },
+      { img: 'badges/9.png', text: "Cinema Historian" },
+      { img: 'badges/10.png', text: "Legendary Viewer" }
+    ] %>
+    <% badges.each do |badge| %>
+      <div class="relative w-16 h-16 md:w-20 md:h-20 lg:w-24 lg:h-24 rounded-full badge-container transition-transform transform hover:scale-110">
+        <%= image_tag badge[:img], class: 'w-full h-full rounded-full badge' %>
+        <p class="mt-2 text-center text-xs md:text-sm lg:text-base text-white font-semibold"><%= badge[:text] %></p>
+      </div>
+    <% end %>
   </div>
 </div>
+
 
 
 <div id="review-modal" class="fixed inset-0 flex items-center justify-center bg-gray-900 bg-opacity-75 z-30 hidden">
