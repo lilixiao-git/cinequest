@@ -25,42 +25,45 @@
     </div>
 
     <!-- Discussion list -->
-    <div class="space-y-6">
-      <% @discussions.each do |discussion| %>
-        <div class="bg-gray-800 p-6 rounded-lg shadow-lg relative">
-          <div class="flex items-center justify-between">
-            <h3 class="text-2xl text-white font-semibold">
-              <%= link_to discussion.title, discussion_path(discussion), class: 'text-white hover:text-purple-200 transition duration-300' %>
-            </h3>
-            <span class="text-gray-400 text-sm">
-              <%= discussion.comments.count %> Comments
-            </span>
-          </div>
-          <p class="text-gray-300 mt-4">
-            <%= truncate(discussion.body, length: 150) %>
-          </p>
-          <div class="mt-4 flex items-center space-x-2 text-gray-400 text-sm">
-            <span>Started by <%= discussion.user.username %></span>
-            <span>&middot;</span>
-            <span><%= discussion.created_at.strftime("%B %d, %Y at %I:%M %p") %></span>
-          </div>
-
-          <!-- Avatars of Users Involved -->
-          <div class="absolute bottom-4 right-4 flex -space-x-2">
-            <% discussion.users.uniq.first(5).each do |user| %>
-              <% if user.avatar.present? %>
-                <%= cl_image_tag user.avatar.url, transformation: [{ width: 30, height: 30, crop: :fill }], alt: user.username, class: "w-8 h-8 rounded-full border-2 border-gray-900" %>
-              <% else %>
-                <%= image_tag 'default_avatar.png', alt: user.username, class: 'w-8 h-8 rounded-full border-2 border-gray-900' %>
-              <% end %>
-            <% end %>
-            <% if discussion.users.uniq.count > 5 %>
-              <span class="w-8 h-8 rounded-full flex items-center justify-center bg-gray-700 text-sm text-white">+<%= discussion.users.uniq.count - 5 %></span>
-            <% end %>
-          </div>
+<div class="space-y-6">
+  <% @discussions.each do |discussion| %>
+    <%= link_to  discussion_path(discussion) do %>
+      <div class="bg-gray-800 p-6 rounded-lg shadow-lg relative transition-transform duration-300 hover:scale-[1.02] my-6">
+        <div class="flex items-center justify-between">
+          <h3 class="text-2xl text-white font-semibold">
+            <%= discussion.title %>
+          </h3>
+          <span class="text-gray-400 text-sm">
+            <%= discussion.comments.count %> Comments
+          </span>
         </div>
-      <% end %>
-    </div>
+        <p class="text-gray-300 mt-4">
+          <%= truncate(discussion.body, length: 150) %>
+        </p>
+        <div class="mt-4 flex items-center space-x-2 text-gray-400 text-sm">
+          <span>Started by <%= discussion.user.username %></span>
+          <span>&middot;</span>
+          <span><%= discussion.created_at.strftime("%B %d, %Y at %I:%M %p") %></span>
+        </div>
+
+        <!-- Avatars of Users Involved -->
+        <div class="absolute bottom-4 right-4 flex -space-x-2">
+          <% discussion.users.uniq.first(5).each do |user| %>
+            <% if user.avatar.present? %>
+              <%= cl_image_tag user.avatar.url, transformation: [{ width: 30, height: 30, crop: :fill }], alt: user.username, class: "w-8 h-8 rounded-full border-2 border-gray-900" %>
+            <% else %>
+              <%= image_tag 'default_avatar.png', alt: user.username, class: 'w-8 h-8 rounded-full border-2 border-gray-900' %>
+            <% end %>
+          <% end %>
+          <% if discussion.users.uniq.count > 5 %>
+            <span class="w-8 h-8 rounded-full flex items-center justify-center bg-gray-700 text-sm text-white">+<%= discussion.users.uniq.count - 5 %></span>
+          <% end %>
+        </div>
+      </div>
+    <% end %>
+  <% end %>
+</div>
+
   </div>
 
   <!-- Rightside - New Discussions and Popular Discussions -->

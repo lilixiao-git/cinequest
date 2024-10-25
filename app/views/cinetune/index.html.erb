@@ -8,17 +8,16 @@ Match</h1>
         <%= hidden_field_tag :movie_id, movie[:id] %>
 
         <!-- Movie Card with Gradient Border and Hover Effect -->
-       <div class="relative cursor-pointer p-[2px] rounded-lg hover:bg-[conic-gradient(from_90deg_at_50%_50%,#E2CBFF_0%,#393BB2_50%,#E2CBFF_100%)] transition duration-300 select-card" onclick="this.closest('form').submit();">
-    <div class="bg-slate-900 shadow-lg rounded-lg pt-2 px-4 border border-transparent">
-        <h2 class="text-xl font-semibold text-center mb-4"><%= movie[:title] %></h2>
-        <% if movie[:poster_path] %>
-            <%= image_tag "#{Tmdb::Configuration.get.images.base_url}w500#{movie[:poster_path]}", class: 'rounded-lg mb-4 w-full h-[20rem] xl:h-[28rem] object-cover' %>
-        <% else %>
-            <div class="bg-gray-300 h-36 rounded-lg mb-4"></div>
-        <% end %>
-    </div>
-</div>
-
+        <div class="relative cursor-pointer p-[2px] rounded-lg hover:bg-[conic-gradient(from_90deg_at_50%_50%,#E2CBFF_0%,#393BB2_50%,#E2CBFF_100%)] transition duration-300 select-card" onclick="this.closest('form').submit();">
+          <div class="bg-slate-900 shadow-lg rounded-lg pt-2 px-4 border border-transparent">
+            <h2 class="text-xl font-semibold text-center mb-4"><%= movie[:title] %></h2>
+            <% if movie[:poster_path] %>
+              <%= image_tag "#{Tmdb::Configuration.get.images.base_url}w500#{movie[:poster_path]}", class: 'rounded-lg mb-4 w-full h-[27rem] xl:h-[32rem] object-cover' %> <!-- Increased height here -->
+            <% else %>
+              <div class="bg-gray-300 h-48 xl:h-60 rounded-lg mb-4"></div> <!-- Increased height for placeholder as well -->
+            <% end %>
+          </div>
+        </div>
       <% end %>
     <% end %>
   </div>

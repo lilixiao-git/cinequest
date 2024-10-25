@@ -1,4 +1,4 @@
-<div class="relative flex items-center justify-center px-8 py-16 h-[38rem] 2xl:h-[54rem] overflow-hidden">
+<div class="relative flex items-center justify-center px-8 py-12 pb-2 h-[38rem] 2xl:h-[54rem] overflow-hidden"> <!-- Adjust pb-4 to pb-2 -->
   <video autoplay muted loop class="absolute inset-0 w-full h-full object-cover z-0">
     <source src="<%= asset_path('Cinequest Banner.webm') %>" type="video/webm">
     Your browser does not support the video tag.
@@ -20,26 +20,144 @@
 </div>
 
 
-<div class="relative px-8 py-12 pb-16 bg-gradient-to-b from-slate-950/60 to-blue-950/30">
-  <h1 class="glowing-title text-4xl font-bold text-center my-12 mx-auto">
-    Ready to Discover Your Next Favourite Film? <br>
-  </h1>
-  <form action="<%= search_contents_path %>" method="get" class="flex justify-center space-x-4">
-    <div class="relative inline-block w-1/2 sm:w-1/2">
-      <input type="text" name="query" placeholder="Search for movies or shows..."
-             class="w-full py-3 px-6 border rounded-full bg-slate-950 shadow-lg fixed-search-bar text-white focus:outline-none focus:ring-0"/>
-      <div class="absolute inset-0 rounded-lg p-[2px] bg-[conic-gradient(from_90deg_at_50%_50%,#E2CBFF_0%,#393BB2_50%,#E2CBFF_100%)] opacity-0 focus-within:opacity-100 transition-opacity duration-300 pointer-events-none"></div>
+
+<div class="bg-gradient-to-t from-blue-950/30 to-slate-950/50 pt-4 pb-10 pr-14"> <!-- Adjust pt-5 to pt-4, pb-16 to pb-10 -->
+  <div class="max-w-7xl mx-auto grid gap-4 lg:gap-16 grid-cols-2 md:grid-cols-3 lg:grid-cols-5 items-start pt-3 pb-3" data-spotlight>
+  <!-- Adjust gap-6 to gap-4, lg:gap-20 to lg:gap-16, pt-4 to pt-3, pb-4 to pb-3 -->
+
+    <div class="relative cursor-pointer w-60 rounded-lg group transition-transform transform hover:scale-110 floating" >
+      <div class="relative p-[2px] rounded-lg overflow-hidden" >
+        <span class="absolute inset-[-1000%] animate-[spin_2s_linear_infinite] bg-[conic-gradient(from_90deg_at_50%_50%,#E2CBFF_0%,#393BB2_50%,#E2CBFF_100%)] opacity-100 transition-opacity  duration-300 pointer-events-none"></span>
+        <div class="relative bg-slate-900 rounded-lg z-20 overflow-hidden shadow-lg border border-transparent">
+          <div class="relative h-full  max-h-72 bg-gradient-to-b from-purple-950/10 via-blue-950/50 to-slate-900/30 p-6 pb-8 rounded-lg z-20 overflow-hidden shadow-lg border border-transparent" >
+            <div class="absolute bottom-0 translate-y-1/2 left-1/2 -translate-x-1/2 pointer-events-none -z-10 w-1/2 aspect-square" aria-hidden="true">
+              <div class="absolute inset-0 bg-slate-800 rounded-full blur-[80px]"></div>
+            </div>
+            <div class="flex flex-col h-full items-center text-center">
+              <div class="relative inline-flex mb-4">
+                <img class="inline-flex w-16 h-16" src="<%= asset_path('icons/cinepick.png') %>" alt="CinePick" />
+              </div>
+              <div class="grow mb-5">
+                <h2 class="text-lg font-bold text-slate-200">CinePick</h2>
+                <p class="text-sm text-slate-500 hover:text-slate-300 transition-colors ease-in-out duration-300">Smart movie discovery. Personalised picks await.</p>
+              </div>
+              <a href="/watchlist_items" class="inline-flex justify-center items-center whitespace-nowrap rounded-lg bg-slate-800 hover:bg-transparent border border-slate-700 hover:border-slate-300 px-3 py-1.5 text-sm font-medium text-slate-300 transition duration-150">
+                Discover Now
+              </a>
+            </div>
+          </div>
+        </div>
+      </div>
     </div>
-    <button type="submit" class="relative inline-flex h-12 overflow-hidden rounded-full p-[1px] focus:outline-none focus:ring-2 focus:ring-slate-400 focus:ring-offset-2 focus:ring-offset-slate-50">
-      <span class="absolute inset-[-1000%] animate-[spin_2s_linear_infinite] bg-[conic-gradient(from_90deg_at_50%_50%,#E2CBFF_0%,#393BB2_50%,#E2CBFF_100%)]"></span>
-      <span class="inline-flex h-full w-full cursor-pointer items-center justify-center rounded-full bg-slate-950 px-8 py-1 text-sm font-medium text-white backdrop-blur-3xl">Search</span>
-    </button>
-  </form>
+
+    <div class="relative cursor-pointer w-60 rounded-lg group transition-transform transform hover:scale-110 floating" style="animation-delay: 0.4s; " >
+      <div class="relative p-[2px] rounded-lg overflow-hidden">
+        <span class="absolute inset-[-1000%] animate-[spin_2s_linear_infinite] bg-[conic-gradient(from_90deg_at_50%_50%,#E2CBFF_0%,#393BB2_50%,#E2CBFF_100%)] opacity-100 transition-opacity duration-300  pointer-events-none"></span>
+        <div class="relative bg-slate-900 rounded-lg z-20 overflow-hidden shadow-lg border border-transparent">
+          <div class="relative h-full max-h-72 bg-gradient-to-b from-purple-950/10 via-blue-950/50 to-slate-900/30 p-6 pb-8 rounded-lg z-20 overflow-hidden shadow-lg border border-transparent">
+            <div class="absolute bottom-0 translate-y-1/2 left-1/2 -translate-x-1/2 pointer-events-none -z-10 w-1/2 aspect-square" aria-hidden="true">
+              <div class="absolute inset-0 bg-slate-800 rounded-full blur-[80px]"></div>
+            </div>
+            <div class="flex flex-col h-full items-center text-center">
+              <div class="relative inline-flex mb-4 ">
+                <img class="inline-flex w-16 h-16" src="<%= asset_path('icons/cinetune.png') %>" alt="CineTune" />
+              </div>
+              <div class="grow mb-5">
+                <h2 class="text-lg font-bold text-slate-200">CineTune</h2>
+                <p class="text-sm text-slate-500 hover:text-slate-300 transition-colors ease-in-out duration-300">Tune your movie search. Get tailored suggestions.</p>
+              </div>
+              <a href="/cinetune" class="inline-flex justify-center items-center whitespace-nowrap rounded-lg bg-slate-800 hover:bg-transparent border border-slate-700 hover:border-slate-300 px-3 py-1.5 text-sm font-medium text-slate-300 transition duration-150">
+                Get Tuning
+              </a>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <div class="relative cursor-pointer w-60 rounded-lg group transition-transform transform hover:scale-110 floating" style="animation-delay: 1s;">
+      <div class="relative p-[2px] rounded-lg overflow-hidden">
+        <span class="absolute inset-[-1000%] animate-[spin_2s_linear_infinite] bg-[conic-gradient(from_90deg_at_50%_50%,#E2CBFF_0%,#393BB2_50%,#E2CBFF_100%)] opacity-100 transition-opacity duration-300 pointer-events-none"></span>
+        <div class="relative bg-slate-900 rounded-lg z-20 overflow-hidden shadow-lg border border-transparent">
+          <div class="relative h-full max-h-72 bg-gradient-to-b from-purple-950/10 via-blue-950/50 to-slate-900/30 pt-6 pb-8 rounded-lg z-20 overflow-hidden shadow-lg border border-transparent">
+            <div class="absolute bottom-0 translate-y-1/2 left-1/2 -translate-x-1/2 pointer-events-none -z-10 w-1/2 aspect-square" aria-hidden="true">
+              <div class="absolute inset-0 bg-slate-800 rounded-full blur-[80px]"></div>
+            </div>
+            <div class="flex flex-col h-full items-center text-center">
+              <div class="relative inline-flex mb-4">
+                <img class="inline-flex w-16 h-16" src="<%= asset_path('icons/cineparty.png') %>" alt="CineParty" />
+              </div>
+              <div class="grow mb-5">
+                <h2 class="text-lg font-bold text-slate-200">CineParty</h2>
+                <p class="text-sm text-slate-500 hover:text-slate-300 transition-colors ease-in-out duration-300">Host or join watch parties with friends for real-time fun.</p>
+              </div>
+              <a href="/watch_parties" class="inline-flex justify-center items-center whitespace-nowrap rounded-lg bg-slate-800 hover:bg-transparent border border-slate-700 hover:border-slate-300 px-3 py-1.5 text-sm font-medium text-slate-300 transition duration-150">
+                Start a Party
+              </a>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <div class="relative cursor-pointer w-60 rounded-lg group transition-transform transform hover:scale-110 floating" style="animation-delay: .7s;">
+      <div class="relative p-[2px] rounded-lg overflow-hidden">
+        <span class="absolute inset-[-1000%] animate-[spin_2s_linear_infinite] bg-[conic-gradient(from_90deg_at_50%_50%,#E2CBFF_0%,#393BB2_50%,#E2CBFF_100%)] opacity-100 transition-opacity duration-300  pointer-events-none"></span>
+        <div class="relative bg-slate-900 rounded-lg z-20 overflow-hidden shadow-lg border border-transparent">
+          <div class="relative h-full max-h-72 bg-gradient-to-b from-purple-950/10 via-blue-950/50 to-slate-900/30 p-6 pb-8 rounded-lg z-20 overflow-hidden shadow-lg border border-transparent">
+            <div class="absolute bottom-0 translate-y-1/2 left-1/2 -translate-x-1/2 pointer-events-none -z-10 w-1/2 aspect-square" aria-hidden="true">
+              <div class="absolute inset-0 bg-slate-800 rounded-full blur-[80px]"></div>
+            </div>
+            <div class="flex flex-col h-full items-center text-center">
+              <div class="relative inline-flex">
+                <img class="inline-flex w-20 h-20" src="<%= asset_path('icons/cinechallenge.png') %>" alt="CineChallenges" />
+              </div>
+              <div class="grow mb-5">
+                <h2 class="text-lg font-bold text-slate-200">CineChallenges</h2>
+                <p class="text-sm text-slate-500 hover:text-slate-300 transition-colors ease-in-out duration-300">Complete challenges and earn badges across genres.</p>
+              </div>
+              <a href="/cine_challenges" class="inline-flex justify-center items-center whitespace-nowrap rounded-lg bg-slate-800 hover:bg-transparent border border-slate-700 hover:border-slate-300 px-3 py-1.5 text-sm font-medium text-slate-300 transition duration-150">
+                Take a Challenge
+              </a>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <div class="relative cursor-pointer w-60 rounded-lg group transition-transform transform hover:scale-110 floating" style="animation-delay: 0.3s;">
+      <div class="relative p-[2px] rounded-lg overflow-hidden">
+        <span class="absolute inset-[-1000%] animate-[spin_2s_linear_infinite] bg-[conic-gradient(from_90deg_at_50%_50%,#E2CBFF_0%,#393BB2_50%,#E2CBFF_100%)] opacity-100 transition-opacity duration-300  pointer-events-none"></span>
+        <div class="relative bg-slate-900 rounded-lg z-20 overflow-hidden shadow-lg border border-transparent">
+          <div class="relative h-full max-h-72 bg-gradient-to-b from-purple-950/10 via-blue-950/50 to-slate-900/30 p-6 pb-8 rounded-lg z-20 overflow-hidden shadow-lg border border-transparent">
+            <div class="absolute bottom-0 translate-y-1/2 left-1/2 -translate-x-1/2 pointer-events-none -z-10 w-1/2 aspect-square" aria-hidden="true">
+              <div class="absolute inset-0 bg-slate-800 rounded-full blur-[80px]"></div>
+            </div>
+            <div class="flex flex-col h-full items-center text-center">
+              <div class="relative inline-flex mb-4">
+                <img class="inline-flex w-16 h-16" src="<%= asset_path('icons/cineforum.png') %>" alt="CineForum" />
+              </div>
+              <div class="grow mb-5">
+                <h2 class="text-lg font-bold text-slate-200">CineForum</h2>
+                <p class="text-sm text-slate-500 hover:text-slate-300 transition-colors ease-in-out duration-300">Join discussions with fellow movie fans.</p>
+              </div>
+              <a href="/discussions" class="inline-flex justify-center items-center whitespace-nowrap rounded-lg bg-slate-800 hover:bg-transparent border border-slate-700 hover:border-slate-300 px-3 py-1.5 text-sm font-medium text-slate-300 transition duration-150">
+                Join the Forum
+              </a>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+  </div>
 </div>
 
 
 
-<div class="p-4 bg-gradient-to-b from-blue-950/30 to-slate-950/50 ">
+
+
+<div class="p-4 pt-16 bg-gradient-to-b from-blue-950/30 to-slate-950/50 ">
   <h2 class="glowing-title p-4 text-4xl lg:text-4xl font-bold text-center text-white mx-auto">Unlock Achievements!</h2>
       <p class="text-lg text-gray-300 text-center mb-12">Battle your friends and collect as many badges as you can from your favourite actors and directors.</p>
   <div class="flex flex-wrap gap-8 justify-center mb-20">
@@ -85,7 +203,36 @@
     </div>
   </div>
 </div>
-<div class="px-8 py-16 bg-gradient-to-b from-slate-950/50 to-gray-900">
+
+
+
+
+<div class="relative px-8 py-12 pt-4 pb-2 bg-gradient-to-b from-slate-950/60 to-blue-950/30">
+  <h1 class="glowing-title text-4xl font-bold text-center my-12 mx-auto">
+    Ready to Discover Your Next Favourite Film? <br>
+  </h1>
+  <form action="<%= search_contents_path %>" method="get" class="flex justify-center space-x-4">
+    <div class="relative inline-block w-1/2 sm:w-1/2">
+      <input type="text" name="query" placeholder="Search for movies or shows..."
+             class="w-full py-3 px-6 border rounded-full bg-slate-950 shadow-lg fixed-search-bar text-white focus:outline-none focus:ring-0"/>
+      <div class="absolute inset-0 rounded-lg p-[2px] bg-[conic-gradient(from_90deg_at_50%_50%,#E2CBFF_0%,#393BB2_50%,#E2CBFF_100%)] opacity-0 focus-within:opacity-100 transition-opacity duration-300 pointer-events-none"></div>
+    </div>
+    <button type="submit" class="relative inline-flex h-12 overflow-hidden rounded-full p-[1px] focus:outline-none focus:ring-2 focus:ring-slate-400 focus:ring-offset-2 focus:ring-offset-slate-50">
+      <span class="absolute inset-[-1000%] animate-[spin_2s_linear_infinite] bg-[conic-gradient(from_90deg_at_50%_50%,#E2CBFF_0%,#393BB2_50%,#E2CBFF_100%)]"></span>
+      <span class="inline-flex h-full w-full cursor-pointer items-center justify-center rounded-full bg-slate-950 px-8 py-1 text-sm font-medium text-white backdrop-blur-3xl">Search</span>
+    </button>
+  </form>
+</div>
+
+
+
+
+
+
+
+
+
+<div class="px-8 py-16 bg-gradient-to-b from-blue-950/30 to-gray-900">
   <h2 class="text-2xl font-bold text-white">Our Top Picks</h2>
 <div class="relative">
 <span class="scroll-arrow left-arrow inline-flex items-center justify-center h-12 w-12 rounded-full border border-white bg-slate-900">
@@ -96,8 +243,6 @@
 <span class="scroll-arrow right-arrow inline-flex items-center justify-center h-12 w-12 rounded-full z-20 border border-white bg-slate-900">
   &gt;
 </span>
-
-
 
 <div id="random-movies-container" class="flex overflow-x-auto gap-8 mt-4 pb-4 hide-scrollbar">
   <% if @random_movies.present? %>
@@ -172,8 +317,15 @@
   </div>
 </div>
 
-
-<h2 class="text-2xl font-bold text-white mt-12">In Theaters Soon</h2>
+<h2 class="text-2xl font-bold text-white mt-12 flex justify-between items-center">
+  <span>In Theaters Soon</span>
+  <%= link_to 'Find The Best Seat on Seated', target: '/', class: 'relative inline-flex items-center justify-center h-12 overflow-hidden rounded-full p-[1px] focus:outline-none focus:ring-2 focus:ring-slate-400 focus:ring-offset-2 focus:ring-offset-slate-50' do %>
+    <span class="absolute inset-[-1000%] animate-[spin_2s_linear_infinite] bg-[conic-gradient(from_90deg_at_50%_50%,#E2CBFF_0%,#393BB2_50%,#E2CBFF_100%)]"></span>
+    <span class="inline-flex h-full w-full cursor-pointer items-center justify-center rounded-full bg-slate-950 px-8 py-2 text-sm font-semibold text-white backdrop-blur-3xl transition duration-300 hover:bg-slate-900">
+      Find your seat on Seated
+    </span>
+  <% end %>
+</h2>
 <div class="relative">
   <span class="scroll-arrow left-arrow inline-flex items-center justify-center h-12 w-12 rounded-full border border-white bg-slate-900">
     &lt;
@@ -183,34 +335,33 @@
     &gt;
   </span>
 
-<div class="flex overflow-x-auto gap-8 mt-4 pb-4 hide-scrollbar" id="upcoming-movies-container">
-  <% @upcoming_movies.reject { |upcoming| @popular_movies.map(&:id).include?(upcoming.id) || @random_movies.map(&:id).include?(upcoming.id) }.each do |movie| %>
-    <% if movie.id.present? %>
-      <%= link_to content_path(movie.id), class: "relative group flex-none rounded-lg overflow-hidden shadow-lg transition-transform duration-300 dark:shadow-xl" do %>
-        <div class="w-60 md:w-80 h-[24rem] lg:h-[28rem] 2xl:h-[29rem]">
-          <% if movie.poster_path.present? %>
-            <% poster_url = "https://image.tmdb.org/t/p/original#{movie.poster_path}" %>
-            <%= image_tag poster_url, alt: "#{movie.title} poster", class: "w-full h-full object-cover transition-transform duration-300 group-hover:scale-110" %>
-          <% else %>
-            <%= image_tag 'fallback_poster.jpg', alt: 'No poster available', class: "w-full h-full object-cover" %>
-          <% end %>
-        </div>
-        <div class="absolute inset-0 flex flex-col justify-end p-4 bg-black bg-opacity-50 dark:bg-opacity-70 opacity-0 transition-opacity duration-300 group-hover:opacity-100">
-          <div class="absolute inset-0 bg-gradient-to-t from-[rgba(111,0,255,0.6)] via-[rgba(51,51,255,0.5)] to-[rgba(51,204,255,0)] opacity-0 group-hover:opacity-100 transition-opacity duration-300"></div>
-          <h3 class="relative text-lg font-semibold text-white transform translate-y-4 transition-transform duration-300 group-hover:translate-y-0 z-10"><%= movie.title.presence || "Untitled" %></h3>
-          <p class="relative text-sm text-gray-300 dark:text-gray-400 transform translate-y-4 transition-transform duration-300 group-hover:translate-y-0 z-10"><%= movie.release_year.presence || "Unknown Year" %></p>
-          <p class="relative text-sm text-gray-300 dark:text-gray-400 transform translate-y-4 transition-transform duration-300 group-hover:translate-y-0 z-10">
-            <%= movie.genres.any? ? movie.genres.map(&:name).join(', ') : "Unknown Genre" %>
-          </p>
-
-        </div>
+  <div class="flex overflow-x-auto gap-8 mt-4 pb-4 hide-scrollbar" id="upcoming-movies-container">
+    <% @upcoming_movies.reject { |upcoming| @popular_movies.map(&:id).include?(upcoming.id) || @random_movies.map(&:id).include?(upcoming.id) }.each do |movie| %>
+      <% if movie.id.present? %>
+        <%= link_to content_path(movie.id), class: "relative group flex-none rounded-lg overflow-hidden shadow-lg transition-transform duration-300 dark:shadow-xl" do %>
+          <div class="w-60 md:w-80 h-[24rem] lg:h-[28rem] 2xl:h-[29rem]">
+            <% if movie.poster_path.present? %>
+              <% poster_url = "https://image.tmdb.org/t/p/original#{movie.poster_path}" %>
+              <%= image_tag poster_url, alt: "#{movie.title} poster", class: "w-full h-full object-cover transition-transform duration-300 group-hover:scale-110" %>
+            <% else %>
+              <%= image_tag 'fallback_poster.jpg', alt: 'No poster available', class: "w-full h-full object-cover" %>
+            <% end %>
+          </div>
+          <div class="absolute inset-0 flex flex-col justify-end p-4 bg-black bg-opacity-50 dark:bg-opacity-70 opacity-0 transition-opacity duration-300 group-hover:opacity-100">
+            <div class="absolute inset-0 bg-gradient-to-t from-[rgba(111,0,255,0.6)] via-[rgba(51,51,255,0.5)] to-[rgba(51,204,255,0)] opacity-0 group-hover:opacity-100 transition-opacity duration-300"></div>
+            <h3 class="relative text-lg font-semibold text-white transform translate-y-4 transition-transform duration-300 group-hover:translate-y-0 z-10"><%= movie.title.presence || "Untitled" %></h3>
+            <p class="relative text-sm text-gray-300 dark:text-gray-400 transform translate-y-4 transition-transform duration-300 group-hover:translate-y-0 z-10"><%= movie.release_year.presence || "Unknown Year" %></p>
+            <p class="relative text-sm text-gray-300 dark:text-gray-400 transform translate-y-4 transition-transform duration-300 group-hover:translate-y-0 z-10">
+              <%= movie.genres.any? ? movie.genres.map(&:name).join(', ') : "Unknown Genre" %>
+            </p>
+          </div>
+        <% end %>
       <% end %>
-    <% else %>
     <% end %>
-  <% end %>
+  </div>
 </div>
 
-</div>
+
 <style>
   .hover\:scale-105:hover {
     transform: scale(1.05);
@@ -331,4 +482,38 @@
     text-shadow: 0 0 4px rgba(226, 203, 255, 0.4),
                  0 0 6px rgba(57, 59, 178, 0.2);
   }
+
+  @keyframes float {
+    0% {
+      transform: translateY(0px);
+    }
+    50% {
+      transform: translateY(-5px);
+    }
+    100% {
+      transform: translateY(0px);
+    }
+  }
+
+  /* Apply floating animation to all cards */
+  [data-spotlight] > div {
+    animation: float 3s ease-in-out infinite;
+    transition: margin-top 0.3s ease-in-out; /* Smooth transition for margin-top */
+  }
+  /* Push the 2nd card down by 30px */
+  [data-spotlight] > div:nth-child(2) {
+    margin-top: 30px;
+  }
+
+  /* Push the 3rd card down by 50px */
+  [data-spotlight] > div:nth-child(3) {
+    margin-top: 60px;
+  }
+
+  /* Push the 4th card down by 30px */
+  [data-spotlight] > div:nth-child(4) {
+    margin-top: 30px;
+  }
+
+
 </style>
