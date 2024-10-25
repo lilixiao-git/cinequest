@@ -28,6 +28,7 @@ Rails.application.configure do
 
   # Do not fall back to assets pipeline if a precompiled asset is missed.
   config.assets.compile = false
+  config.public_file_server.enabled = ENV["RAILS_SERVE_STATIC_FILES"].present?
 
   # Enable serving of images, stylesheets, and JavaScripts from an asset server.
   # config.asset_host = "http://assets.example.com"
@@ -92,6 +93,10 @@ Rails.application.configure do
   # Do not dump schema after migrations.
   config.active_record.dump_schema_after_migration = false
   config.assets.css_compressor = nil
+  config.assets.digest = true
+  config.assets.initialize_on_precompile = false
+
+config.serve_static_assets = true
 
   # Enable DNS rebinding protection and other `Host` header attacks.
   # config.hosts = [
