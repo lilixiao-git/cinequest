@@ -3,20 +3,24 @@ class MessagesController < ApplicationController
   before_action :authenticate_user!, only: [ :create ]
 
   def create
+    @watch_party = WatchParty.find(params[:watch_party_id])
     @message = @watch_party.messages.build(message_params)
     @message.user = current_user
 
     if @message.save
-      # Correctly broadcast to the watch party channel
-      ActionCable.server.broadcast("watch_party_#{@watch_party.id}", {
-        user_avatar: @message.user.avatar.present? ? @message.user.avatar.url : "default_avatar.png",
-        user_name: @message.user.username,
-        timestamp: @message.created_at.strftime("%B %d, %Y at %I:%M %p"),
-        body: @message.body
-      })
-      render json: { success: true }, status: :created
+      respond_to do |format|
+        format.turbo_stream do
+          render turbo_stream: turbo_stream.append("chat-box", partial: "messages/message", locals: { message: @message })
+        end
+        format.html { redirect_to @watch_party }
+      end
     else
-      render json: { errors: @message.errors.full_messages }, status: :unprocessable_entity
+      respond_to do |format|
+        format.turbo_stream do
+          render turbo_stream: turbo_stream.replace("message-form", partial: "messages/form", locals: { watch_party: @watch_party, message: @message })
+        end
+        format.html { redirect_to @watch_party, alert: "Message could not be sent." }
+      end
     end
   end
 
