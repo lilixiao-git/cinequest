@@ -15,13 +15,13 @@
 */
 @keyframes backgroundAnimation {
   0% {
-    background-color: #f7fafc; /* light gray */
+    background-color: #f7fafc;
   }
   50% {
-    background-color: #edf2f7; /* slightly darker gray */
+    background-color: #edf2f7; 
   }
   100% {
-    background-color: #f7fafc; /* light gray */
+    background-color: #f7fafc;
   }
 }
 
@@ -53,67 +53,27 @@ main {
 
 
 .fa-solid {
-  color: #7034a8; /* Change color or add effects for the solid bookmark */
+  color: #7034a8;
 }
 
 .custom-select-class select {
-  color: #4a5568; /* Equivalent to text-gray-700 for dark grey */
-  background-color: #1f2937; /* Equivalent to bg-gray-800 */
-  border-color: #4b5563; /* Equivalent to border-gray-600 */
+  color: #4a5568; 
+  background-color: #1f2937; 
+  border-color: #4b5563; 
 }
 
 .custom-select-class select option {
-  color: #4a5568; /* Ensure options have dark grey text as well */
+  color: #4a5568; 
 }
 
 
-/* Custom Flatpickr styles */
 .flatpickr-calendar {
-  background-color: #1f2937; /* Tailwind's bg-gray-800 */
-  color: #d1d5db; /* Tailwind's text-gray-300 */
+  background-color: #1f2937; 
+  color: #d1d5db; 
 }
 
 .flatpickr-day.selected, .flatpickr-day.startRange, .flatpickr-day.endRange {
-  background-color: #6b46c1; /* Tailwind's purple-500 */
+  background-color: #6b46c1; 
   color: #fff;
 }
 
-
-/* Style for spotlight effect */
-.group {
-  position: relative;
-  overflow: hidden;
-  transition: transform 0.3s ease;
-}
-
-.group::before,
-.group::after {
-  content: '';
-  position: absolute;
-  left: var(--mouse-x);
-  top: var(--mouse-y);
-  width: 300px;
-  height: 300px;
-  background: radial-gradient(circle, rgba(236, 72, 153, 0.4), transparent);
-  border-radius: 50%;
-  pointer-events: none;
-}
-
-.group::before {
-  content: '';
-  position: absolute;
-  top: 0;
-  left: 0;
-  width: 80px;
-  height: 80px;
-  background: radial-gradient(circle at var(--mouse-x) var(--mouse-y), rgba(255, 255, 255, 0.3), transparent);
-  transition: background 0.2s;
-}
-
-.group:hover::before {
-  opacity: 1;
-}
-
-.group:hover::after {
-  opacity: 0.5;
-}

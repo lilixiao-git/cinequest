@@ -21,9 +21,8 @@
 
 
 
-<div class="bg-gradient-to-t from-blue-950/30 to-slate-950/50 pt-4 pb-10 pr-14"> <!-- Adjust pt-5 to pt-4, pb-16 to pb-10 -->
+<div class="bg-gradient-to-t from-blue-950/30 to-slate-950/50 pt-4 pb-10 pr-14"> 
   <div class="max-w-7xl mx-auto grid gap-4 lg:gap-16 grid-cols-2 md:grid-cols-3 lg:grid-cols-5 items-start pt-3 pb-3" data-spotlight>
-  <!-- Adjust gap-6 to gap-4, lg:gap-20 to lg:gap-16, pt-4 to pt-3, pb-4 to pb-3 -->
 
     <div class="relative cursor-pointer w-60 rounded-lg group transition-transform transform hover:scale-110 floating" >
       <div class="relative p-[2px] rounded-lg overflow-hidden" >
@@ -422,9 +421,8 @@
   background: conic-gradient(from 90deg at 50% 50%, #E2CBFF 0%, #393BB2 50%, #E2CBFF 100%);
   opacity: 0;
   transition: opacity 0.3s ease-in-out, transform 0.3s ease-in-out;
-  /* Softer and smaller blurred glow */
-  filter: blur(20px); /* Reduce blur intensity */
-  box-shadow: 0 0 5px 5px rgba(226, 203, 255, 0.4); /* Softer, smaller glow */
+  filter: blur(20px); 
+  box-shadow: 0 0 5px 5px rgba(226, 203, 255, 0.4);
 }
 
 .badge-container:hover .badge {
@@ -434,8 +432,7 @@
 .badge-container:hover::before {
   opacity: 1;
   transform: scale(1.1);
-  /* Slightly stronger glow on hover */
-  box-shadow: 0 0 5px 5px rgba(226, 203, 255, 0.6); /* Lighter and smaller hover effect */
+  box-shadow: 0 0 5px 5px rgba(226, 203, 255, 0.6); 
 }
 
 
@@ -495,25 +492,59 @@
     }
   }
 
-  /* Apply floating animation to all cards */
   [data-spotlight] > div {
     animation: float 3s ease-in-out infinite;
-    transition: margin-top 0.3s ease-in-out; /* Smooth transition for margin-top */
+    transition: margin-top 0.3s ease-in-out; 
   }
-  /* Push the 2nd card down by 30px */
   [data-spotlight] > div:nth-child(2) {
     margin-top: 30px;
   }
 
-  /* Push the 3rd card down by 50px */
   [data-spotlight] > div:nth-child(3) {
     margin-top: 60px;
   }
 
-  /* Push the 4th card down by 30px */
   [data-spotlight] > div:nth-child(4) {
     margin-top: 30px;
   }
 
+
+.group {
+  position: relative;
+  overflow: hidden;
+  transition: transform 0.3s ease;
+}
+
+.group::before,
+.group::after {
+  content: '';
+  position: absolute;
+  left: var(--mouse-x);
+  top: var(--mouse-y);
+  width: 300px;
+  height: 300px;
+  background: radial-gradient(circle, rgba(236, 72, 153, 0.4), transparent);
+  border-radius: 50%;
+  pointer-events: none;
+}
+
+.group::before {
+  content: '';
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 80px;
+  height: 80px;
+  background: radial-gradient(circle at var(--mouse-x) var(--mouse-y), rgba(255, 255, 255, 0.3), transparent);
+  transition: background 0.2s;
+}
+
+.group:hover::before {
+  opacity: 1;
+}
+
+.group:hover::after {
+  opacity: 0.5;
+}
 
 </style>
