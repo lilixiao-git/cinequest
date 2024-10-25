@@ -94,6 +94,8 @@ Rails.application.configure do
   config.active_record.dump_schema_after_migration = false
   config.assets.css_compressor = nil
 
+config.serve_static_assets = true
+
   # Enable DNS rebinding protection and other `Host` header attacks.
   # config.hosts = [
   #   "example.com",     # Allow requests from example.com
