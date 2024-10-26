@@ -2,5 +2,8 @@ require 'redis'
 
 $redis = Redis.new(
   url: ENV['REDIS_URL'],
-  ssl_params: { verify_mode: OpenSSL::SSL::VERIFY_NONE } # Add this line
+  ssl: true,
+  ssl_params: {
+    verify_mode: OpenSSL::SSL::VERIFY_NONE # Not recommended for production; consider only for development/testing
+  }
 )

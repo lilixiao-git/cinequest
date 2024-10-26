@@ -7,7 +7,7 @@ class MessagesController < ApplicationController
     @message.user = current_user
 
     if @message.save
-      # Broadcast the message through Action Cable
+      Rails.logger.info "Broadcasting message: #{@message.body}" # Add this line for logging
       ActionCable.server.broadcast(
         "watch_party_#{@watch_party.id}",
         {
@@ -18,10 +18,12 @@ class MessagesController < ApplicationController
         }
       )
       
-      head :ok # Return a success status without redirecting
+      head :ok
     else
+      Rails.logger.error "Message save failed: #{@message.errors.full_messages}" # Add this line for logging
       render json: { error: @message.errors.full_messages }, status: :unprocessable_entity
     end
+    
   end
 
   private
