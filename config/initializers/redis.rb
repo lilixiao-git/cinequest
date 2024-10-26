@@ -1,9 +1,3 @@
 require 'redis'
 
-$redis = Redis.new(
-  url: ENV['REDIS_URL'],
-  ssl: true,
-  ssl_params: {
-    verify_mode: OpenSSL::SSL::VERIFY_NONE # Not recommended for production; consider only for development/testing
-  }
-)
+$redis = Redis.new(url: ENV['REDIS_URL'])
