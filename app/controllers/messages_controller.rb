@@ -3,10 +3,14 @@ class MessagesController < ApplicationController
   before_action :authenticate_user!
 
   def create
-    existing_message = @watch_party.messages.find_by(body: message_params[:body], user: current_user)
+    time_threshold = 5.seconds.ago
+
+    existing_message = @watch_party.messages.where(user: current_user)
+                                             .where("body = ? AND created_at >= ?", message_params[:body], time_threshold)
+                                             .exists?
 
     if existing_message
-      Rails.logger.info "Duplicate message detected: #{@message.body}"
+      Rails.logger.info "Duplicate message detected within time threshold: #{message_params[:body]}"
       head :ok
       return
     end
