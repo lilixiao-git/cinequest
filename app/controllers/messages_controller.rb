@@ -25,7 +25,7 @@ class MessagesController < ApplicationController
         {
           user_avatar: @message.user.avatar.present? ? @message.user.avatar.url : asset_path("default_avatar.png"),
           user_name: @message.user.username,
-          timestamp: @message.created_at.strftime("%B %d, %Y at %I:%M %p"),
+          timestamp: @message.created_at.strftime("%B %d, at %I:%M %p"),
           body: @message.body
         }
       )

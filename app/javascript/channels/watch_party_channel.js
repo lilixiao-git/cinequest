@@ -25,7 +25,7 @@ document.addEventListener("turbo:load", function () {
                     <img src="${data.user_avatar}" alt="${data.user_name}" class="rounded-full w-10 h-10">
                 </div>
                 <div class="flex-1">
-                    <div class="flex items-center space-x-2">
+                    <div class="flex items-center space-x-2 justify-between">
                         <strong class="text-white">${data.user_name}</strong>
                         <span class="text-gray-500 text-sm">${data.timestamp}</span>
                     </div>
