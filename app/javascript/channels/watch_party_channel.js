@@ -1,7 +1,4 @@
-// app/javascript/channels/watch_party_channel.js
-
-
-import consumer from "./consumer"
+import consumer from './consumer';
 
 document.addEventListener("turbo:load", function () {
     const messagesDiv = document.getElementById('chat-box');
@@ -84,7 +81,10 @@ document.addEventListener("turbo:load", function () {
 
     // Create the subscription to the WatchPartyChannel
     const subscription = consumer.subscriptions.create(
-        { channel: 'WatchPartyChannel', watch_party_id: watchPartyId }, 
+        { 
+            channel: 'ApplicationCable::WatchPartyChannel', 
+            watch_party_id: watchPartyId 
+        }, 
         {
             connected() {
                 console.log('Connected to the WatchPartyChannel');
