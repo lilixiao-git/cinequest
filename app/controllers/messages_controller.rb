@@ -3,6 +3,14 @@ class MessagesController < ApplicationController
   before_action :authenticate_user!
 
   def create
+    existing_message = @watch_party.messages.find_by(body: message_params[:body], user: current_user)
+
+    if existing_message
+      Rails.logger.info "Duplicate message detected: #{@message.body}"
+      head :ok
+      return
+    end
+
     @message = @watch_party.messages.build(message_params)
     @message.user = current_user
 
