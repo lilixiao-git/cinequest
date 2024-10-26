@@ -6,6 +6,6 @@ test:
 
 production:
   adapter: redis
-  url: <%= ENV['REDIS_TLS_URL'] %>
+  url: <%= ENV['HEROKU_REDIS_BRONZE_TLS_URL'] %>
   channel_prefix: cinequest_production
   ssl: true
