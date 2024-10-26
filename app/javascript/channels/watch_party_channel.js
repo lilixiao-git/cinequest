@@ -1,6 +1,5 @@
 import consumer from "./consumer"
 
-
 document.addEventListener("turbo:load", function () {
     const messagesDiv = document.getElementById('chat-box');
     const messageForm = document.getElementById('message-form');
@@ -82,10 +81,7 @@ document.addEventListener("turbo:load", function () {
 
     // Create the subscription to the WatchPartyChannel
     const subscription = consumer.subscriptions.create(
-        { 
-            channel: 'ApplicationCable::WatchPartyChannel', 
-            watch_party_id: watchPartyId 
-        }, 
+        { channel: 'WatchPartyChannel', watch_party_id: watchPartyId }, 
         {
             connected() {
                 console.log('Connected to the WatchPartyChannel');

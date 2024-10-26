@@ -3,7 +3,6 @@ import "@hotwired/turbo-rails"
 import "controllers"
 import flatpickr from "flatpickr"
 import "channels" 
-import "./channels/index"
 
 // Single turbo:load event listener for all functionality
 document.addEventListener("turbo:load", function () {
