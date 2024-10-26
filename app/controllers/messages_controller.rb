@@ -3,6 +3,7 @@ class MessagesController < ApplicationController
   before_action :authenticate_user!
 
   def create
+    puts "Creating message with params: #{message_params.inspect}"
     @message = @watch_party.messages.build(message_params)
     @message.user = current_user
 
@@ -20,6 +21,7 @@ class MessagesController < ApplicationController
 
       head :ok # Return a success status without redirecting
     else
+      Rails.logger.error("Message creation failed: #{@message.errors.full_messages.join(', ')}")
       render json: { error: @message.errors.full_messages }, status: :unprocessable_entity
     end
   end
