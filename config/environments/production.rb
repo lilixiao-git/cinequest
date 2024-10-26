@@ -100,7 +100,6 @@ Rails.application.configure do
   config.assets.css_compressor = nil
   config.assets.initialize_on_precompile = false
 
-config.serve_static_assets = true
 
   # Enable DNS rebinding protection and other `Host` header attacks.
   # config.hosts = [
