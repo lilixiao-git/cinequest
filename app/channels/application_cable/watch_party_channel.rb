@@ -1,4 +1,3 @@
-# app/channels/watch_party_channel.rb
 module ApplicationCable
   class WatchPartyChannel < ActionCable::Channel::Base
     def subscribed
@@ -25,7 +24,6 @@ module ApplicationCable
         })
       else
         Rails.logger.error("Message creation failed: #{message.errors.full_messages.join(', ')}")
-        # Optionally, you could broadcast an error message back to the client if needed
       end
     end
   end
