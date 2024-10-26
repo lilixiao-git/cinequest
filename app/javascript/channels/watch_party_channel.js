@@ -1,4 +1,5 @@
-import consumer from './consumer';
+import consumer from "./consumer"
+
 
 document.addEventListener("turbo:load", function () {
     const messagesDiv = document.getElementById('chat-box');
