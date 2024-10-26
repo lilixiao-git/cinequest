@@ -1,7 +1,8 @@
-// app/javascript/channels/watch_party_channel.js
 
 
 import consumer from "./consumer"
+
+let subscription;
 
 document.addEventListener("turbo:load", function () {
     const messagesDiv = document.getElementById('chat-box');
@@ -19,7 +20,6 @@ document.addEventListener("turbo:load", function () {
         return;
     }
 
-    // Function to create the HTML for a new message
     function createMessageHtml(data) {
         return `
             <div class="flex items-start space-x-4 mb-4">
@@ -37,12 +37,10 @@ document.addEventListener("turbo:load", function () {
         `;
     }
 
-    // Function to scroll to the bottom of the chat box
     function scrollToBottom() {
         messagesDiv.scrollTop = messagesDiv.scrollHeight;
     }
 
-    // Handle form submission
     if (messageForm) {
         messageForm.addEventListener('submit', function(e) {
             e.preventDefault();
@@ -50,7 +48,6 @@ document.addEventListener("turbo:load", function () {
             const messageBody = messageInput.value.trim();
             if (!messageBody) return;
 
-            // Send message using Rails form submission
             const formData = new FormData(messageForm);
             fetch(messageForm.action, {
                 method: 'POST',
@@ -73,7 +70,6 @@ document.addEventListener("turbo:load", function () {
             });
         });
 
-        // Handle Enter key press
         messageInput.addEventListener('keypress', function(e) {
             if (e.key === 'Enter' && !e.shiftKey) {
                 e.preventDefault();
@@ -82,29 +78,27 @@ document.addEventListener("turbo:load", function () {
         });
     }
 
-    // Create the subscription to the WatchPartyChannel
-    const subscription = consumer.subscriptions.create(
-        { channel: 'ApplicationCable::WatchPartyChannel', watch_party_id: watchPartyId }, 
-        {
-            connected() {
-                console.log('Connected to the WatchPartyChannel');
-            },
-    
-            disconnected() {
-                console.log('Disconnected from the WatchPartyChannel');
-            },
-    
-            received(data) {
-                console.log("Received message:", data);
-                const newMessageHtml = createMessageHtml(data);
-                messagesDiv.insertAdjacentHTML('beforeend', newMessageHtml);
-                scrollToBottom();
+    if (!subscription) {
+        subscription = consumer.subscriptions.create(
+            { channel: 'ApplicationCable::WatchPartyChannel', watch_party_id: watchPartyId }, 
+            {
+                connected() {
+                    console.log('Connected to the WatchPartyChannel');
+                },
+        
+                disconnected() {
+                    console.log('Disconnected from the WatchPartyChannel');
+                },
+        
+                received(data) {
+                    console.log("Received message:", data);
+                    const newMessageHtml = createMessageHtml(data);
+                    messagesDiv.insertAdjacentHTML('beforeend', newMessageHtml);
+                    scrollToBottom();
+                }
             }
-        }
-    );
-    
-    
+        );
+    }
 
-    // Initial scroll to bottom
     scrollToBottom();
 });
