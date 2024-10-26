@@ -1,8 +1,5 @@
-
-
 import consumer from "./consumer"
 
-// Declare a variable to hold the subscription
 let subscription;
 
 document.addEventListener("turbo:load", function () {
@@ -21,7 +18,6 @@ document.addEventListener("turbo:load", function () {
         return;
     }
 
-    // Function to create the HTML for a new message
     function createMessageHtml(data) {
         return `
             <div class="flex items-start space-x-4 mb-4">
@@ -39,12 +35,10 @@ document.addEventListener("turbo:load", function () {
         `;
     }
 
-    // Function to scroll to the bottom of the chat box
     function scrollToBottom() {
         messagesDiv.scrollTop = messagesDiv.scrollHeight;
     }
 
-    // Handle form submission
     if (messageForm) {
         messageForm.addEventListener('submit', function(e) {
             e.preventDefault();
@@ -52,7 +46,6 @@ document.addEventListener("turbo:load", function () {
             const messageBody = messageInput.value.trim();
             if (!messageBody) return;
 
-            // Send message using Rails form submission
             const formData = new FormData(messageForm);
             fetch(messageForm.action, {
                 method: 'POST',
@@ -75,7 +68,6 @@ document.addEventListener("turbo:load", function () {
             });
         });
 
-        // Handle Enter key press
         messageInput.addEventListener('keypress', function(e) {
             if (e.key === 'Enter' && !e.shiftKey) {
                 e.preventDefault();
@@ -84,8 +76,6 @@ document.addEventListener("turbo:load", function () {
         });
     }
 
-    // Create the subscription to the WatchPartyChannel
-    // If a subscription already exists, remove it
     if (subscription) {
         consumer.subscriptions.remove(subscription);
     }
@@ -110,6 +100,5 @@ document.addEventListener("turbo:load", function () {
         }
     );
 
-    // Initial scroll to bottom
     scrollToBottom();
 });
