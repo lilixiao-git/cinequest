@@ -83,3 +83,9 @@ production:
   database: cinequest_production
   username: cinequest
   password: <%= ENV["CINEQUEST_DATABASE_PASSWORD"] %>
+
+cable:
+  <<: *default
+  database: cable
+  username: cinequest
+  password: <%= ENV["CINEQUEST_DATABASE_PASSWORD"] %>
