@@ -28,6 +28,7 @@ Rails.application.configure do
   config.action_cable.allowed_request_origins = [
     "https://#{ENV['HEROKU_APP_NAME']}.herokuapp.com"
   ]
+
   # Do not fall back to assets pipeline if a precompiled asset is missed.
   config.assets.compile = true
   config.public_file_server.enabled = ENV["RAILS_SERVE_STATIC_FILES"].present? || ENV["RAILS_ENV"] == "production"
@@ -57,7 +58,7 @@ Rails.application.configure do
   config.force_ssl = true
 
   # Skip http-to-https redirect for the default health check endpoint.
-  # config.ssl_options = { redirect: { exclude: ->(request) { request.path == "/up" } } }
+  config.ssl_options = { redirect: { exclude: ->(request) { request.path == "/up" } } }
 
   # Log to STDOUT by default
   config.logger = ActiveSupport::Logger.new(STDOUT)
