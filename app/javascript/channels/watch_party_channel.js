@@ -1,3 +1,6 @@
+// app/javascript/channels/watch_party_channel.js
+
+
 import consumer from "./consumer"
 
 document.addEventListener("turbo:load", function () {
