@@ -80,12 +80,8 @@ test:
 #
 production:
   <<: *default
-  database: cinequest_production
-  username: cinequest
-  password: <%= ENV["CINEQUEST_DATABASE_PASSWORD"] %>
+  url: <%= ENV['DATABASE_URL'] %>
 
 cable:
   <<: *default
-  database: cinequest_production
-  username: cinequest
-  password: <%= ENV["CINEQUEST_DATABASE_PASSWORD"] %>
+  url: <%= ENV['DATABASE_URL'] %>
