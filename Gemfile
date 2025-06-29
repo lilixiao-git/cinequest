@@ -66,7 +66,7 @@ gem "devise"
 gem "sassc-rails"
 gem "dotenv-rails", groups: [ :development, :test ]
 
-gem "image_processing", "~> 1.2"
+gem "image_processing", "~> 1.14"
 gem "themoviedb-api"
 gem "tailwindcss-rails"
 gem "solid_cable"
